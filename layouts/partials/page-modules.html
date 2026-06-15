@@ -1,0 +1,178 @@
+{{- $pageType := .pageType -}}
+{{- $data := hugo.Data.page_modules | default dict -}}
+{{- $pages := $data.pages | default dict -}}
+{{- $page := index $pages $pageType | default dict -}}
+{{- $sections := $page.sections | default (slice) -}}
+  {{- range $section := $sections -}}
+  {{- $type := $section.type | default "custom" -}}
+  {{- $isHero := or (eq $type "hero") (in $type "hero") (in $type "product-hero") (in $type "article-hero") -}}
+  {{- $isPageBanner := and $isHero (not (in $type "product")) -}}
+  {{- $isProcess := or (in $type "process") (in $section.id "process") -}}
+  {{- $isFilter := or (in $type "filter") (in $section.id "filter") -}}
+  {{- $isForm := or (in $type "form") (gt (len ($section.form.fields | default (slice))) 0) -}}
+  {{- $isNarrow := lt (int ($section.layout.containerWidth | default 1320)) 1100 -}}
+  <section class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if $section.layout.backgroundDisplayExists }} has-bg-image{{ end }}" data-section="{{ $section.id }}" style="{{ $section.cssVars | safeCSS }}">
+    <div class="json-module-inner" data-pagefind-body>
+      {{ if $isHero }}
+        <div class="json-hero-grid">
+          <div class="json-module-copy">
+            {{ with $section.breadcrumb }}<p class="json-kicker">{{ . }}</p>{{ end }}
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            <h1 class="json-title">{{ $section.title }}</h1>
+            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+            <div class="json-button-row">
+              {{ range $section.buttons }}
+                {{- $button := . -}}
+                <a class="button {{ if in ((index $button "variant") | default "") "primary" }}primary{{ else }}secondary dark{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+              {{ else }}
+                <a class="button primary" href="/contact/">Get a Quote</a>
+                <a class="button secondary dark" href="/products/">View Products</a>
+              {{ end }}
+            </div>
+          </div>
+          <div class="json-media" data-pagefind-ignore>
+            {{ with $section.media }}
+              {{ range first 1 . }}
+                {{- $media := . -}}
+                {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                {{ if $displaySrc }}
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Design visual" }}">
+                {{ else }}
+                  <div class="json-faux-media"><span>{{ index $media "label" | default (index $media "alt") | default "Door visual" }}</span></div>
+                {{ end }}
+              {{ end }}
+            {{ else }}
+              <div class="json-faux-media"><span>{{ $section.title }}</span></div>
+            {{ end }}
+          </div>
+        </div>
+      {{ else }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+
+        {{ if $isFilter }}
+          <div class="json-filter-row" data-pagefind-ignore>
+            {{ range $section.filters }}
+              {{- $filter := . -}}
+              <span class="json-filter-pill">{{ index $filter "label" }}: {{ index $filter "value" }}</span>
+            {{ else }}
+              <span class="json-filter-pill">Style: All</span>
+              <span class="json-filter-pill">Application: All</span>
+              <span class="json-filter-pill">Finish: All</span>
+            {{ end }}
+          </div>
+        {{ end }}
+
+        {{ with $section.items }}
+          <div class="json-grid{{ if $isProcess }} json-process-grid{{ end }}">
+            {{ range . }}
+              {{- $item := . -}}
+              <article class="json-card">
+                {{- $displayImage := (index $item "displayImage") | default (index $item "image") -}}
+                {{ if $displayImage }}
+                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"></div>
+                {{ else if (index $item "image") }}
+                  <div class="json-faux-media" data-pagefind-ignore><span>{{ index $item "title" }}</span></div>
+                {{ end }}
+                <div class="json-card-body">
+                  {{ if $isProcess }}<div class="json-step-number">{{ index $item "step" }}</div>{{ end }}
+                  <h3>{{ index $item "title" }}</h3>
+                  {{ with (index $item "description") }}<p>{{ . }}</p>{{ else }}{{ with (index $item "body") }}<p>{{ . }}</p>{{ end }}{{ end }}
+                  {{ with (index $item "buttons") }}
+                    <div class="json-card-actions">
+                      {{ range . }}
+                        {{- $button := . -}}
+                        <a class="button {{ if in ((index $button "variant") | default "") "primary" }}primary{{ else }}secondary dark{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+                      {{ end }}
+                    </div>
+                  {{ end }}
+                </div>
+              </article>
+            {{ end }}
+          </div>
+        {{ end }}
+
+        {{ with $section.media }}
+          <div class="json-grid" data-pagefind-ignore>
+            {{ range first 6 . }}
+              {{- $media := . -}}
+              {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+              {{ if $displaySrc }}
+                <div class="json-media">
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Design visual" }}">
+                </div>
+              {{ end }}
+            {{ end }}
+          </div>
+        {{ end }}
+
+        {{ with $section.finishes }}
+          <div class="json-chip-row">
+            {{ range . }}<span class="json-chip">{{ . }}</span>{{ end }}
+          </div>
+        {{ end }}
+
+        {{ with $section.benefits }}
+          <div class="json-benefit-list">
+            {{ range . }}<span class="json-benefit">{{ . }}</span>{{ end }}
+          </div>
+        {{ end }}
+
+        {{ with $section.stats }}
+          <div class="json-grid">
+            {{ range . }}
+              {{- $stat := . -}}
+              <div class="json-chip"><strong>{{ index $stat "value" }}</strong><br>{{ index $stat "label" }}</div>
+            {{ end }}
+          </div>
+        {{ end }}
+
+        {{ if $isForm }}
+          <div class="json-form-grid">
+            <div>
+              {{ with $section.benefits }}
+                <div class="json-benefit-list">
+                  {{ range . }}<span class="json-benefit">{{ . }}</span>{{ end }}
+                </div>
+              {{ end }}
+            </div>
+            <form class="json-form" action="/contact/" method="get" data-pagefind-ignore>
+              {{ range $section.form.fields }}
+                {{- $field := . -}}
+                {{ if eq (index $field "type") "textarea" }}
+                  <textarea name="{{ anchorize (index $field "label") }}" placeholder="{{ index $field "placeholder" }}"></textarea>
+                {{ else if eq (index $field "type") "select" }}
+                  <select name="{{ anchorize (index $field "label") }}"><option>{{ index $field "placeholder" }}</option></select>
+                {{ else }}
+                  <input name="{{ anchorize (index $field "label") }}" placeholder="{{ index $field "placeholder" }}">
+                {{ end }}
+              {{ end }}
+              <button class="button primary" type="submit">{{ $section.form.submitLabel | default "Submit" }}</button>
+              {{ with $section.form.privacyNote }}<small>{{ . }}</small>{{ end }}
+            </form>
+          </div>
+        {{ end }}
+
+        {{ if and (not $isForm) (eq (len ($section.items | default (slice))) 0) (gt (len ($section.buttons | default (slice))) 0) }}
+          <div class="json-button-row">
+            {{ range $section.buttons }}
+              {{- $button := . -}}
+              <a class="button {{ if in ((index $button "variant") | default "") "primary" }}primary{{ else }}secondary dark{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      {{ end }}
+
+    </div>
+  </section>
+{{- else -}}
+  <section class="json-module is-hero">
+    <div class="json-module-inner">
+      <h1 class="json-title">{{ .Page.Title }}</h1>
+      {{ with .Page.Params.description }}<p class="json-body">{{ . }}</p>{{ end }}
+    </div>
+  </section>
+{{- end -}}

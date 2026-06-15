@@ -1,0 +1,21 @@
+intro:
+  eyebrow: Support
+  title: Online Support
+  text: Prepare the support structure for door documents, project inquiries, and service request routing.
+channels:
+  - title: Product Documents
+    text: Reserve datasheets, drawings, installation guides, certificates, and care documents for source-reviewed files.
+    cta: Request documents
+    url: /contact/
+  - title: Project Consultation
+    text: Share opening type, project location, material expectations, quantity, and timeline after brand intake is ready.
+    cta: Start inquiry
+    url: /contact/
+  - title: Service Support
+    text: Route warranty, maintenance, and service questions only after the support workflow is approved.
+    cta: Contact support
+    url: /contact/
+seoGeoNotes:
+  - Use visible page copy as the only source for schema.
+  - Replace placeholder service scope only after human approval.
+  - Do not publish unsupported response times, warranty periods, addresses, phone numbers, or certifications.

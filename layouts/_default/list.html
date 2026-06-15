@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">{{ .Section | default "Page" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="section">
+  <div class="container prose" data-pagefind-body>
+    {{ .Content }}
+  </div>
+  {{ if .Pages }}
+    <div class="container card-grid">
+      {{ range .Pages }}
+        <article class="card">
+          <span>{{ .Section }}</span>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Params.description | default .Summary }}</p>
+        </article>
+      {{ end }}
+    </div>
+  {{ end }}
+</section>
+{{ end }}

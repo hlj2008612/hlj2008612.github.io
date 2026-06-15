@@ -1,0 +1,27 @@
+{{- $site := hugo.Data.site -}}
+{{- $footer := hugo.Data.footer | default dict -}}
+<footer class="site-footer" style="{{ $footer.cssVars | safeCSS }}">
+  <div class="container footer-json-grid">
+    <div class="footer-json-brand">
+      <strong>{{ $footer.brandName | default $site.brand.name | default .Site.Title }}</strong>
+      <p>{{ $footer.brandIntro | default $site.seo.description }}</p>
+    </div>
+    {{ range $footer.columns }}
+      {{- $column := . -}}
+      <div class="footer-json-col">
+        <strong>{{ index $column "title" }}</strong>
+        {{ with (index $column "body") }}<p>{{ . }}</p>{{ end }}
+        {{ range (index $column "links") }}
+          {{ if in . "@" }}
+            <a href="mailto:{{ . }}">{{ . }}</a>
+          {{ else }}
+            <span>{{ . }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+  <div class="container footer-json-bottom">
+    {{ $footer.copyright | default "Copyright notice pending approval." }}
+  </div>
+</footer>

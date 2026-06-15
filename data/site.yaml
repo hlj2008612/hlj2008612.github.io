@@ -1,0 +1,11 @@
+site:
+  name: Carbon Crystal Door
+  baseURL: https://door.example.invalid/
+  language: en
+brand:
+  name: Carbon Crystal Door
+  tagline: Design JSON preview
+  logo: /images/logo-2026-06-01T14-16-00-614Z-ui-design.png
+seo:
+  title: Carbon Crystal Door
+  description: Carbon Crystal Door design JSON preview. Brand, product, contact, certification, and project facts require source approval before production use.

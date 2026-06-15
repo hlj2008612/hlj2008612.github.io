@@ -1,0 +1,62 @@
+brandName: Carbon Crystal Door
+brandIntro: Carbon Crystal Door design JSON preview. Brand, product, contact, certification, and project facts require source approval before production use.
+columns:
+  - title: Products
+    body: ""
+    links:
+      - carbon crystal Door
+      - interior Door
+      - composite Door
+      - Wall Panel
+      - Accessories
+      - decorative door systems
+      - Custom Service
+  - title: Navigation
+    body: ""
+    links:
+      - Home
+      - Products
+      - About Us
+      - News
+      - Contact Us
+      - Technical Support
+  - title: Contact Us
+    body: ""
+    links:
+      - Phone
+      - Email
+      - Address
+  - title: Get in touch
+    body: Send us your requirements and our team will respond soon.
+    links: []
+copyright: Copyright notice pending approval.
+media:
+  - type: map
+    src: /images/common/footer-map.jpg
+    alt: Company location map
+    ratio: 16:9
+    exists: false
+    fallbackSrc: /images/demo/1600-900.png
+    displaySrc: /images/demo/1600-900.png
+    usesDefaultImage: true
+    name: Company location map
+    label: Company location map
+  - type: social-icons
+    items:
+      - Facebook
+      - LinkedIn
+      - YouTube
+      - Instagram
+      - Pinterest
+    src: ""
+    exists: false
+    fallbackSrc: ""
+    displaySrc: ""
+    usesDefaultImage: false
+    alt: social-icons
+    name: social-icons
+    label: social-icons
+    ratio: 4:3
+factsNeedVerification:
+  - Footer 产品链接与联系方式来自参考图结构，正式上线前需替换为真实碳晶门资料
+cssVars: "--footer-bg: #252525; --footer-link: #C8C8C8; --footer-link-hover: #D99A22;"

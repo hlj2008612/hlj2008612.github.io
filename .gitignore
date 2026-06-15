@@ -1,0 +1,80 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Package manager logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Hugo and static-search generated output
+public/
+resources/
+.hugo_build.lock
+_pagefind/
+.pagefind/
+pagefind/
+
+# Cloudflare and local runtime output
+.wrangler/
+.runtime/
+dist/
+.cache/
+.parcel-cache/
+.eslintcache
+.temp/
+.tmp/
+
+# Test and QA output
+coverage/
+test-results/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+
+# Repository pollution not needed for a deployable static site
+.agents/
+.codex/
+.hermes/
+.github/
+vendor/
+platform/
+tools/
+docs/
+geo/
+
+# Large source/design/temp files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.bak
+*.backup
+*.tmp
+*.psd
+*.ai
+*.fig
+*.sketch

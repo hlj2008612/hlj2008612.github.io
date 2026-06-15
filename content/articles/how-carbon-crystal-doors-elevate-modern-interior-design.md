@@ -1,0 +1,12 @@
+---
+title: "How Carbon Crystal Doors Elevate Modern Interior Design"
+description: "Design reproduction preview for the Door article detail page. Editorial facts require source approval before production use."
+slug: "how-carbon-crystal-doors-elevate-modern-interior-design"
+date: 2026-06-01
+lastmod: 2026-06-01
+draft: false
+---
+
+This detail page exists so the uploaded image2 article-detail JSON can be rendered and reviewed at a real Hugo URL.
+
+Editorial statements, product claims, dates, and related article references remain pending human source approval before production publication.

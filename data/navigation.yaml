@@ -1,0 +1,25 @@
+main:
+  - label: Products
+    url: /products/
+    hasChildren: true
+  - label: Case Studies
+    url: /case-studies/
+    hasChildren: false
+  - label: About
+    url: /about/
+    hasChildren: true
+  - label: Contact
+    url: /contact/
+    hasChildren: false
+  - label: Articles
+    url: /articles/
+    hasChildren: false
+  - label: Support
+    url: /support/
+    hasChildren: true
+language:
+  label: EN
+  url: "#"
+quote:
+  label: Get a Quote
+  url: /contact/

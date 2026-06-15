@@ -1,0 +1,201 @@
+generatedFrom:
+  pageType: product-list
+  source: design/sites/idwebsite-door/ui-pages.yaml
+  moduleCount: 10
+  note: Generated from design-admin page JSON. Product facts require human source approval before production publication.
+hero:
+  eyebrow: Products
+  title: Door Collections
+  body: Explore premium carbon crystal doors for residential and commercial interiors.
+  backgroundImage: /images/products/hero-door-collections.jpg
+  backgroundImageExists: false
+  media:
+    - type: background-image
+      src: /images/products/hero-door-collections.jpg
+      alt: Premium carbon crystal doors in a modern interior space
+      ratio: full-width banner
+      exists: false
+categories: []
+products:
+  - title: Aurora Slim Frame Door
+    body: Product copy requires source review before publication.
+    image: /images/products/aurora-slim-frame-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Siena Wood Grain Door
+    body: Product copy requires source review before publication.
+    image: /images/products/siena-wood-grain-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Milano Matte Door
+    body: Product copy requires source review before publication.
+    image: /images/products/milano-matte-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Horizon Hidden Door
+    body: Product copy requires source review before publication.
+    image: /images/products/horizon-hidden-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Verona Hotel Door
+    body: Product copy requires source review before publication.
+    image: /images/products/verona-hotel-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Atlas Office Door
+    body: Product copy requires source review before publication.
+    image: /images/products/atlas-office-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Lumi Beige Door
+    body: Product copy requires source review before publication.
+    image: /images/products/lumi-beige-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Nova Custom Door
+    body: Product copy requires source review before publication.
+    image: /images/products/nova-custom-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Eclipse Acoustic Door
+    body: Product copy requires source review before publication.
+    image: /images/products/eclipse-acoustic-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+  - title: Vista Glass Insert Door
+    body: Product copy requires source review before publication.
+    image: /images/products/vista-glass-insert-door.jpg
+    imageExists: false
+    url: /contact/
+    urlExists: false
+    buttons:
+      - label: Request Details
+        url: /contact/
+        variant: secondary
+        type: secondary
+      - label: Send Inquiry
+        url: /contact/
+        variant: primary
+        type: primary
+    specs: []
+productGrid:
+  title: Door Product Range
+  body: Product names, images, and specifications remain under source review before production approval.
+  columns: 5
+  factsNeedVerification:
+    - 产品名称、系列标签和图片路径为 UI 示例内容，正式上线前需要替换为真实产品资料
+    - 产品卡片不展示价格，不出现 Add to Cart
+scenarios:
+  eyebrow: Applications
+  title: Application Scenarios
+  body: ""
+  items: []
+cta:
+  title: Need a Custom Door Project Scope?
+  body: Share your requirements and request a reviewed solution path.
+  backgroundImage: ""
+  backgroundImageExists: false
+  buttons: []
+  media: []
+factsNeedVerification:
+  - 产品名称、系列标签和图片路径为 UI 示例内容，正式上线前需要替换为真实产品资料
+  - 产品卡片不展示价格，不出现 Add to Cart

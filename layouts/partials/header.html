@@ -1,0 +1,24 @@
+{{- $site := hugo.Data.site -}}
+{{- $navigation := hugo.Data.navigation -}}
+{{- $brandName := $site.brand.name | default .Site.Title -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand{{ with $site.brand.logo }} has-logo{{ end }}" href="/" aria-label="{{ $brandName }}">
+      {{ with $site.brand.logo }}
+        <img class="brand-logo" src="{{ . }}" alt="{{ $brandName }} logo">
+      {{ else }}
+        <span class="brand-mark">D</span>
+        <span>
+          <strong>{{ $brandName }}</strong>
+          <small>{{ $site.brand.tagline | default "Industrial door site scaffold" }}</small>
+        </span>
+      {{ end }}
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      {{ range $navigation.main }}
+        <a href="{{ .url }}">{{ .label }}</a>
+      {{ end }}
+    </nav>
+    <a class="button header-button" href="{{ $navigation.quote.url | default "/contact/" }}">{{ $navigation.quote.label | default "Contact" }}</a>
+  </div>
+</header>

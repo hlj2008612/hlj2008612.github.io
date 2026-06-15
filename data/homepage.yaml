@@ -1,0 +1,1109 @@
+generatedFrom:
+  pageType: home
+  source: design/sites/idwebsite-door/ui-pages.yaml
+  moduleCount: 11
+  note: Generated from design-admin page JSON. Visible factual claims require human source approval before production publication.
+brandName: Carbon Crystal Door
+description: Carbon Crystal Door design JSON preview. Brand, product, contact, certification, and project facts require source approval before production use.
+sections:
+  - id: home-hero
+    order: 1
+    type: hero
+    name: 首页 Hero
+    eyebrow: ""
+    title: Carbon Crystal Door
+    body: ""
+    breadcrumb: ""
+    items: []
+    media:
+      - type: hero-slider-image
+        src: /images/home/hero-modern-home-floor-door.jpg
+        alt: Warm modern home interior with wood grain door and door
+        ratio: full-width hero
+        exists: false
+        fallbackSrc: /images/demo/2800-960.png
+        displaySrc: /images/demo/2800-960.png
+        usesDefaultImage: true
+        name: Warm modern home interior with wood grain door and door
+        label: Warm modern home interior with wood grain door and door
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification: []
+    layout:
+      fullBleed: true
+      containerWidth: 1500
+      sourceContainerWidth: 1440
+      columns: 1
+      gap: 0
+      paddingTop: 0
+      paddingBottom: 0
+      backgroundColor: "#F6F2EA"
+      backgroundImage: /images/home/hero-modern-home-floor-door.jpg
+      backgroundImageExists: false
+      backgroundFallbackImage: /images/demo/2800-960.png
+      backgroundDisplayImage: /images/demo/2800-960.png
+      backgroundDisplayExists: true
+    rendering:
+      dark: true
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/hero-modern-home-floor-door.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #F6F2EA; --section-image: url('/images/demo/2800-960.png'); --container: 1500px; --columns: 1; --gap: 0px; --pt: 0px; --pb: 0px; --title-size: 56px; --body-size: 18px; --title-color: #FFFFFF; --body-color: #FFFFFF; --card-radius: 0px; --card-bg: rgba(255,255,255,0.07); --card-border: 1px solid rgba(215,178,122,0.24); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 360px;"
+  - id: home-product-categories
+    order: 2
+    type: category-mosaic
+    name: 产品分类入口区
+    eyebrow: ""
+    title: Product Categories
+    body: ""
+    breadcrumb: ""
+    items:
+      - title: Carbon Crystal Door
+        image: /images/home/categories/spc.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+      - title: Interior Door Series
+        image: /images/home/categories/aba-spc.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "02"
+        index: 2
+      - title: Hidden Frame Door
+        image: /images/home/categories/peel-stick-pvc-floor.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "03"
+        index: 3
+      - title: Door Accessories
+        image: /images/home/categories/accessories.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "04"
+        index: 4
+      - title: Wall Panel Door
+        image: /images/home/categories/wall-sticker.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "05"
+        index: 5
+      - title: Wood Grain Door
+        image: /images/home/categories/laminate-floor.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "06"
+        index: 6
+    media:
+      - type: category-images
+        count: 6
+        ratio: mixed
+        style: home material product category lifestyle images
+        src: ""
+        exists: false
+        fallbackSrc: ""
+        displaySrc: ""
+        usesDefaultImage: false
+        alt: category-images
+        name: category-images
+        label: category-images
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification:
+      - 分类名称来自参考图，若用于碳晶门站点，可替换为 Carbon Crystal Doors、Interior Doors、Engineering Doors、Custom Doors 等真实分类
+    layout:
+      fullBleed: false
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 3
+      gap: 16
+      paddingTop: 72
+      paddingBottom: 32
+      backgroundColor: "#FFFFFF"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: true
+    audit:
+      missingAssets:
+        - /images/home/categories/spc.jpg
+        - /images/home/categories/aba-spc.jpg
+        - /images/home/categories/peel-stick-pvc-floor.jpg
+        - /images/home/categories/accessories.jpg
+        - /images/home/categories/wall-sticker.jpg
+        - /images/home/categories/laminate-floor.jpg
+      mismatchTerms:
+        - SPC
+        - PVC
+        - floor
+        - Floor
+        - Laminate
+        - Wall Sticker
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 3; --gap: 16px; --pt: 72px; --pb: 32px; --title-size: 18px; --body-size: 14px; --title-color: #FFFFFF; --body-color: #FFFFFF; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-feature-icons
+    order: 3
+    type: icon-strip
+    name: 产品卖点图标条
+    eyebrow: ""
+    title: Key Advantages
+    body: ""
+    breadcrumb: ""
+    items:
+      - title: Good Wear Resistance
+        icon: shield-check
+        body: ""
+        description: ""
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+      - title: Waterproof
+        icon: droplet
+        body: ""
+        description: ""
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "02"
+        index: 2
+      - title: Anti-slip
+        icon: footprints
+        body: ""
+        description: ""
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "03"
+        index: 3
+      - title: Convenient Maintenance
+        icon: sparkles
+        body: ""
+        description: ""
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "04"
+        index: 4
+      - title: Easy Install
+        icon: wrench
+        body: ""
+        description: ""
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "05"
+        index: 5
+      - title: Easy to Clean
+        icon: brush
+        body: ""
+        description: ""
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "06"
+        index: 6
+    media: []
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification:
+      - 卖点文字来自参考页面地板品类，碳晶门正式站点需替换为防潮、防变形、静音、环保、易清洁、支持定制等
+    layout:
+      fullBleed: false
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 6
+      gap: 24
+      paddingTop: 24
+      paddingBottom: 56
+      backgroundColor: "#FFFFFF"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: false
+      hasMissingAssets: false
+      hasMismatchTerms: false
+    audit:
+      missingAssets: []
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: pass
+    cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 6; --gap: 24px; --pt: 24px; --pb: 56px; --title-size: 13px; --body-size: 12px; --title-color: #444444; --body-color: #888888; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-product-features
+    order: 4
+    type: feature-showcase
+    name: Product Features 产品特性区
+    eyebrow: ""
+    title: Product Features
+    body: Showcase product structure, pattern design, material performance and application details through premium catalog-style visual boards.
+    breadcrumb: ""
+    items:
+      - title: Grooved Panel Door
+        image: /images/home/features/chevron-board.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+      - title: Textured Wood Grain Door
+        image: /images/home/features/herringbone-board.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "02"
+        index: 2
+    media:
+      - type: feature-board-images
+        count: 2
+        ratio: 3:4
+        style: catalog layout images with product photos, diagrams and texture samples
+        src: ""
+        exists: false
+        fallbackSrc: ""
+        displaySrc: ""
+        usesDefaultImage: false
+        alt: feature-board-images
+        name: feature-board-images
+        label: feature-board-images
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification: []
+    layout:
+      fullBleed: false
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 2
+      gap: 36
+      paddingTop: 72
+      paddingBottom: 88
+      backgroundColor: "#F7F7F5"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/features/chevron-board.jpg
+        - /images/home/features/herringbone-board.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #F7F7F5; --container: 1500px; --columns: 2; --gap: 36px; --pt: 72px; --pb: 88px; --title-size: 30px; --body-size: 14px; --title-color: #222222; --body-color: #666666; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-finish-decor
+    order: 5
+    type: finish-decor
+    name: Finish Decor 饰面展示区
+    eyebrow: ""
+    title: Finish Decor
+    body: A refined showcase of wood grains, stone textures, dark tones and soft neutral finishes for premium home decoration.
+    breadcrumb: ""
+    items: []
+    media:
+      - type: finish-swatch-board
+        src: /images/home/finish-swatch-board.jpg
+        alt: Finish swatch board
+        ratio: 4:3
+        exists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displaySrc: /images/demo/1200-900.png
+        usesDefaultImage: true
+        name: Finish swatch board
+        label: Finish swatch board
+      - type: lifestyle-images
+        count: 2
+        ratio: 16:9
+        style: modern interior using wood finish materials
+        src: ""
+        exists: false
+        fallbackSrc: ""
+        displaySrc: ""
+        usesDefaultImage: false
+        alt: lifestyle-images
+        name: lifestyle-images
+        label: lifestyle-images
+    buttons: []
+    benefits: []
+    finishes:
+      - Wood Grain Light
+      - wood grain door Natural
+      - wood grain door Grey
+      - wood grain door Stone
+      - wood grain door Dark
+      - wood grain door Oak
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification: []
+    layout:
+      fullBleed: true
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 3
+      gap: 12
+      paddingTop: 88
+      paddingBottom: 88
+      backgroundColor: "#252525"
+      backgroundImage: /images/home/finish-decor-dark-bg.jpg
+      backgroundImageExists: false
+      backgroundFallbackImage: /images/demo/2800-960.png
+      backgroundDisplayImage: /images/demo/2800-960.png
+      backgroundDisplayExists: true
+    rendering:
+      dark: true
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: true
+    audit:
+      missingAssets:
+        - /images/home/finish-decor-dark-bg.jpg
+        - /images/home/finish-swatch-board.jpg
+      mismatchTerms:
+        - Floor
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #252525; --section-image: url('/images/demo/2800-960.png'); --container: 1500px; --columns: 3; --gap: 12px; --pt: 88px; --pb: 88px; --title-size: 32px; --body-size: 14px; --title-color: #FFFFFF; --body-color: #D8D8D8; --card-radius: 0px; --card-bg: rgba(255,255,255,0.07); --card-border: 1px solid rgba(215,178,122,0.24); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-custom-requirements
+    order: 6
+    type: inquiry-form-split
+    name: 定制需求表单区
+    eyebrow: ""
+    title: Describe Your Customized Requirements
+    body: Tell us your project needs. We provide customized sizes, finishes, technical support and professional quotation for global customers.
+    breadcrumb: ""
+    items: []
+    media:
+      - type: right-image
+        src: /images/home/custom-requirements-interior.jpg
+        alt: Warm interior detail for custom requirements
+        ratio: 3:4
+        exists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displaySrc: /images/demo/1200-900.png
+        usesDefaultImage: true
+        name: Warm interior detail for custom requirements
+        label: Warm interior detail for custom requirements
+    buttons:
+      - label: SUBMIT
+        url: /contact/
+        variant: outline
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields:
+        - label: Name
+          type: text
+          placeholder: Name
+          required: false
+        - label: Email
+          type: text
+          placeholder: Email
+          required: false
+        - label: Country
+          type: text
+          placeholder: Country
+          required: false
+        - label: Message
+          type: text
+          placeholder: Message
+          required: false
+        - label: Captcha
+          type: text
+          placeholder: Captcha
+          required: false
+      submitLabel: SUBMIT
+      privacyNote: ""
+    factsNeedVerification: []
+    layout:
+      fullBleed: false
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 2
+      gap: 64
+      paddingTop: 88
+      paddingBottom: 88
+      backgroundColor: "#FFFFFF"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/custom-requirements-interior.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 2; --gap: 64px; --pt: 88px; --pb: 88px; --title-size: 30px; --body-size: 14px; --title-color: #222222; --body-color: #666666; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-company-factory
+    order: 7
+    type: company-factory
+    name: 公司简介与工厂实力区
+    eyebrow: ""
+    title: Company Profile
+    body: A professional manufacturer focused on premium home material solutions, with modern production facilities, experienced teams and global project service capability.
+    breadcrumb: ""
+    items: []
+    media:
+      - type: factory-exterior-image
+        src: /images/home/company-factory-exterior.jpg
+        alt: Factory exterior
+        ratio: 16:9
+        exists: false
+        fallbackSrc: /images/demo/1600-900.png
+        displaySrc: /images/demo/1600-900.png
+        usesDefaultImage: true
+        name: Factory exterior
+        label: Factory exterior
+      - type: factory-equipment-image
+        src: /images/home/factory-equipment.jpg
+        alt: Factory equipment
+        ratio: 16:9
+        exists: false
+        fallbackSrc: /images/demo/1600-900.png
+        displaySrc: /images/demo/1600-900.png
+        usesDefaultImage: true
+        name: Factory equipment
+        label: Factory equipment
+    buttons:
+      - label: More Products
+        url: /contact/
+        variant: outline-small
+    benefits: []
+    finishes: []
+    stats:
+      - value: 70+
+        label: Countries and regions
+      - value: "800"
+        label: Production capacity
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification:
+      - 70+、800 等数据来自参考图视觉示例，正式上线前需替换为真实企业数据
+    layout:
+      fullBleed: true
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 2
+      gap: 0
+      paddingTop: 0
+      paddingBottom: 0
+      backgroundColor: "#F4F4F2"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/company-factory-exterior.jpg
+        - /images/home/factory-equipment.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #F4F4F2; --container: 1500px; --columns: 2; --gap: 0px; --pt: 0px; --pb: 0px; --title-size: 30px; --body-size: 14px; --title-color: #222222; --body-color: #666666; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-scenario-application
+    order: 8
+    type: scenario-application
+    name: 应用场景区
+    eyebrow: ""
+    title: Scenario Application
+    body: ""
+    breadcrumb: ""
+    items:
+      - title: Living Room Door Application
+        description: Designed for home decoration living room door scenes.
+        image: /images/home/scenario-application-living-room.jpg
+        body: Designed for home decoration living room door scenes.
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+    media:
+      - type: scenario-image
+        src: /images/home/scenario-application-living-room.jpg
+        alt: Scenario application living room
+        ratio: 16:7
+        exists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displaySrc: /images/demo/1200-900.png
+        usesDefaultImage: true
+        name: Scenario application living room
+        label: Scenario application living room
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification: []
+    layout:
+      fullBleed: false
+      containerWidth: 1000
+      sourceContainerWidth: 1000
+      columns: 1
+      gap: 24
+      paddingTop: 88
+      paddingBottom: 72
+      backgroundColor: "#FFFFFF"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: true
+    audit:
+      missingAssets:
+        - /images/home/scenario-application-living-room.jpg
+      mismatchTerms:
+        - floor
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #FFFFFF; --container: 1000px; --columns: 1; --gap: 24px; --pt: 88px; --pb: 72px; --title-size: 30px; --body-size: 14px; --title-color: #222222; --body-color: #666666; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-new-product-launch
+    order: 9
+    type: new-product-launch
+    name: 新品发布区
+    eyebrow: ""
+    title: New Product Launch
+    body: Explore our latest material colors and product textures designed for modern interiors.
+    breadcrumb: ""
+    items:
+      - title: Walnut Finish Door
+        image: /images/home/new-products/6024-gravel.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+      - title: Natural Oak Door
+        image: /images/home/new-products/6025-natural.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "02"
+        index: 2
+      - title: Stone Grey Door
+        image: /images/home/new-products/6026-gravel.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "03"
+        index: 3
+      - title: Walnut Texture Door
+        image: /images/home/new-products/6021-walnut.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "04"
+        index: 4
+      - title: Warm Grey Door
+        image: /images/home/new-products/6029-gravel.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "05"
+        index: 5
+    media:
+      - type: product-swatch-images
+        count: 5
+        ratio: 3:4
+        style: wood grain and neutral material samples
+        src: ""
+        exists: false
+        fallbackSrc: ""
+        displaySrc: ""
+        usesDefaultImage: false
+        alt: product-swatch-images
+        name: product-swatch-images
+        label: product-swatch-images
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification:
+      - 产品型号为参考图示例，正式上线前需替换为真实产品编号
+    layout:
+      fullBleed: false
+      containerWidth: 1500
+      sourceContainerWidth: 1100
+      columns: 5
+      gap: 22
+      paddingTop: 40
+      paddingBottom: 72
+      backgroundColor: "#FFFFFF"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/new-products/6024-gravel.jpg
+        - /images/home/new-products/6025-natural.jpg
+        - /images/home/new-products/6026-gravel.jpg
+        - /images/home/new-products/6021-walnut.jpg
+        - /images/home/new-products/6029-gravel.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 5; --gap: 22px; --pt: 40px; --pb: 72px; --title-size: 30px; --body-size: 13px; --title-color: #222222; --body-color: #666666; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(184,137,79,0.18); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
+  - id: home-news-display
+    order: 10
+    type: news-display
+    name: 新闻展示区
+    eyebrow: ""
+    title: News Display
+    body: ""
+    breadcrumb: ""
+    items:
+      - title: Carbon Crystal Door Design Update
+        date: January 8, 2025
+        image: /images/home/news-thumb-1.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+      - title: Carbon Crystal Door Design Update
+        date: January 8, 2025
+        image: /images/home/news-thumb-2.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "02"
+        index: 2
+      - title: Carbon Crystal Door Design Update
+        date: January 8, 2025
+        image: /images/home/news-thumb-3.jpg
+        body: ""
+        description: ""
+        imageExists: false
+        fallbackSrc: /images/demo/1200-900.png
+        displayImage: /images/demo/1200-900.png
+        usesDefaultImage: true
+        url: /contact/
+        buttons: []
+        step: "03"
+        index: 3
+    media:
+      - type: news-images
+        count: 4
+        ratio: mixed
+        style: factory, showroom and product news photos
+        src: ""
+        exists: false
+        fallbackSrc: ""
+        displaySrc: ""
+        usesDefaultImage: false
+        alt: news-images
+        name: news-images
+        label: news-images
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification:
+      - 新闻标题与日期为参考图占位内容，正式上线前需替换为真实文章
+    layout:
+      fullBleed: true
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 2
+      gap: 24
+      paddingTop: 88
+      paddingBottom: 88
+      backgroundColor: "#F4F4F2"
+      backgroundImage: ""
+      backgroundImageExists: false
+      backgroundFallbackImage: ""
+      backgroundDisplayImage: ""
+      backgroundDisplayExists: false
+    rendering:
+      dark: false
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/news-featured.jpg
+        - /images/home/news-thumb-1.jpg
+        - /images/home/news-thumb-2.jpg
+        - /images/home/news-thumb-3.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #F4F4F2; --container: 1500px; --columns: 2; --gap: 24px; --pt: 88px; --pb: 88px; --title-size: 30px; --body-size: 14px; --title-color: #222222; --body-color: #666666; --card-radius: 0px; --card-bg: #FFFFFF; --card-border: 1px solid #E2E2DE; --card-shadow: 0 10px 28px rgba(0,0,0,0.06); --media-height: 220px;"
+  - id: home-environmental-protection
+    order: 11
+    type: dark-feature-band
+    name: 环保优势区
+    eyebrow: ""
+    title: Environmental Protection
+    body: ""
+    breadcrumb: ""
+    items:
+      - title: Non-Toxic and Safe
+        description: Safe material choice for modern homes and commercial spaces.
+        icon: leaf
+        body: Safe material choice for modern homes and commercial spaces.
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "01"
+        index: 1
+      - title: Low Carbon
+        description: Environmentally conscious production and long-lasting material performance.
+        icon: circle-dot
+        body: Environmentally conscious production and long-lasting material performance.
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "02"
+        index: 2
+      - title: Water and Moisture Resistance
+        description: Designed for durable use and easier maintenance in everyday spaces.
+        icon: droplets
+        body: Designed for durable use and easier maintenance in everyday spaces.
+        image: ""
+        imageExists: false
+        fallbackSrc: ""
+        displayImage: ""
+        usesDefaultImage: false
+        url: /contact/
+        buttons: []
+        step: "03"
+        index: 3
+    media:
+      - type: background-image
+        src: /images/home/environmental-protection-bg.jpg
+        alt: Dark interior background for environmental protection section
+        ratio: full-width band
+        exists: false
+        fallbackSrc: /images/demo/2800-960.png
+        displaySrc: /images/demo/2800-960.png
+        usesDefaultImage: true
+        name: Dark interior background for environmental protection section
+        label: Dark interior background for environmental protection section
+    buttons: []
+    benefits: []
+    finishes: []
+    stats: []
+    filters: []
+    form:
+      fields: []
+      submitLabel: Submit
+      privacyNote: ""
+    factsNeedVerification:
+      - 环保、低碳、防水防潮等性能需根据真实检测报告确认
+    layout:
+      fullBleed: true
+      containerWidth: 1500
+      sourceContainerWidth: 1200
+      columns: 3
+      gap: 48
+      paddingTop: 88
+      paddingBottom: 88
+      backgroundColor: "#252525"
+      backgroundImage: /images/home/environmental-protection-bg.jpg
+      backgroundImageExists: false
+      backgroundFallbackImage: /images/demo/2800-960.png
+      backgroundDisplayImage: /images/demo/2800-960.png
+      backgroundDisplayExists: true
+    rendering:
+      dark: true
+      hasExistingImage: false
+      usesDefaultImage: true
+      hasMissingAssets: true
+      hasMismatchTerms: false
+    audit:
+      missingAssets:
+        - /images/home/environmental-protection-bg.jpg
+      mismatchTerms: []
+      consumedFields:
+        - layout
+        - style
+        - typography
+        - content
+        - components
+        - responsive
+      gate: review
+    cssVars: "--section-bg: #252525; --section-image: url('/images/demo/2800-960.png'); --container: 1500px; --columns: 3; --gap: 48px; --pt: 88px; --pb: 88px; --title-size: 32px; --body-size: 14px; --title-color: #FFFFFF; --body-color: #D8D8D8; --card-radius: 0px; --card-bg: rgba(255,255,255,0.07); --card-border: 1px solid rgba(215,178,122,0.24); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 220px;"
