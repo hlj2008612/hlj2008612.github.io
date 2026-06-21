@@ -1,4 +1,7 @@
 main:
+  - label: Home
+    url: /
+    hasChildren: false
   - label: Products
     url: /products/
     hasChildren: true

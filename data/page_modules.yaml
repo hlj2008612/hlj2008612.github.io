@@ -1438,7 +1438,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/modern-villa-interior-door-project/
             buttons: []
             step: "01"
             index: 1
@@ -1452,7 +1452,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/modern-villa-interior-door-project/
             buttons: []
             step: "02"
             index: 2
@@ -1466,7 +1466,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/modern-villa-interior-door-project/
             buttons: []
             step: "03"
             index: 3
@@ -1480,7 +1480,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/modern-villa-interior-door-project/
             buttons: []
             step: "04"
             index: 4
@@ -1494,7 +1494,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/modern-villa-interior-door-project/
             buttons: []
             step: "05"
             index: 5
@@ -1508,7 +1508,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/modern-villa-interior-door-project/
             buttons: []
             step: "06"
             index: 6
@@ -2225,7 +2225,7 @@ pages:
             image: /images/products/aurora-slim-frame-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2244,7 +2244,7 @@ pages:
             image: /images/products/siena-wood-grain-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2263,7 +2263,7 @@ pages:
             image: /images/products/milano-matte-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2282,7 +2282,7 @@ pages:
             image: /images/products/horizon-hidden-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2301,7 +2301,7 @@ pages:
             image: /images/products/verona-hotel-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2320,7 +2320,7 @@ pages:
             image: /images/products/atlas-office-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2339,7 +2339,7 @@ pages:
             image: /images/products/lumi-beige-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2358,7 +2358,7 @@ pages:
             image: /images/products/nova-custom-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2377,7 +2377,7 @@ pages:
             image: /images/products/eclipse-acoustic-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2396,7 +2396,7 @@ pages:
             image: /images/products/vista-glass-insert-door.jpg
             buttons:
               - label: View Details
-                url: /contact/
+                url: /products/aurora-walnut-carbon-crystal-door/
                 variant: secondary
               - label: Send Inquiry
                 url: /contact/
@@ -2424,7 +2424,7 @@ pages:
             label: product-card-images
         buttons:
           - label: View Details
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             variant: outline
           - label: Send Inquiry
             url: /contact/
@@ -5853,3 +5853,815 @@ pages:
       mismatchTerms: []
       renderedSectionCount: 8
       sourceSectionCount: 8
+  product-detail:
+    type: product-detail
+    title: Product Detail
+    route: /products/aurora-walnut-carbon-crystal-door/
+    sections:
+      - id: product-detail-hero
+        order: 1
+        type: product-hero
+        name: Product Detail Hero
+        eyebrow: "Products"
+        title: "Aurora Walnut"
+        subtitle: "Carbon Crystal Door"
+        body: "Aurora Walnut Carbon Crystal Door combines natural wood practicality with advanced carbon crystal technology, delivering exceptional stability, moisture resistance and rich wood-aesthetic elegance for premium interior spaces."
+        breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
+        bullets:
+          - "Premium carbon crystal surface, waterproof and moisture-resistant"
+          - "Ultra-stable structure, anti-deformation"
+          - "Honeycomb core is suitable for diverse access scenarios"
+          - "Excellent sound insulation for a quiet living experience"
+          - "Eco-friendly materials, healthy and safe"
+          - "Supports customized sizes and finishes"
+        downloadLabel: Download Catalog
+        downloadUrl: /contact/
+        buttons:
+          - label: Request Sample
+            url: /contact/
+            variant: primary
+          - label: Send Inquiry
+            url: /contact/
+            variant: secondary dark
+        items: []
+        media:
+          - type: hero-image
+            src: /images/products/aurora-walnut-hero.jpg
+            alt: "Aurora Walnut Carbon Crystal Door in modern interior"
+            ratio: 4:3
+            exists: false
+            fallbackSrc: /images/demo/1600-900.png
+            displaySrc: /images/demo/1600-900.png
+            usesDefaultImage: true
+            label: "Aurora Walnut Carbon Crystal Door in modern interior"
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Product names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#F8F4EE'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: product-thumbs
+        order: 2
+        type: media-row
+        name: Thumbnail Strip
+        eyebrow: ""
+        title: ""
+        body: ""
+        breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items: []
+        media:
+          - type: 
+            src: /images/demo/1000-1000.png
+            alt: "Door thumbnail 1"
+            exists: false
+            fallbackSrc: /images/demo/1000-1000.png
+            displaySrc: /images/demo/1000-1000.png
+            usesDefaultImage: true
+            label: "Detail 1"
+          - type: 
+            src: /images/demo/1000-1000.png
+            alt: "Door thumbnail 2"
+            exists: false
+            fallbackSrc: /images/demo/1000-1000.png
+            displaySrc: /images/demo/1000-1000.png
+            usesDefaultImage: true
+            label: "Detail 2"
+          - type: 
+            src: /images/demo/1000-1000.png
+            alt: "Door thumbnail 3"
+            exists: false
+            fallbackSrc: /images/demo/1000-1000.png
+            displaySrc: /images/demo/1000-1000.png
+            usesDefaultImage: true
+            label: "Detail 3"
+          - type: 
+            src: /images/demo/1200-900.png
+            alt: "Door thumbnail 4"
+            exists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displaySrc: /images/demo/1200-900.png
+            usesDefaultImage: true
+            label: "Detail 4"
+          - type: 
+            src: /images/demo/1000-1000.png
+            alt: "Door thumbnail 5"
+            exists: false
+            fallbackSrc: /images/demo/1000-1000.png
+            displaySrc: /images/demo/1000-1000.png
+            usesDefaultImage: true
+            label: "Detail 5"
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Product names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#F8F4EE'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: product-benefits
+        order: 3
+        type: benefit-grid
+        name: Benefit Icons Strip
+        eyebrow: ""
+        title: ""
+        body: ""
+        breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items:
+          - title: "Scratch Resistant"
+            description: "Resists scratches in surface protection"
+          - title: "Moisture Resistant"
+            description: "Stable in moisture and humidity"
+          - title: "Sound Insulation"
+            description: "Reduces noise and enhances privacy"
+          - title: "Easy Maintenance"
+            description: "Simple routine care easy to clean"
+          - title: "Eco-Friendly"
+            description: "Low emission materials healthy for interiors"
+          - title: "Stable Structure"
+            description: "Anti-deformation long service life"
+        media: []
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Product names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#F8F4EE'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: product-overview
+        order: 4
+        type: split-content
+        name: Product Overview Split
+        eyebrow: ""
+        title: "Product Overview"
+        subtitle: ''
+        body: "Aurora series embodies the perfect balance between nature and innovation. The carbon crystal surface faithfully reproduces the warmth of natural wood, while the internal engineered core delivers structural integrity, keeping long-term stability and performance.
+
+Designed for high-end residences, hotels, offices, and commercial projects, Aurora Walnut Carbon Crystal Door delivers a refined, minimalist aesthetic while maintaining durable, easy-care practicality."
+        breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items: []
+        media:
+          - type: 
+            src: /images/demo/1600-900.png
+            alt: "Product overview"
+            exists: false
+            fallbackSrc: /images/demo/1600-900.png
+            displaySrc: /images/demo/1600-900.png
+            usesDefaultImage: true
+            label: "Product overview"
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Product names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#F8F4EE'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: product-mini-features
+        order: 5
+        type: mini-features
+        name: Product Overview Mini Features
+        eyebrow: ""
+        title: ''
+        body: ''
+        breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items:
+          - title: Light Luxury Simple
+            description: ''
+          - title: Premium Quality
+            description: ''
+          - title: Durable Service
+            description: ''
+        media: []
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification: []
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 0
+          backgroundColor: '#F8F4EE'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: false
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 0px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: product-spec-and-finishes
+        order: 6
+        type: spec-and-finishes
+        name: Specifications and Finishes
+        eyebrow: ""
+        title: "Specifications"
+        body: ""
+        breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        items:
+          - title: ""
+            label: Door Type
+            value: Luxe Door / Thickened Door
+          - title: ""
+            label: Material
+            value: Carbon Crystal Board + Non-Wood Base
+          - title: ""
+            label: Surface Finish
+            value: Carbon Crystal Veneer / Wood Texture
+          - title: ""
+            label: Color
+            value: Walnut, Oak, Ash, Khaki White, Dark Gray
+          - title: ""
+            label: Opening Direction
+            value: Swing Left / Swing Right
+          - title: ""
+            label: Door Size
+            value: 2050 x 900mm (custom sizes available)
+          - title: ""
+            label: Door Thickness
+            value: 45mm / 50mm
+          - title: ""
+            label: Application
+            value: Residential / Hotel / Office / Villa / Commercial
+          - title: ""
+            label: Hardware System
+            value: Premium Hinges, Lock, Hinge Retainer (Optional)
+        media: []
+        finishes:
+          - "Walnut #8B5A2B"
+          - "Oak #C19A6B"
+          - "Ash #D2B48C"
+          - "Khaki White #E8DFCF"
+          - "Dark Gray #4A4A4A"
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        title2: "Colors & Finishes"
+        body2: "Five standard finishes plus full customization on request."
+        buttons:
+          - label: Custom Finish
+            url: /contact/
+            variant: outline
+        factsNeedVerification:
+          - Product names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#F8F4EE'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+  case-detail:
+    type: case-detail
+    title: Case Detail
+    route: /case-studies/modern-villa-interior-door-project/
+    sections:
+      - id: case-detail-hero
+        order: 1
+        type: case-hero
+        name: Case Detail Hero
+        eyebrow: "Case Studies"
+        title: "Modern Villa Interior"
+        subtitle: "Door Project"
+        body: ""
+        breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
+        tags:
+          - label: Shenzhen, China
+            icon: map-pin
+          - label: Residential Villa
+            icon: building
+          - label: Interior Door Solution
+            icon: door
+        buttons: []
+        items: []
+        media:
+          - type: hero-image
+            src: /images/cases/modern-villa-hero.jpg
+            alt: "Modern villa interior with carbon crystal doors"
+            ratio: 16:7
+            exists: false
+            fallbackSrc: /images/demo/1600-900.png
+            displaySrc: /images/demo/1600-900.png
+            usesDefaultImage: true
+            label: "Modern villa interior"
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Project names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: true
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#FFFFFF'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: case-overview
+        order: 2
+        type: case-overview
+        name: Project Overview
+        eyebrow: ""
+        title: "Project Overview"
+        body: "This modern villa project is located in Shenzhen, designed for a family of five who value natural materials, refined aesthetics, and a quiet, comfortable living environment. The design team required interior doors that combine minimal elegance with high performance—delivering privacy, durability, and a cohesive look across multiple spaces. Carbon Crystal Door provided a full-scope solution including product selection, custom finishes, precise sizing, and fast delivery to ensure perfect execution."
+        breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
+        specs:
+          - label: Project Type
+            value: Residential Villa
+          - label: Location
+            value: Shenzhen, China
+          - label: Door Style
+            value: Minimal Modern
+          - label: Finish
+            value: Oak Wood / Warm Stone
+          - label: Quantity
+            value: 78 Units
+          - label: Application Area
+            value: Living Room, Bedroom, Study, Corridor, Closet
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items: []
+        media: []
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Project names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 72
+          paddingBottom: 72
+          backgroundColor: '#FFFFFF'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: false
+          hasMissingAssets: false
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 72px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: case-gallery
+        order: 3
+        type: case-gallery
+        name: Project Gallery
+        eyebrow: ""
+        title: ""
+        body: ""
+        breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items: []
+        media:
+          - type: 
+            src: /images/demo/1600-900.png
+            alt: "Living room with carbon crystal door"
+            exists: false
+            fallbackSrc: /images/demo/1600-900.png
+            displaySrc: /images/demo/1600-900.png
+            usesDefaultImage: true
+            label: "Living Room"
+          - type: 
+            src: /images/demo/1200-900.png
+            alt: "Home office with door"
+            exists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displaySrc: /images/demo/1200-900.png
+            usesDefaultImage: true
+            label: "Home Office"
+          - type: 
+            src: /images/demo/1200-900.png
+            alt: "Bedroom with door"
+            exists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displaySrc: /images/demo/1200-900.png
+            usesDefaultImage: true
+            label: "Bedroom"
+          - type: 
+            src: /images/demo/1200-900.png
+            alt: "Hallway with doors"
+            exists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displaySrc: /images/demo/1200-900.png
+            usesDefaultImage: true
+            label: "Hallway"
+          - type: 
+            src: /images/demo/1200-900.png
+            alt: "Master bedroom"
+            exists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displaySrc: /images/demo/1200-900.png
+            usesDefaultImage: true
+            label: "Master Bedroom"
+          - type: 
+            src: /images/demo/1200-900.png
+            alt: "Closet with sliding door"
+            exists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displaySrc: /images/demo/1200-900.png
+            usesDefaultImage: true
+            label: "Closet"
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Project names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 0
+          paddingBottom: 72
+          backgroundColor: '#FFFFFF'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: case-solution
+        order: 4
+        type: case-solution
+        name: Our Solution
+        eyebrow: ""
+        title: "Our Solution"
+        body: ""
+        breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items:
+          - title: "Sound Insulation"
+            description: "Solid core structure and sealing design ensure excellent noise reduction, creating a peaceful living environment."
+            icon: sound
+          - title: "Moisture Resistance"
+            description: "Advanced carbon crystal board offers excellent water and moisture resistance, maintaining dimensional stability."
+            icon: droplet
+          - title: "Custom Size"
+            description: "Fully customizable sizes and specifications ensure perfect fit for every opening."
+            icon: ruler
+          - title: "Color Matching"
+            description: "Multiple wood grain colors to match different interior design styles."
+            icon: palette
+          - title: "Easy Maintenance"
+            description: "Scratch-resistant surface, easy to clean and maintain lasting beauty."
+            icon: brush
+          - title: "Natural Aesthetics"
+            description: "Understanding the client's needs for natural aesthetics, high performance, and long-term durability, we created a tailored solution that blends advanced materials with refined craftsmanship."
+            icon: leaf
+        media: []
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Project names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: true
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 88
+          paddingBottom: 88
+          backgroundColor: '#2A241E'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: true
+          hasExistingImage: false
+          usesDefaultImage: false
+          hasMissingAssets: false
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #2A241E; --container: 1500px; --columns: 1; --gap: 24px; --pt: 88px; --pb: 88px; --title-size: 32px; --body-size: 16px; --title-color: #FFFFFF; --body-color: #D8D8D8; --card-radius: 8px; --card-bg: rgba(255,255,255,0.07); --card-border: 1px solid rgba(215,178,122,0.24); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 360px;'
+      - id: case-products
+        order: 5
+        type: case-products
+        name: Products Used In This Project
+        eyebrow: ""
+        title: "Products Used In This Project"
+        body: ""
+        breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
+        bullets: []
+        downloadLabel: ''
+        downloadUrl: ''
+        buttons: []
+        items:
+          - title: "CCD-01 Oak Veneer Door"
+            description: "Carbon Oak veneer with vertical grain pattern. Natural colors including white, cream, light grey, and walnut."
+            image: /images/demo/1200-900.png
+            imageExists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displayImage: /images/demo/1200-900.png
+            usesDefaultImage: true
+            subtitle: "Carbon Crystal Board Door"
+          - title: "CCD-02 Warm Stone Door"
+            description: "Soft matte finish in warm stone tone with subtle texture pattern. Elegant texture with high durability."
+            image: /images/demo/1200-900.png
+            imageExists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displayImage: /images/demo/1200-900.png
+            usesDefaultImage: true
+            subtitle: "Carbon Crystal Board Door"
+          - title: "CCD-03 Walnut Door"
+            description: "Rich walnut texture brings depth and sophistication to private spaces."
+            image: /images/demo/1200-900.png
+            imageExists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displayImage: /images/demo/1200-900.png
+            usesDefaultImage: true
+            subtitle: "Carbon Crystal Board Door"
+          - title: "CCD-04 Powder Grey Door"
+            description: "Minimalist grey tone for a refined contemporary interior atmosphere."
+            image: /images/demo/1200-900.png
+            imageExists: false
+            fallbackSrc: /images/demo/1200-900.png
+            displayImage: /images/demo/1200-900.png
+            usesDefaultImage: true
+            subtitle: "Carbon Crystal Board Door"
+        media: []
+        finishes: []
+        benefits: []
+        stats: []
+        filters: []
+        form:
+          fields: []
+          submitLabel: Submit
+          privacyNote: ''
+        factsNeedVerification:
+          - Project names, copy and image paths are UI design examples awaiting source approval before publication.
+        layout:
+          fullBleed: false
+          containerWidth: 1500
+          sourceContainerWidth: 1320
+          columns: 1
+          gap: 24
+          paddingTop: 72
+          paddingBottom: 72
+          backgroundColor: '#FFFFFF'
+          backgroundImage: ''
+          backgroundImageExists: false
+          backgroundFallbackImage: ''
+          backgroundDisplayImage: ''
+          backgroundDisplayExists: false
+        rendering:
+          dark: false
+          hasExistingImage: false
+          usesDefaultImage: true
+          hasMissingAssets: true
+          hasMismatchTerms: false
+        audit:
+          missingAssets: []
+          mismatchTerms: []
+          consumedFields: [layout, style, typography, content, components, responsive]
+          gate: review
+        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 72px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'

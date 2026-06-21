@@ -7,7 +7,7 @@
   {{- $type := $section.type | default "custom" -}}
   {{- $isHero := or (eq $type "hero") (in $type "hero") (in $type "product-hero") (in $type "article-hero") -}}
   {{- $isPageBanner := and $isHero (not (in $type "product")) -}}
-  {{- $isProcess := or (in $type "process") (in $section.id "process") -}}
+  {{- $isProcess := or (in $type "process") (in $type "feature-cards") (in $section.id "process") -}}
   {{- $isFilter := or (in $type "filter") (in $section.id "filter") -}}
   {{- $isForm := or (in $type "form") (gt (len ($section.form.fields | default (slice))) 0) -}}
   {{- $isNarrow := lt (int ($section.layout.containerWidth | default 1320)) 1100 -}}
@@ -19,16 +19,30 @@
             {{ with $section.breadcrumb }}<p class="json-kicker">{{ . }}</p>{{ end }}
             {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
             <h1 class="json-title">{{ $section.title }}</h1>
+            {{ with $section.subtitle }}<p class="json-subtitle">{{ . }}</p>{{ end }}
             {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+            {{ with $section.bullets }}
+              <ul class="json-bullets">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            {{ end }}
             <div class="json-button-row">
               {{ range $section.buttons }}
                 {{- $button := . -}}
-                <a class="button {{ if in ((index $button "variant") | default "") "primary" }}primary{{ else }}secondary dark{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+                {{- $variant := (index $button "variant") | default "" -}}
+                <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
               {{ else }}
                 <a class="button primary" href="/contact/">Get a Quote</a>
                 <a class="button secondary dark" href="/products/">View Products</a>
               {{ end }}
             </div>
+            {{ with $section.downloadLabel }}
+              {{ if and . (gt (len .) 0) }}
+                <div class="json-download-row">
+                  <a class="button outline" href="{{ $section.downloadUrl | default "/contact/" }}">{{ . }} <span aria-hidden="true">-></span></a>
+                </div>
+              {{ end }}
+            {{ end }}
           </div>
           <div class="json-media" data-pagefind-ignore>
             {{ with $section.media }}
@@ -45,6 +59,289 @@
               <div class="json-faux-media"><span>{{ $section.title }}</span></div>
             {{ end }}
           </div>
+        </div>
+      {{ else if eq $type "media-row" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        {{ with $section.media }}
+          <div class="json-thumbs-row" data-pagefind-ignore>
+            {{ range . }}
+              {{- $media := . -}}
+              {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+              <div class="json-thumb">
+                {{ if $displaySrc }}
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Detail" }}">
+                {{ else }}
+                  <div class="json-faux-media"><span>{{ index $media "label" | default "Detail" }}</span></div>
+                {{ end }}
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      {{ else if eq $type "split-content" }}
+        <div class="json-split">
+          <div class="json-split-copy">
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body }}
+              {{ $paragraphs := split . "\n\n" }}
+              {{ range $paragraphs }}<p>{{ . }}</p>{{ end }}
+            {{ end }}
+          </div>
+          <div class="json-split-media" data-pagefind-ignore>
+            {{ with $section.media }}
+              {{ range first 1 . }}
+                {{- $media := . -}}
+                {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                {{ if $displaySrc }}
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Overview" }}">
+                {{ else }}
+                  <div class="json-faux-media"><span>{{ index $media "label" | default "Overview" }}</span></div>
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "spec-table" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="json-spec-table">
+          {{ range $section.items }}
+            {{- $item := . -}}
+            <div class="json-spec-row">
+              <span class="json-spec-label">{{ index $item "label" }}</span>
+              <span class="json-spec-value">{{ index $item "value" }}</span>
+            </div>
+          {{ end }}
+        </div>
+      {{ else if eq $type "finish-swatches" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="json-finish-swatches">
+          {{ range $section.finishes }}
+            {{- $swatch := . -}}
+            {{- $parts := split $swatch " " -}}
+            {{- $hex := index $parts (sub (len $parts) 1) -}}
+            {{- $nameParts := first (sub (len $parts) 1) $parts -}}
+            {{- $name := delimit $nameParts " " -}}
+            <div class="json-swatch">
+              <span class="json-swatch-chip" style="background:{{ $hex }}"></span>
+              <span class="json-swatch-label">{{ $name }}</span>
+            </div>
+          {{ end }}
+          {{ with $section.buttons }}
+            {{ range . }}
+              <a class="json-swatch json-swatch-custom" href="{{ index . "url" }}">
+                <span class="json-swatch-chip json-swatch-plus">+</span>
+                <span class="json-swatch-label">{{ index . "label" }}</span>
+              </a>
+            {{ end }}
+          {{ end }}
+        </div>
+      {{ else if eq $type "benefit-grid" }}
+        {{- $iconSvgs := dict
+          "Scratch Resistant" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M6 3h12l3 6-9 12L3 9z'/><path d='M3 9h18'/></svg>"
+          "Moisture Resistant" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M12 3c-4 5-7 8-7 12a7 7 0 1 0 14 0c0-4-3-7-7-12z'/></svg>"
+          "Sound Insulation" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M3 9v6h4l5 4V5L7 9H3z'/><path d='M16 6c2 2 2 10 0 12'/><path d='M19 3c4 4 4 14 0 18'/></svg>"
+          "Easy Maintenance" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M12 3l1.8 4.5L18 9l-4.2 1.5L12 15l-1.8-4.5L6 9l4.2-1.5z'/><path d='M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7z'/></svg>"
+          "Eco-Friendly" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M3 21c0-9 6-15 18-15 0 12-6 18-15 18a3 3 0 0 1-3-3z'/><path d='M3 21l9-9'/></svg>"
+          "Stable Structure" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'/><path d='M9 12l2 2 4-4'/></svg>"
+        -}}
+        <div class="json-grid json-benefit-grid">
+          {{ range $section.items }}
+            {{- $item := . -}}
+            {{- $title := index $item "title" -}}
+            {{- $icon := index $iconSvgs $title -}}
+            <article class="json-card">
+              {{ if $icon }}<div class="json-benefit-icon">{{ $icon | safeHTML }}</div>{{ end }}
+              <div class="json-card-body">
+                <h3>{{ $title }}</h3>
+                {{ with (index $item "description") }}<p>{{ . }}</p>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      {{ else if eq $type "mini-features" }}
+        {{- $miniIcons := dict
+          "Light Luxury Simple" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>"
+          "Premium Quality" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M12 3l2.5 5 5.5 1-4 4 1 5.5L12 16l-5 2.5 1-5.5-4-4 5.5-1z'/></svg>"
+          "Durable Service" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'/><path d='M9 12l2 2 4-4'/></svg>"
+        -}}
+        <div class="json-mini-features">
+          {{ range $section.items }}
+            {{- $item := . -}}
+            {{- $title := index $item "title" -}}
+            {{- $icon := index $miniIcons $title -}}
+            <div class="json-mini-feature">
+              {{ if $icon }}<span class="json-mini-icon">{{ $icon | safeHTML }}</span>{{ end }}
+              <span class="json-mini-label">{{ $title }}</span>
+            </div>
+          {{ end }}
+        </div>
+      {{ else if eq $type "spec-and-finishes" }}
+        <div class="json-spec-finishes">
+          <div class="json-spec-finishes-col">
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+            <div class="json-spec-table">
+              {{ range $section.items }}
+                {{- $item := . -}}
+                <div class="json-spec-row">
+                  <span class="json-spec-label">{{ index $item "label" }}</span>
+                  <span class="json-spec-value">{{ index $item "value" }}</span>
+                </div>
+              {{ end }}
+            </div>
+          </div>
+          <div class="json-spec-finishes-col">
+            {{ with $section.title2 }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body2 }}<p class="json-body">{{ . }}</p>{{ end }}
+            <div class="json-finish-swatches">
+              {{ range $section.finishes }}
+                {{- $swatch := . -}}
+                {{- $parts := split $swatch " " -}}
+                {{- $hex := index $parts (sub (len $parts) 1) -}}
+                {{- $nameParts := first (sub (len $parts) 1) $parts -}}
+                {{- $name := delimit $nameParts " " -}}
+                <div class="json-swatch">
+                  <span class="json-swatch-chip" style="background:{{ $hex }}"></span>
+                  <span class="json-swatch-label">{{ $name }}</span>
+                </div>
+              {{ end }}
+              {{ with $section.buttons }}
+                {{ range . }}
+                  <a class="json-swatch json-swatch-custom" href="{{ index . "url" }}">
+                    <span class="json-swatch-chip json-swatch-plus">+</span>
+                    <span class="json-swatch-label">{{ index . "label" }}</span>
+                  </a>
+                {{ end }}
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      {{ else if eq $type "case-hero" }}
+        <div class="json-hero-grid json-case-hero">
+          <div class="json-module-copy">
+            {{ with $section.breadcrumb }}<p class="json-kicker">{{ . }}</p>{{ end }}
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            <h1 class="json-title">{{ $section.title }}</h1>
+            {{ with $section.subtitle }}<p class="json-subtitle">{{ . }}</p>{{ end }}
+            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+            {{ with $section.tags }}
+              <div class="json-case-tags">
+                {{ range . }}
+                  <span class="json-case-tag">{{ index . "label" }}</span>
+                {{ end }}
+              </div>
+            {{ end }}
+          </div>
+          <div class="json-media" data-pagefind-ignore>
+            {{ with $section.media }}
+              {{ range first 1 . }}
+                {{- $media := . -}}
+                {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                {{ if $displaySrc }}
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Case visual" }}">
+                {{ else }}
+                  <div class="json-faux-media"><span>{{ index $media "label" | default "Case visual" }}</span></div>
+                {{ end }}
+              {{ end }}
+            {{ else }}
+              <div class="json-faux-media"><span>{{ $section.title }}</span></div>
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "case-overview" }}
+        <div class="json-case-overview">
+          <div class="json-case-overview-col">
+            {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body }}
+              {{ $paragraphs := split . "\n\n" }}
+              {{ range $paragraphs }}<p>{{ . }}</p>{{ end }}
+            {{ end }}
+          </div>
+          <div class="json-case-overview-col">
+            <div class="json-case-specs">
+              {{ range $section.specs }}
+                <div class="json-case-spec">
+                  <span class="json-case-spec-label">{{ index . "label" }}</span>
+                  <span class="json-case-spec-value">{{ index . "value" }}</span>
+                </div>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      {{ else if eq $type "case-gallery" }}
+        <div class="json-case-gallery">
+          {{ with $section.media }}
+            <div class="json-grid" data-pagefind-ignore>
+              <div class="json-gallery-main">
+                {{ range first 1 . }}
+                  {{- $media := . -}}
+                  {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                  {{ if $displaySrc }}
+                    <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Gallery" }}">
+                  {{ end }}
+                {{ end }}
+              </div>
+              <div class="json-gallery-thumbs">
+                {{ range . }}
+                  {{- $media := . -}}
+                  {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                  {{ if $displaySrc }}
+                    <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Thumbnail" }}">
+                  {{ end }}
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      {{ else if eq $type "case-solution" }}
+        <div class="json-case-solution">
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          <div class="json-grid json-solution-grid">
+            {{ range $section.items }}
+              {{- $item := . -}}
+              <div class="json-solution-item">
+                <h3>{{ index $item "title" }}</h3>
+                {{ with (index $item "description") }}<p>{{ . }}</p>{{ end }}
+              </div>
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "case-products" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="json-grid json-case-products">
+          {{ range $section.items }}
+            {{- $item := . -}}
+            <article class="json-card">
+              {{- $displayImage := (index $item "displayImage") | default (index $item "image") -}}
+              {{ if $displayImage }}
+                <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"></div>
+              {{ else if (index $item "image") }}
+                <div class="json-faux-media" data-pagefind-ignore><span>{{ index $item "title" }}</span></div>
+              {{ end }}
+              <div class="json-card-body">
+                {{ with (index $item "subtitle") }}<p class="json-card-subtitle">{{ . }}</p>{{ end }}
+                <h3>{{ index $item "title" }}</h3>
+                {{ with (index $item "description") }}<p>{{ . }}</p>{{ end }}
+              </div>
+            </article>
+          {{ end }}
         </div>
       {{ else }}
         <div class="json-section-head">
@@ -70,7 +367,10 @@
           <div class="json-grid{{ if $isProcess }} json-process-grid{{ end }}">
             {{ range . }}
               {{- $item := . -}}
-              <article class="json-card">
+              {{- $itemUrl := (index $item "url") | default "" -}}
+              {{- $hasUrl := and $itemUrl (gt (len $itemUrl) 0) -}}
+              <article class="json-card{{ if $hasUrl }} has-link{{ end }}">
+                {{ if $hasUrl }}<a href="{{ $itemUrl }}" class="json-card-link"></a>{{ end }}
                 {{- $displayImage := (index $item "displayImage") | default (index $item "image") -}}
                 {{ if $displayImage }}
                   <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"></div>
@@ -85,7 +385,8 @@
                     <div class="json-card-actions">
                       {{ range . }}
                         {{- $button := . -}}
-                        <a class="button {{ if in ((index $button "variant") | default "") "primary" }}primary{{ else }}secondary dark{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+                        {{- $variant := (index $button "variant") | default "" -}}
+                        <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
                       {{ end }}
                     </div>
                   {{ end }}
@@ -160,7 +461,8 @@
           <div class="json-button-row">
             {{ range $section.buttons }}
               {{- $button := . -}}
-              <a class="button {{ if in ((index $button "variant") | default "") "primary" }}primary{{ else }}secondary dark{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+              {{- $variant := (index $button "variant") | default "" -}}
+              <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
             {{ end }}
           </div>
         {{ end }}
