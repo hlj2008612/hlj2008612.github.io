@@ -5,7 +5,23 @@ slug: "how-carbon-crystal-doors-elevate-modern-interior-design"
 date: 2026-06-01
 lastmod: 2026-06-01
 draft: false
+sourceSystem: "sveltia"
+sourceContentId: "sveltia-how-carbon-crystal-doors-elevate-modern-interior-design"
+sourceImportId: "sveltia-content-desk-2026-06-01"
+sourceApprovedAt: "2026-06-01T00:00:00Z"
+productionReady: false
+image: ""
+imageAlt: ""
+summary: ""
+author: "Editorial Team"
+category: ""
+tags: []
+reviewStatus: "pending-review"
+createdBy: "sveltia-cms"
+relatedProducts: []
+relatedCases: []
 ---
+
 
 This detail page exists so the uploaded image2 article-detail JSON can be rendered and reviewed at a real Hugo URL.
 

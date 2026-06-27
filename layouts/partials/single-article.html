@@ -36,3 +36,6 @@
     </aside>
   </div>
 </article>
+{{- if .Params.geo -}}
+  {{ partial "geo-jsonld.html" . }}
+{{- end -}}
