@@ -370,7 +370,10 @@
               {{- $itemUrl := (index $item "url") | default "" -}}
               {{- $hasUrl := and $itemUrl (gt (len $itemUrl) 0) -}}
               <article class="json-card{{ if $hasUrl }} has-link{{ end }}">
-                {{ if $hasUrl }}<a href="{{ $itemUrl }}" class="json-card-link"></a>{{ end }}
+                {{/* TEMP-PRODUCT-CARD-URL-2026-07-06D: overlay-link only renders when card has no buttons; otherwise buttons own the clickable area. */}}
+                {{- $itemButtons := (index $item "buttons") | default (slice) -}}
+                {{- $hasNoButtons := eq (len $itemButtons) 0 -}}
+                {{ if and $hasUrl $hasNoButtons }}<a href="{{ $itemUrl }}" class="json-card-link"></a>{{ end }}
                 {{- $displayImage := (index $item "displayImage") | default (index $item "image") -}}
                 {{ if $displayImage }}
                   <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"></div>
