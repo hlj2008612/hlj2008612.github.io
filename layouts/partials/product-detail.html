@@ -1,0 +1,149 @@
+{{- $title := .Title -}}
+{{- $summary := .Params.summary | default .Params.description | default "" -}}
+{{- $rawImage := .Params.image | default "" -}}
+{{- if and $rawImage (not (or (hasPrefix $rawImage "/") (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://"))) -}}
+  {{- $rawImage = printf "/%s" $rawImage -}}
+{{- end -}}
+{{- $image := "" -}}
+{{- if or (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://") -}}
+  {{- $image = $rawImage -}}
+{{- else if and $rawImage (fileExists (printf "static%s" $rawImage)) -}}
+  {{- $image = $rawImage -}}
+{{- end -}}
+{{- $rawDimensionImage := .Params.dimensionImage | default "" -}}
+{{- if and $rawDimensionImage (not (or (hasPrefix $rawDimensionImage "/") (hasPrefix $rawDimensionImage "http://") (hasPrefix $rawDimensionImage "https://"))) -}}
+  {{- $rawDimensionImage = printf "/%s" $rawDimensionImage -}}
+{{- end -}}
+{{- $dimensionImage := "" -}}
+{{- if or (hasPrefix $rawDimensionImage "http://") (hasPrefix $rawDimensionImage "https://") -}}
+  {{- $dimensionImage = $rawDimensionImage -}}
+{{- else if and $rawDimensionImage (fileExists (printf "static%s" $rawDimensionImage)) -}}
+  {{- $dimensionImage = $rawDimensionImage -}}
+{{- end -}}
+{{- $features := .Params.features | default .Params.benefits | default (slice) -}}
+{{- $specs := .Params.specifications | default .Params.specs | default (slice) -}}
+<article class="json-product-detail" data-pagefind-body>
+  <section class="json-module is-hero">
+    <div class="json-module-inner">
+      <div class="json-hero-grid">
+        <div class="json-module-copy">
+          <p class="json-kicker"><a href="/products/">Products</a></p>
+          <h1 class="json-title">{{ $title }}</h1>
+          {{ with $summary }}<p class="json-subtitle">{{ . }}</p>{{ end }}
+          <div class="json-button-row">
+            <a class="button primary" href="/contact/">Get a Quote</a>
+            <a class="button secondary dark" href="/products/">View Products</a>
+          </div>
+        </div>
+        <div class="json-media" data-pagefind-ignore>
+          {{ if $image }}
+            <img src="{{ $image }}" alt="{{ .Params.imageAlt | default $title }}">
+          {{ else }}
+            <div class="json-faux-media"><span>{{ $title }}</span></div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{ if .Content }}
+    <section class="json-module">
+      <div class="json-module-inner">
+        <div class="json-section-head">
+          <p class="json-eyebrow">Overview</p>
+          <h2 class="json-title">{{ $title }}</h2>
+        </div>
+        <div class="json-body">{{ .Content }}</div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ if gt (len $features) 0 }}
+    <section class="json-module">
+      <div class="json-module-inner">
+        <div class="json-section-head">
+          <p class="json-eyebrow">Highlights</p>
+          <h2 class="json-title">Product Highlights</h2>
+        </div>
+        <div class="json-grid json-benefit-grid">
+          {{ range $features }}
+            {{- $featureTitle := . -}}
+            {{- $featureBody := "" -}}
+            {{- if reflect.IsMap . -}}
+              {{- $featureTitle = index . "title" | default (index . "label") | default "" -}}
+              {{- $featureBody = index . "body" | default (index . "description") | default "" -}}
+            {{- end -}}
+            <article class="json-card">
+              <div class="json-card-body">
+                <h3>{{ $featureTitle }}</h3>
+                {{ with $featureBody }}<p>{{ . }}</p>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ if gt (len $specs) 0 }}
+    <section class="json-module">
+      <div class="json-module-inner">
+        <div class="json-spec-finishes">
+          <div class="json-spec-finishes-col">
+            <p class="json-eyebrow">Specifications</p>
+            <h2 class="json-title">Technical Details</h2>
+            <div class="json-spec-table">
+              {{ range $label, $value := $specs }}
+                {{- $specLabel := $label -}}
+                {{- $specValue := $value -}}
+                {{- if reflect.IsMap $value -}}
+                  {{- $specLabel = index $value "label" | default $label -}}
+                  {{- $specValue = index $value "value" | default "" -}}
+                {{- end -}}
+                <div class="json-spec-row">
+                  <span class="json-spec-label">{{ $specLabel }}</span>
+                  <span class="json-spec-value">{{ $specValue }}</span>
+                </div>
+              {{ end }}
+            </div>
+          </div>
+          <div class="json-spec-finishes-col" data-pagefind-ignore>
+            {{ if $dimensionImage }}
+              <div class="json-media"><img src="{{ $dimensionImage }}" alt="{{ .Params.dimensionAlt | default (printf "%s dimensions" $title) }}"></div>
+            {{ else }}
+              <div class="json-faux-media"><span>{{ $title }}</span></div>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
+  {{- $related := partial "_markdown-list-items.html" (dict "Page" .CurrentSection "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
+  {{- $related = where $related "url" "!=" .RelPermalink -}}
+  {{ if gt (len $related) 0 }}
+    <section class="json-module">
+      <div class="json-module-inner">
+        <div class="json-section-head">
+          <p class="json-eyebrow">More Products</p>
+          <h2 class="json-title">Related Products</h2>
+        </div>
+        <div class="json-grid">
+          {{ range first 3 $related }}
+            <article class="json-card has-link">
+              <a href="{{ .url }}" class="json-card-link"></a>
+              {{ if .displayImage }}
+                <div class="json-card-media" data-pagefind-ignore><img src="{{ .displayImage }}" alt="{{ .title }}"></div>
+              {{ end }}
+              <div class="json-card-body">
+                <h3>{{ .title }}</h3>
+                {{ with .summary }}<p>{{ . }}</p>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+</article>

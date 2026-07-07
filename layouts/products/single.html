@@ -1,3 +1,7 @@
 {{ define "main" }}
-{{ partial "page-modules.html" (dict "pageType" "product-detail" "Page" .) }}
+{{- if eq .Section "products" -}}
+  {{ partial "product-detail.html" . }}
+{{- else -}}
+  {{ partial "page-modules.html" (dict "pageType" "product-detail" "Page" .) }}
+{{- end -}}
 {{ end }}

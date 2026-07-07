@@ -1,0 +1,61 @@
+{{- $page := .Page -}}
+{{- $kind := .kind | default "content" -}}
+{{- $includeDrafts := .includeDrafts | default false -}}
+{{- $items := slice -}}
+{{- range $index, $_ := $page.Pages.ByWeight -}}
+  {{- $reviewStatus := .Params.reviewStatus | default "" -}}
+  {{- $ops := .Params.ops | default dict -}}
+  {{- $createdBy := "" -}}
+  {{- with $ops -}}{{- $createdBy = .createdBy | default "" -}}{{- end -}}
+  {{- $requiresApproval := eq $createdBy "ops-admin" -}}
+  {{- $isPublic := and (not .Draft) (or (not $requiresApproval) (eq $reviewStatus "approved")) -}}
+  {{- if and .IsPage (or $includeDrafts $isPublic) -}}
+    {{- $summary := .Params.summary | default .Params.description | default .Summary | plainify -}}
+    {{- $rawImage := .Params.image | default "" -}}
+    {{- with .Params.legacySource -}}
+      {{- if not $rawImage -}}{{- $rawImage = .legacyImagePath | default "" -}}{{- end -}}
+    {{- end -}}
+    {{- if and $rawImage (not (or (hasPrefix $rawImage "/") (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://"))) -}}
+      {{- $rawImage = printf "/%s" $rawImage -}}
+    {{- end -}}
+    {{- $image := "" -}}
+    {{- if or (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://") -}}
+      {{- $image = $rawImage -}}
+    {{- else if and $rawImage (fileExists (printf "static%s" $rawImage)) -}}
+      {{- $image = $rawImage -}}
+    {{- end -}}
+    {{- $tags := .Params.tags | default .Params.topics | default .Params.keywords | default (slice) -}}
+    {{- $category := .Params.category | default .Params.productType | default "" -}}
+    {{- $sortOrder := add 100000000 $index -}}
+    {{- with .Params.weight -}}{{- $sortOrder = int . -}}{{- end -}}
+    {{- $buttonLabel := "View Details" -}}
+    {{- if eq $kind "product" -}}{{- $buttonLabel = "View Product" -}}{{- end -}}
+    {{- if eq $kind "case" -}}{{- $buttonLabel = "View Case" -}}{{- end -}}
+    {{- if eq $kind "article" -}}{{- $buttonLabel = "Read Article" -}}{{- end -}}
+    {{- $item := dict
+      "title" .Title
+      "body" $summary
+      "description" $summary
+      "summary" $summary
+      "image" $image
+      "displayImage" $image
+      "date" (.Date.Format "2006-01-02")
+      "tags" $tags
+      "topics" $tags
+      "category" $category
+      "application" $category
+      "projectType" (.Params.projectType | default "")
+      "productType" (.Params.productType | default "")
+      "specifications" (.Params.specifications | default .Params.specs | default (slice))
+      "url" .RelPermalink
+      "draft" .Draft
+      "reviewStatus" $reviewStatus
+      "sortOrder" $sortOrder
+      "weight" $sortOrder
+      "buttons" (slice (dict "label" $buttonLabel "url" .RelPermalink "variant" "primary"))
+    -}}
+    {{- $items = $items | append $item -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $items "sortOrder" "asc") -}}
+

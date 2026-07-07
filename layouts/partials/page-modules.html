@@ -3,7 +3,13 @@
 {{- $pages := $data.pages | default dict -}}
 {{- $page := index $pages $pageType | default dict -}}
 {{- $sections := $page.sections | default (slice) -}}
+{{- $itemOverrides := .itemOverrides | default dict -}}
   {{- range $section := $sections -}}
+  {{- $sectionId := $section.id | default "" -}}
+  {{- $sectionItems := $section.items | default (slice) -}}
+  {{- with (index $itemOverrides $sectionId) -}}
+    {{- if gt (len .) 0 -}}{{- $sectionItems = . -}}{{- end -}}
+  {{- end -}}
   {{- $type := $section.type | default "custom" -}}
   {{- $isHero := or (eq $type "hero") (in $type "hero") (in $type "product-hero") (in $type "article-hero") -}}
   {{- $isPageBanner := and $isHero (not (in $type "product")) -}}
@@ -11,7 +17,7 @@
   {{- $isFilter := or (in $type "filter") (in $section.id "filter") -}}
   {{- $isForm := or (in $type "form") (gt (len ($section.form.fields | default (slice))) 0) -}}
   {{- $isNarrow := lt (int ($section.layout.containerWidth | default 1320)) 1100 -}}
-  <section class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if $section.layout.backgroundDisplayExists }} has-bg-image{{ end }}" data-section="{{ $section.id }}" style="{{ $section.cssVars | safeCSS }}">
+  <section class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if $section.layout.backgroundDisplayExists }} has-bg-image{{ end }}" data-section="{{ $sectionId }}" style="{{ $section.cssVars | safeCSS }}">
     <div class="json-module-inner" data-pagefind-body>
       {{ if $isHero }}
         <div class="json-hero-grid">
@@ -363,7 +369,7 @@
           </div>
         {{ end }}
 
-        {{ with $section.items }}
+        {{ with $sectionItems }}
           <div class="json-grid{{ if $isProcess }} json-process-grid{{ end }}">
             {{ range . }}
               {{- $item := . -}}
@@ -460,7 +466,7 @@
           </div>
         {{ end }}
 
-        {{ if and (not $isForm) (eq (len ($section.items | default (slice))) 0) (gt (len ($section.buttons | default (slice))) 0) }}
+        {{ if and (not $isForm) (eq (len $sectionItems) 0) (gt (len ($section.buttons | default (slice))) 0) }}
           <div class="json-button-row">
             {{ range $section.buttons }}
               {{- $button := . -}}

@@ -1,3 +1,9 @@
 {{ define "main" }}
-{{ partial "page-modules.html" (dict "pageType" "product-list" "Page" .) }}
+{{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
+{{- $markdownProductItems := partial "_markdown-list-items.html" (dict "Page" . "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
+{{- $itemOverrides := dict -}}
+{{- if gt (len $markdownProductItems) 0 -}}
+  {{- $itemOverrides = dict "product-grid" $markdownProductItems -}}
+{{- end -}}
+{{ partial "page-modules.html" (dict "pageType" "product-list" "Page" . "itemOverrides" $itemOverrides) }}
 {{ end }}
