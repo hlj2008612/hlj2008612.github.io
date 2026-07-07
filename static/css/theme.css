@@ -1899,6 +1899,579 @@ main .container {
   }
 }
 
+/* Editorial product detail template */
+.door-product-detail {
+  background: #fffdf8;
+  color: #251f19;
+}
+
+.door-product-container {
+  width: min(1220px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.door-product-article-hero {
+  padding: 34px 0 24px;
+}
+
+.door-product-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 34px;
+  color: #6f6257;
+  font-size: 12px;
+}
+
+.door-product-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.door-product-breadcrumb a:hover {
+  color: #9b6a32;
+}
+
+.door-product-kicker {
+  margin: 0 0 12px;
+  color: #9b6a32;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.door-product-article-hero h1 {
+  max-width: 780px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4.4vw, 66px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.door-product-lede {
+  max-width: 720px;
+  margin: 20px 0 0;
+  color: #302923;
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.door-product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+  color: #4f453d;
+  font-size: 13px;
+}
+
+.door-product-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.door-product-meta span::before {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(155, 106, 50, 0.45);
+  border-radius: 50%;
+  color: #9b6a32;
+  font-size: 11px;
+  content: "i";
+}
+
+.door-product-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: clamp(42px, 6vw, 78px);
+  align-items: start;
+  padding-bottom: 78px;
+}
+
+.door-product-story {
+  min-width: 0;
+}
+
+.door-product-main-media,
+.door-product-inline-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f1ede5;
+}
+
+.door-product-main-media {
+  aspect-ratio: 16 / 7.2;
+  margin-bottom: 28px;
+}
+
+.door-product-main-media img,
+.door-product-inline-media img,
+.door-product-application-grid img,
+.door-product-related-grid img,
+.door-product-download-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.door-product-faux-media {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  color: #7b6b5d;
+}
+
+.door-product-section {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 44px;
+}
+
+.door-product-section-number {
+  color: #b8894f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.door-product-section h2 {
+  margin: 0 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 2.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.door-product-section p,
+.door-product-richtext {
+  color: #3f362f;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.door-product-richtext p {
+  margin-top: 0;
+}
+
+.door-product-split {
+  grid-template-columns: 42px minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+}
+
+.door-product-inline-media {
+  aspect-ratio: 1.45 / 1;
+}
+
+.door-product-checks {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.door-product-checks li {
+  position: relative;
+  padding-left: 24px;
+  color: #3f362f;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.door-product-checks li::before {
+  position: absolute;
+  left: 0;
+  color: #b8894f;
+  content: "✓";
+}
+
+.door-product-performance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.door-product-performance article {
+  min-width: 0;
+}
+
+.door-product-performance span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  border: 1px solid rgba(155, 106, 50, 0.35);
+  border-radius: 50%;
+  color: #9b6a32;
+  font-size: 22px;
+}
+
+.door-product-performance h3 {
+  margin: 0 0 5px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.door-product-performance p {
+  margin: 0;
+  color: #6a5d52;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.door-product-finishes {
+  grid-template-columns: 42px minmax(0, 1fr) 240px;
+  align-items: end;
+}
+
+.door-product-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(72px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.door-product-swatches span {
+  min-width: 0;
+}
+
+.door-product-swatches i {
+  display: block;
+  aspect-ratio: 1.8 / 1;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(58, 45, 34, 0.14);
+}
+
+.door-product-swatches b {
+  display: block;
+  margin-top: 7px;
+  color: #5d5148;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.door-product-finishes blockquote {
+  margin: 0;
+  padding: 34px 28px;
+  background: #f7efe3;
+  color: #2d241c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.door-product-finishes blockquote::before {
+  display: block;
+  margin-bottom: 8px;
+  color: #b8894f;
+  font-size: 42px;
+  line-height: 0.6;
+  content: "“";
+}
+
+.door-product-application-grid,
+.door-product-related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.door-product-application-grid article,
+.door-product-related-grid article {
+  min-width: 0;
+}
+
+.door-product-application-grid img,
+.door-product-related-grid img {
+  aspect-ratio: 1.45 / 1;
+  height: auto;
+  border-radius: 4px;
+  background: #f1ede5;
+}
+
+.door-product-application-grid h3,
+.door-product-related-grid h3 {
+  margin: 12px 0 5px;
+  font-size: 13px;
+}
+
+.door-product-application-grid p,
+.door-product-related-grid p {
+  margin: 0;
+  color: #62574d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.door-product-spec-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 18px;
+  border-top: 1px solid rgba(155, 106, 50, 0.16);
+}
+
+.door-product-spec-table div {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.55fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(155, 106, 50, 0.16);
+}
+
+.door-product-spec-table span {
+  color: #897868;
+  font-size: 12px;
+}
+
+.door-product-spec-table strong {
+  color: #332b25;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.door-product-related {
+  margin-top: 58px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(155, 106, 50, 0.16);
+}
+
+.door-product-related h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.door-product-related-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.door-product-related-grid a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.door-product-sidebar {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 28px;
+}
+
+.door-product-side-card {
+  padding: 24px;
+  border: 1px solid rgba(79, 64, 49, 0.13);
+  background: #fffdfa;
+}
+
+.door-product-side-card h2,
+.door-product-download-card h2 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.door-product-toc {
+  padding: 22px 0;
+}
+
+.door-product-toc h2 {
+  padding: 0 22px;
+}
+
+.door-product-toc a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 22px;
+  color: #3a312a;
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.door-product-toc a:hover,
+.door-product-toc a:first-of-type {
+  background: #f6ecdf;
+}
+
+.door-product-toc span {
+  color: #b8894f;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.door-product-team-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid rgba(155, 106, 50, 0.4);
+  border-radius: 50%;
+  color: #b8894f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+}
+
+.door-product-side-card p,
+.door-product-download-card p {
+  color: #5c5148;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.door-product-side-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 1px solid #2d241c;
+  color: #2d241c;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.door-product-download-card {
+  position: relative;
+  min-height: 240px;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  padding: 24px;
+  background: #241d17;
+  color: #fff;
+}
+
+.door-product-download-card img {
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+}
+
+.door-product-download-card div {
+  position: relative;
+}
+
+.door-product-download-card h2,
+.door-product-download-card p {
+  color: #fff;
+}
+
+.door-product-download-card a {
+  color: #e2b875;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 1080px) {
+  .door-product-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .door-product-sidebar {
+    position: static;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .door-product-split,
+  .door-product-finishes {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .door-product-inline-media,
+  .door-product-finishes blockquote {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 10px 0 12px;
+  }
+
+  .brand.has-logo {
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: min(var(--brand-logo-mobile-width), 46vw);
+    height: auto;
+  }
+
+  .nav {
+    width: 100%;
+    gap: 10px 14px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .header-button {
+    width: auto;
+    min-height: 38px;
+  }
+
+  .door-product-container {
+    width: min(100% - 32px, 1220px);
+  }
+
+  .door-product-article-hero {
+    padding-top: 24px;
+  }
+
+  .door-product-breadcrumb {
+    margin-bottom: 24px;
+  }
+
+  .door-product-main-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .door-product-section,
+  .door-product-split,
+  .door-product-finishes {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .door-product-inline-media,
+  .door-product-finishes blockquote {
+    grid-column: auto;
+  }
+
+  .door-product-performance,
+  .door-product-swatches,
+  .door-product-application-grid,
+  .door-product-related-grid,
+  .door-product-spec-table,
+  .door-product-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .door-product-sidebar {
+    gap: 18px;
+  }
+}
+
 /* Case Detail Styles */
 [data-section="case-detail-hero"] .json-case-hero {
   display: grid;

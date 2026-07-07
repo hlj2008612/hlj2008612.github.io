@@ -1,6 +1,23 @@
 {{- $title := .Title -}}
 {{- $summary := .Params.summary | default .Params.description | default "" -}}
+{{- $demoPages := hugo.Data.page_modules.pages | default dict -}}
+{{- $demo := index $demoPages "product-detail" | default dict -}}
+{{- $sections := $demo.sections | default (slice) -}}
+{{- $heroMatches := where $sections "id" "product-detail-hero" -}}
+{{- $benefitMatches := where $sections "id" "product-benefits" -}}
+{{- $overviewMatches := where $sections "id" "product-overview" -}}
+{{- $specMatches := where $sections "id" "product-spec-and-finishes" -}}
+{{- $hero := dict -}}
+{{- $benefitSection := dict -}}
+{{- $overview := dict -}}
+{{- $specSection := dict -}}
+{{- if gt (len $heroMatches) 0 -}}{{- $hero = index $heroMatches 0 -}}{{- end -}}
+{{- if gt (len $benefitMatches) 0 -}}{{- $benefitSection = index $benefitMatches 0 -}}{{- end -}}
+{{- if gt (len $overviewMatches) 0 -}}{{- $overview = index $overviewMatches 0 -}}{{- end -}}
+{{- if gt (len $specMatches) 0 -}}{{- $specSection = index $specMatches 0 -}}{{- end -}}
+
 {{- $rawImage := .Params.image | default "" -}}
+{{- if hasPrefix $rawImage "static/" -}}{{- $rawImage = strings.TrimPrefix "static" $rawImage -}}{{- end -}}
 {{- if and $rawImage (not (or (hasPrefix $rawImage "/") (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://"))) -}}
   {{- $rawImage = printf "/%s" $rawImage -}}
 {{- end -}}
@@ -10,7 +27,9 @@
 {{- else if and $rawImage (fileExists (printf "static%s" $rawImage)) -}}
   {{- $image = $rawImage -}}
 {{- end -}}
+
 {{- $rawDimensionImage := .Params.dimensionImage | default "" -}}
+{{- if hasPrefix $rawDimensionImage "static/" -}}{{- $rawDimensionImage = strings.TrimPrefix "static" $rawDimensionImage -}}{{- end -}}
 {{- if and $rawDimensionImage (not (or (hasPrefix $rawDimensionImage "/") (hasPrefix $rawDimensionImage "http://") (hasPrefix $rawDimensionImage "https://"))) -}}
   {{- $rawDimensionImage = printf "/%s" $rawDimensionImage -}}
 {{- end -}}
@@ -20,79 +39,160 @@
 {{- else if and $rawDimensionImage (fileExists (printf "static%s" $rawDimensionImage)) -}}
   {{- $dimensionImage = $rawDimensionImage -}}
 {{- end -}}
-{{- $features := .Params.features | default .Params.benefits | default (slice) -}}
-{{- $specs := .Params.specifications | default .Params.specs | default (slice) -}}
-<article class="json-product-detail" data-pagefind-body>
-  <section class="json-module is-hero">
-    <div class="json-module-inner">
-      <div class="json-hero-grid">
-        <div class="json-module-copy">
-          <p class="json-kicker"><a href="/products/">Products</a></p>
-          <h1 class="json-title">{{ $title }}</h1>
-          {{ with $summary }}<p class="json-subtitle">{{ . }}</p>{{ end }}
-          <div class="json-button-row">
-            <a class="button primary" href="/contact/">Get a Quote</a>
-            <a class="button secondary dark" href="/products/">View Products</a>
-          </div>
-        </div>
-        <div class="json-media" data-pagefind-ignore>
-          {{ if $image }}
-            <img src="{{ $image }}" alt="{{ .Params.imageAlt | default $title }}">
-          {{ else }}
-            <div class="json-faux-media"><span>{{ $title }}</span></div>
-          {{ end }}
-        </div>
+
+{{- $heroImage := $image -}}
+{{- if not $heroImage -}}
+  {{- with $hero.media -}}
+    {{- range first 1 . -}}
+      {{- $src := index . "src" | default "" -}}
+      {{- $display := index . "displaySrc" | default $src -}}
+      {{- if and $src (fileExists (printf "static%s" $src)) -}}
+        {{- $heroImage = $src -}}
+      {{- else -}}
+        {{- $heroImage = $display -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $overviewImage := $dimensionImage | default "/images/products/aurora-walnut-overview.jpg" -}}
+{{- if not (fileExists (printf "static%s" $overviewImage)) -}}{{- $overviewImage = $heroImage -}}{{- end -}}
+{{- $thumbs := slice "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-room.jpg" -}}
+{{- $features := .Params.features | default .Params.benefits | default $benefitSection.items | default (slice) -}}
+{{- $specs := .Params.specifications | default .Params.specs | default $specSection.items | default (slice) -}}
+{{- $finishes := $specSection.finishes | default (slice "Walnut #8B5A2B" "Oak #C19A6B" "Ash Gray #B8A997" "Warm Beige #DED2BE" "Charcoal #4A4A4A") -}}
+{{- $overviewBody := $overview.body | default $summary -}}
+{{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
+{{- $related := partial "_markdown-list-items.html" (dict "Page" .CurrentSection "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
+{{- $related = where $related "url" "!=" .RelPermalink -}}
+
+<article class="door-product-detail" data-pagefind-body>
+  <header class="door-product-article-hero">
+    <div class="door-product-container">
+      <nav class="door-product-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><span>{{ $title }}</span>
+      </nav>
+      <p class="door-product-kicker">Product Inspiration</p>
+      <h1>{{ $title }}</h1>
+      {{ with $summary }}<p class="door-product-lede">{{ . }}</p>{{ end }}
+      <div class="door-product-meta">
+        <span>Carbon Crystal Door Team</span>
+        <span>{{ .Date.Format "Jan 2, 2006" }}</span>
+        <span>Product guide</span>
       </div>
     </div>
-  </section>
+  </header>
 
-  {{ if .Content }}
-    <section class="json-module">
-      <div class="json-module-inner">
-        <div class="json-section-head">
-          <p class="json-eyebrow">Overview</p>
-          <h2 class="json-title">{{ $title }}</h2>
-        </div>
-        <div class="json-body">{{ .Content }}</div>
-      </div>
-    </section>
-  {{ end }}
+  <div class="door-product-container door-product-shell">
+    <main class="door-product-story">
+      <figure class="door-product-main-media" data-pagefind-ignore>
+        {{ if $heroImage }}
+          <img src="{{ $heroImage }}" alt="{{ .Params.imageAlt | default $title }}">
+        {{ else }}
+          <div class="door-product-faux-media">{{ $title }}</div>
+        {{ end }}
+      </figure>
 
-  {{ if gt (len $features) 0 }}
-    <section class="json-module">
-      <div class="json-module-inner">
-        <div class="json-section-head">
-          <p class="json-eyebrow">Highlights</p>
-          <h2 class="json-title">Product Highlights</h2>
-        </div>
-        <div class="json-grid json-benefit-grid">
-          {{ range $features }}
-            {{- $featureTitle := . -}}
-            {{- $featureBody := "" -}}
-            {{- if reflect.IsMap . -}}
-              {{- $featureTitle = index . "title" | default (index . "label") | default "" -}}
-              {{- $featureBody = index . "body" | default (index . "description") | default "" -}}
-            {{- end -}}
-            <article class="json-card">
-              <div class="json-card-body">
-                <h3>{{ $featureTitle }}</h3>
-                {{ with $featureBody }}<p>{{ . }}</p>{{ end }}
-              </div>
-            </article>
+      <section id="standard" class="door-product-section">
+        <span class="door-product-section-number">01</span>
+        <div>
+          <h2>The New Standard in Interior Doors</h2>
+          {{ if .Content }}
+            <div class="door-product-richtext">{{ .Content }}</div>
+          {{ else }}
+            <p>{{ $overviewBody }}</p>
           {{ end }}
         </div>
-      </div>
-    </section>
-  {{ end }}
+      </section>
 
-  {{ if gt (len $specs) 0 }}
-    <section class="json-module">
-      <div class="json-module-inner">
-        <div class="json-spec-finishes">
-          <div class="json-spec-finishes-col">
-            <p class="json-eyebrow">Specifications</p>
-            <h2 class="json-title">Technical Details</h2>
-            <div class="json-spec-table">
+      <section id="material" class="door-product-section door-product-split">
+        <span class="door-product-section-number">02</span>
+        <div class="door-product-copy">
+          <h2>Advanced Carbon Crystal Material</h2>
+          <p>{{ $overviewBody }}</p>
+          <ul class="door-product-checks">
+            {{ range first 5 $features }}
+              {{- $featureTitle := . -}}
+              {{- if reflect.IsMap . -}}{{- $featureTitle = index . "title" | default (index . "label") | default "" -}}{{- end -}}
+              {{ with $featureTitle }}<li>{{ . }}</li>{{ end }}
+            {{ end }}
+          </ul>
+        </div>
+        <figure class="door-product-inline-media" data-pagefind-ignore>
+          {{ if $overviewImage }}<img src="{{ $overviewImage }}" alt="{{ $title }} material detail">{{ end }}
+        </figure>
+      </section>
+
+      <section id="performance" class="door-product-section door-product-split">
+        <span class="door-product-section-number">03</span>
+        <div class="door-product-copy">
+          <h2>Performance You Can Feel</h2>
+          <p>Engineered for everyday comfort, refined interiors, and long-term use across residential and commercial spaces.</p>
+          <div class="door-product-performance">
+            {{ range first 4 $features }}
+              {{- $featureTitle := . -}}
+              {{- $featureBody := "" -}}
+              {{- if reflect.IsMap . -}}
+                {{- $featureTitle = index . "title" | default (index . "label") | default "" -}}
+                {{- $featureBody = index . "body" | default (index . "description") | default "" -}}
+              {{- end -}}
+              <article>
+                <span aria-hidden="true">◇</span>
+                <h3>{{ $featureTitle }}</h3>
+                {{ with $featureBody }}<p>{{ . }}</p>{{ end }}
+              </article>
+            {{ end }}
+          </div>
+        </div>
+        <figure class="door-product-inline-media" data-pagefind-ignore>
+          {{ if $heroImage }}<img src="{{ $heroImage }}" alt="{{ $title }} installed interior">{{ end }}
+        </figure>
+      </section>
+
+      <section id="finishes" class="door-product-section door-product-finishes">
+        <span class="door-product-section-number">04</span>
+        <div>
+          <h2>Design Freedom & Custom Finishes</h2>
+          <p>Choose from natural wood textures, soft neutrals, stone-inspired surfaces, and project-specific custom colors.</p>
+          <div class="door-product-swatches">
+            {{ range $finishes }}
+              {{- $parts := split . " " -}}
+              {{- $hex := index $parts (sub (len $parts) 1) -}}
+              {{- $name := delimit (first (sub (len $parts) 1) $parts) " " -}}
+              <span>
+                <i style="background: {{ $hex | safeCSS }}"></i>
+                <b>{{ $name }}</b>
+              </span>
+            {{ end }}
+          </div>
+        </div>
+        <blockquote>Design is not just what it looks like and feels like. Design is how it works.</blockquote>
+      </section>
+
+      <section id="spaces" class="door-product-section">
+        <span class="door-product-section-number">05</span>
+        <div>
+          <h2>Perfect for Every Modern Space</h2>
+          <p>Carbon crystal doors integrate with private residences, hotels, apartments, villas, and commercial interiors.</p>
+          <div class="door-product-application-grid">
+            {{ range $index, $thumb := $thumbs }}
+              {{- $labels := slice "Bedrooms" "Villas" "Hotels" "Apartments" -}}
+              <article>
+                {{ if fileExists (printf "static%s" $thumb) }}<img src="{{ $thumb }}" alt="{{ index $labels $index }} with carbon crystal door">{{ end }}
+                <h3>{{ index $labels $index }}</h3>
+                <p>Balanced privacy, clean surfaces, and warm modern finishes.</p>
+              </article>
+            {{ end }}
+          </div>
+        </div>
+      </section>
+
+      {{ if gt (len $specs) 0 }}
+        <section id="specs" class="door-product-section">
+          <span class="door-product-section-number">06</span>
+          <div>
+            <h2>Sustainable Choice, Lasting Value</h2>
+            <p>Review the key specification fields available for this product before confirming project requirements.</p>
+            <div class="door-product-spec-table">
               {{ range $label, $value := $specs }}
                 {{- $specLabel := $label -}}
                 {{- $specValue := $value -}}
@@ -100,50 +200,53 @@
                   {{- $specLabel = index $value "label" | default $label -}}
                   {{- $specValue = index $value "value" | default "" -}}
                 {{- end -}}
-                <div class="json-spec-row">
-                  <span class="json-spec-label">{{ $specLabel }}</span>
-                  <span class="json-spec-value">{{ $specValue }}</span>
-                </div>
+                <div><span>{{ $specLabel }}</span><strong>{{ $specValue }}</strong></div>
               {{ end }}
             </div>
           </div>
-          <div class="json-spec-finishes-col" data-pagefind-ignore>
-            {{ if $dimensionImage }}
-              <div class="json-media"><img src="{{ $dimensionImage }}" alt="{{ .Params.dimensionAlt | default (printf "%s dimensions" $title) }}"></div>
-            {{ else }}
-              <div class="json-faux-media"><span>{{ $title }}</span></div>
+        </section>
+      {{ end }}
+
+      {{ if gt (len $related) 0 }}
+        <section class="door-product-related" aria-labelledby="related-products-title">
+          <h2 id="related-products-title">More Carbon Crystal Door Products</h2>
+          <div class="door-product-related-grid">
+            {{ range first 3 $related }}
+              <article>
+                {{ with .displayImage }}<img src="{{ . }}" alt="{{ $.Title }}" data-pagefind-ignore>{{ end }}
+                <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+                {{ with .summary }}<p>{{ . }}</p>{{ end }}
+              </article>
             {{ end }}
           </div>
-        </div>
-      </div>
-    </section>
-  {{ end }}
+        </section>
+      {{ end }}
+    </main>
 
-  {{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
-  {{- $related := partial "_markdown-list-items.html" (dict "Page" .CurrentSection "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
-  {{- $related = where $related "url" "!=" .RelPermalink -}}
-  {{ if gt (len $related) 0 }}
-    <section class="json-module">
-      <div class="json-module-inner">
-        <div class="json-section-head">
-          <p class="json-eyebrow">More Products</p>
-          <h2 class="json-title">Related Products</h2>
-        </div>
-        <div class="json-grid">
-          {{ range first 3 $related }}
-            <article class="json-card has-link">
-              <a href="{{ .url }}" class="json-card-link"></a>
-              {{ if .displayImage }}
-                <div class="json-card-media" data-pagefind-ignore><img src="{{ .displayImage }}" alt="{{ .title }}"></div>
-              {{ end }}
-              <div class="json-card-body">
-                <h3>{{ .title }}</h3>
-                {{ with .summary }}<p>{{ . }}</p>{{ end }}
-              </div>
-            </article>
-          {{ end }}
+    <aside class="door-product-sidebar" data-pagefind-ignore>
+      <div class="door-product-side-card door-product-toc">
+        <h2>On This Page</h2>
+        <a href="#standard"><span>01</span>The New Standard in Interior Doors</a>
+        <a href="#material"><span>02</span>Advanced Carbon Crystal Material</a>
+        <a href="#performance"><span>03</span>Performance You Can Feel</a>
+        <a href="#finishes"><span>04</span>Design Freedom & Custom Finishes</a>
+        <a href="#spaces"><span>05</span>Perfect for Every Modern Space</a>
+        {{ if gt (len $specs) 0 }}<a href="#specs"><span>06</span>Sustainable Choice, Lasting Value</a>{{ end }}
+      </div>
+      <div class="door-product-side-card">
+        <span class="door-product-team-mark">C</span>
+        <h2>Carbon Crystal Door Team</h2>
+        <p>Experts in carbon crystal door innovation, manufacturing, and project solutions.</p>
+        <a class="door-product-side-button" href="/articles/">View All Articles</a>
+      </div>
+      <div class="door-product-download-card">
+        {{ if $heroImage }}<img src="{{ $heroImage }}" alt="" aria-hidden="true">{{ end }}
+        <div>
+          <h2>Carbon Crystal Doors Product Brochure</h2>
+          <p>Explore materials, finishes, configurations, and project usage in detail.</p>
+          <a href="/contact/">Download PDF <span aria-hidden="true">-></span></a>
         </div>
       </div>
-    </section>
-  {{ end }}
+    </aside>
+  </div>
 </article>
