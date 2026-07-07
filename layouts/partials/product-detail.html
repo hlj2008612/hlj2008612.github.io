@@ -15,6 +15,12 @@
 {{- if gt (len $benefitMatches) 0 -}}{{- $benefitSection = index $benefitMatches 0 -}}{{- end -}}
 {{- if gt (len $overviewMatches) 0 -}}{{- $overview = index $overviewMatches 0 -}}{{- end -}}
 {{- if gt (len $specMatches) 0 -}}{{- $specSection = index $specMatches 0 -}}{{- end -}}
+{{- $slug := .Params.slug | default .File.ContentBaseName -}}
+{{- $isAuroraDemo := eq $slug "aurora-walnut-carbon-crystal-door" -}}
+{{- $neutralHero := "/images/demo/1600-900.png" -}}
+{{- $neutralOverview := "/images/demo/1200-900.png" -}}
+{{- $neutralPerformance := "/images/demo/960-1200.png" -}}
+{{- $neutralThumbs := slice "/images/demo/1200-900.png" "/images/demo/1000-1000.png" "/images/demo/1600-900.png" "/images/demo/960-1200.png" -}}
 
 {{- $rawImage := .Params.image | default "" -}}
 {{- if hasPrefix $rawImage "static/" -}}{{- $rawImage = strings.TrimPrefix "static" $rawImage -}}{{- end -}}
@@ -28,20 +34,32 @@
   {{- $image = $rawImage -}}
 {{- end -}}
 
-{{- $rawDimensionImage := .Params.dimensionImage | default "" -}}
-{{- if hasPrefix $rawDimensionImage "static/" -}}{{- $rawDimensionImage = strings.TrimPrefix "static" $rawDimensionImage -}}{{- end -}}
-{{- if and $rawDimensionImage (not (or (hasPrefix $rawDimensionImage "/") (hasPrefix $rawDimensionImage "http://") (hasPrefix $rawDimensionImage "https://"))) -}}
-  {{- $rawDimensionImage = printf "/%s" $rawDimensionImage -}}
+{{- $rawOverviewImage := .Params.overviewImage | default .Params.materialImage | default .Params.dimensionImage | default "" -}}
+{{- if hasPrefix $rawOverviewImage "static/" -}}{{- $rawOverviewImage = strings.TrimPrefix "static" $rawOverviewImage -}}{{- end -}}
+{{- if and $rawOverviewImage (not (or (hasPrefix $rawOverviewImage "/") (hasPrefix $rawOverviewImage "http://") (hasPrefix $rawOverviewImage "https://"))) -}}
+  {{- $rawOverviewImage = printf "/%s" $rawOverviewImage -}}
 {{- end -}}
-{{- $dimensionImage := "" -}}
-{{- if or (hasPrefix $rawDimensionImage "http://") (hasPrefix $rawDimensionImage "https://") -}}
-  {{- $dimensionImage = $rawDimensionImage -}}
-{{- else if and $rawDimensionImage (fileExists (printf "static%s" $rawDimensionImage)) -}}
-  {{- $dimensionImage = $rawDimensionImage -}}
+{{- $overviewImage := "" -}}
+{{- if or (hasPrefix $rawOverviewImage "http://") (hasPrefix $rawOverviewImage "https://") -}}
+  {{- $overviewImage = $rawOverviewImage -}}
+{{- else if and $rawOverviewImage (fileExists (printf "static%s" $rawOverviewImage)) -}}
+  {{- $overviewImage = $rawOverviewImage -}}
+{{- end -}}
+
+{{- $rawPerformanceImage := .Params.performanceImage | default "" -}}
+{{- if hasPrefix $rawPerformanceImage "static/" -}}{{- $rawPerformanceImage = strings.TrimPrefix "static" $rawPerformanceImage -}}{{- end -}}
+{{- if and $rawPerformanceImage (not (or (hasPrefix $rawPerformanceImage "/") (hasPrefix $rawPerformanceImage "http://") (hasPrefix $rawPerformanceImage "https://"))) -}}
+  {{- $rawPerformanceImage = printf "/%s" $rawPerformanceImage -}}
+{{- end -}}
+{{- $performanceImage := "" -}}
+{{- if or (hasPrefix $rawPerformanceImage "http://") (hasPrefix $rawPerformanceImage "https://") -}}
+  {{- $performanceImage = $rawPerformanceImage -}}
+{{- else if and $rawPerformanceImage (fileExists (printf "static%s" $rawPerformanceImage)) -}}
+  {{- $performanceImage = $rawPerformanceImage -}}
 {{- end -}}
 
 {{- $heroImage := $image -}}
-{{- if not $heroImage -}}
+{{- if and (not $heroImage) $isAuroraDemo -}}
   {{- with $hero.media -}}
     {{- range first 1 . -}}
       {{- $src := index . "src" | default "" -}}
@@ -54,13 +72,75 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $overviewImage := $dimensionImage | default "/images/products/aurora-walnut-overview.jpg" -}}
-{{- if not (fileExists (printf "static%s" $overviewImage)) -}}{{- $overviewImage = $heroImage -}}{{- end -}}
-{{- $thumbs := slice "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-room.jpg" -}}
-{{- $features := .Params.features | default .Params.benefits | default $benefitSection.items | default (slice) -}}
-{{- $specs := .Params.specifications | default .Params.specs | default $specSection.items | default (slice) -}}
-{{- $finishes := $specSection.finishes | default (slice "Walnut #8B5A2B" "Oak #C19A6B" "Ash Gray #B8A997" "Warm Beige #DED2BE" "Charcoal #4A4A4A") -}}
-{{- $overviewBody := $overview.body | default $summary -}}
+{{- if and (not $heroImage) $isAuroraDemo (fileExists "static/images/products/aurora-walnut-hero.jpg") -}}{{- $heroImage = "/images/products/aurora-walnut-hero.jpg" -}}{{- end -}}
+{{- if not $heroImage -}}{{- $heroImage = $neutralHero -}}{{- end -}}
+{{- if and (not $overviewImage) $isAuroraDemo (fileExists "static/images/products/aurora-walnut-overview.jpg") -}}{{- $overviewImage = "/images/products/aurora-walnut-overview.jpg" -}}{{- end -}}
+{{- if not $overviewImage -}}{{- $overviewImage = $neutralOverview -}}{{- end -}}
+{{- if not $performanceImage -}}{{- $performanceImage = cond $isAuroraDemo $heroImage $neutralPerformance -}}{{- end -}}
+
+{{- $features := .Params.features | default .Params.benefits | default (slice) -}}
+{{- if and (eq (len $features) 0) $isAuroraDemo -}}{{- $features = $benefitSection.items | default (slice) -}}{{- end -}}
+{{- if eq (len $features) 0 -}}
+  {{- $features = slice
+    (dict "title" "Source review required" "body" (printf "Add verified performance, material, and installation notes for %s before publishing." $title))
+    (dict "title" "Media required" "body" "Upload product-specific hero, detail, and application images before production approval.")
+    (dict "title" "Specs required" "body" "Fill reviewed specification fields from the brand owner or product team.")
+    (dict "title" "Draft only" "body" "Keep this page as draft until all facts and assets are approved.")
+  -}}
+{{- end -}}
+{{- $specs := .Params.specifications | default .Params.specs | default (slice) -}}
+{{- if and (eq (len $specs) 0) $isAuroraDemo -}}{{- $specs = $specSection.items | default (slice) -}}{{- end -}}
+{{- $finishes := .Params.finishes | default (slice) -}}
+{{- if and (eq (len $finishes) 0) $isAuroraDemo -}}{{- $finishes = $specSection.finishes | default (slice) -}}{{- end -}}
+{{- if eq (len $finishes) 0 -}}
+  {{- $finishes = slice
+    (dict "name" "Verified finish" "color" "#D8D1C5")
+    (dict "name" "Project color" "color" "#B9B0A2")
+    (dict "name" "Custom surface" "color" "#8A8176")
+  -}}
+{{- end -}}
+{{- $overviewBody := .Params.detailOverview | default .Params.overviewBody | default $summary -}}
+{{- if and (not $overviewBody) $isAuroraDemo -}}{{- $overviewBody = $overview.body | default "" -}}{{- end -}}
+{{- if not $overviewBody -}}{{- $overviewBody = printf "%s is a draft product detail record. Add verified materials, finishes, dimensions, and project copy before publishing." $title -}}{{- end -}}
+{{- $performanceBody := .Params.performanceBody | default "" -}}
+{{- if not $performanceBody -}}{{- $performanceBody = printf "Use product source fields to describe verified everyday performance for %s once the brand owner approves the facts." $title -}}{{- end -}}
+{{- $applications := .Params.applicationCards | default (slice) -}}
+{{- if and (eq (len $applications) 0) .Params.applications -}}
+  {{- range .Params.applications -}}
+    {{- $applications = $applications | append (dict "title" . "body" (printf "Add reviewed application copy for %s in this scenario." $title)) -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (eq (len $applications) 0) $isAuroraDemo -}}
+  {{- $applications = slice
+    (dict "title" "Bedrooms" "body" "Create a serene, elegant, and private retreat." "image" "/images/products/aurora-walnut-thumb-bedroom.jpg")
+    (dict "title" "Villas" "body" "Elevate high-end interiors with refined details." "image" "/images/products/aurora-walnut-thumb-door.jpg")
+    (dict "title" "Hotels" "body" "Deliver consistent quality and premium guest experience." "image" "/images/products/aurora-walnut-thumb-room.jpg")
+    (dict "title" "Apartments" "body" "Optimize space while enhancing comfort and style." "image" "/images/products/aurora-walnut-thumb-plant.jpg")
+  -}}
+{{- end -}}
+{{- if eq (len $applications) 0 -}}
+  {{- $applications = slice
+    (dict "title" "Residential project" "body" (printf "Add approved residential usage details for %s." $title))
+    (dict "title" "Commercial project" "body" (printf "Add approved commercial usage details for %s." $title))
+    (dict "title" "Hospitality project" "body" (printf "Add approved hospitality usage details for %s." $title))
+    (dict "title" "Custom project" "body" (printf "Add approved custom-project details for %s." $title))
+  -}}
+{{- end -}}
+{{- $standardTitle := .Params.standardTitle | default (printf "%s Detail Overview" $title) -}}
+{{- if and (not .Params.standardTitle) $isAuroraDemo -}}{{- $standardTitle = "The New Standard in Interior Doors" -}}{{- end -}}
+{{- $materialTitle := .Params.materialTitle | default "Material And Construction Notes" -}}
+{{- if and (not .Params.materialTitle) $isAuroraDemo -}}{{- $materialTitle = "Advanced Carbon Crystal Material" -}}{{- end -}}
+{{- $performanceTitle := .Params.performanceTitle | default "Performance Notes" -}}
+{{- if and (not .Params.performanceTitle) $isAuroraDemo -}}{{- $performanceTitle = "Performance You Can Feel" -}}{{- end -}}
+{{- $finishesTitle := .Params.finishesTitle | default "Finishes And Custom Options" -}}
+{{- if and (not .Params.finishesTitle) $isAuroraDemo -}}{{- $finishesTitle = "Design Freedom & Custom Finishes" -}}{{- end -}}
+{{- $applicationsTitle := .Params.applicationsTitle | default "Recommended Applications" -}}
+{{- if and (not .Params.applicationsTitle) $isAuroraDemo -}}{{- $applicationsTitle = "Perfect for Every Modern Space" -}}{{- end -}}
+{{- $brochureTitle := .Params.brochureTitle | default (printf "%s Product Notes" $title) -}}
+{{- if and (not .Params.brochureTitle) $isAuroraDemo -}}{{- $brochureTitle = "Carbon Crystal Doors Product Brochure" -}}{{- end -}}
+{{- $brochureBody := .Params.brochureBody | default "Add a reviewed brochure link, configuration guide, or inquiry path for this product." -}}
+{{- if and (not .Params.brochureBody) $isAuroraDemo -}}{{- $brochureBody = "Explore materials, finishes, configurations, and project usage in detail." -}}{{- end -}}
+{{- $brochureUrl := .Params.brochureUrl | default "/contact/" -}}
 {{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
 {{- $related := partial "_markdown-list-items.html" (dict "Page" .CurrentSection "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
 {{- $related = where $related "url" "!=" .RelPermalink -}}
@@ -95,7 +175,7 @@
       <section id="standard" class="door-product-section">
         <span class="door-product-section-number">01</span>
         <div>
-          <h2>The New Standard in Interior Doors</h2>
+          <h2>{{ $standardTitle }}</h2>
           {{ if .Content }}
             <div class="door-product-richtext">{{ .Content }}</div>
           {{ else }}
@@ -107,7 +187,7 @@
       <section id="material" class="door-product-section door-product-split">
         <span class="door-product-section-number">02</span>
         <div class="door-product-copy">
-          <h2>Advanced Carbon Crystal Material</h2>
+          <h2>{{ $materialTitle }}</h2>
           <p>{{ $overviewBody }}</p>
           <ul class="door-product-checks">
             {{ range first 5 $features }}
@@ -125,8 +205,8 @@
       <section id="performance" class="door-product-section door-product-split">
         <span class="door-product-section-number">03</span>
         <div class="door-product-copy">
-          <h2>Performance You Can Feel</h2>
-          <p>Engineered for everyday comfort, refined interiors, and long-term use across residential and commercial spaces.</p>
+          <h2>{{ $performanceTitle }}</h2>
+          <p>{{ $performanceBody }}</p>
           <div class="door-product-performance">
             {{ range first 4 $features }}
               {{- $featureTitle := . -}}
@@ -136,7 +216,7 @@
                 {{- $featureBody = index . "body" | default (index . "description") | default "" -}}
               {{- end -}}
               <article>
-                <span aria-hidden="true">◇</span>
+                <span aria-hidden="true">+</span>
                 <h3>{{ $featureTitle }}</h3>
                 {{ with $featureBody }}<p>{{ . }}</p>{{ end }}
               </article>
@@ -144,20 +224,30 @@
           </div>
         </div>
         <figure class="door-product-inline-media" data-pagefind-ignore>
-          {{ if $heroImage }}<img src="{{ $heroImage }}" alt="{{ $title }} installed interior">{{ end }}
+          {{ if $performanceImage }}<img src="{{ $performanceImage }}" alt="{{ $title }} performance detail">{{ end }}
         </figure>
       </section>
 
       <section id="finishes" class="door-product-section door-product-finishes">
         <span class="door-product-section-number">04</span>
         <div>
-          <h2>Design Freedom & Custom Finishes</h2>
-          <p>Choose from natural wood textures, soft neutrals, stone-inspired surfaces, and project-specific custom colors.</p>
+          <h2>{{ $finishesTitle }}</h2>
+          <p>{{ .Params.finishesBody | default "Use reviewed source data for available colors, textures, surfaces, and project-specific custom options." }}</p>
           <div class="door-product-swatches">
             {{ range $finishes }}
-              {{- $parts := split . " " -}}
-              {{- $hex := index $parts (sub (len $parts) 1) -}}
-              {{- $name := delimit (first (sub (len $parts) 1) $parts) " " -}}
+              {{- $name := . -}}
+              {{- $hex := "#D8D1C5" -}}
+              {{- if reflect.IsMap . -}}
+                {{- $name = index . "name" | default (index . "label") | default "Finish" -}}
+                {{- $hex = index . "color" | default (index . "hex") | default "#D8D1C5" -}}
+              {{- else -}}
+                {{- $parts := split . " " -}}
+                {{- $last := index $parts (sub (len $parts) 1) -}}
+                {{- if hasPrefix $last "#" -}}
+                  {{- $hex = $last -}}
+                  {{- $name = delimit (first (sub (len $parts) 1) $parts) " " -}}
+                {{- end -}}
+              {{- end -}}
               <span>
                 <i style="background: {{ $hex | safeCSS }}"></i>
                 <b>{{ $name }}</b>
@@ -171,15 +261,31 @@
       <section id="spaces" class="door-product-section">
         <span class="door-product-section-number">05</span>
         <div>
-          <h2>Perfect for Every Modern Space</h2>
-          <p>Carbon crystal doors integrate with private residences, hotels, apartments, villas, and commercial interiors.</p>
+          <h2>{{ $applicationsTitle }}</h2>
+          <p>{{ .Params.applicationsBody | default (printf "Add reviewed application guidance for %s before production publication." $title) }}</p>
           <div class="door-product-application-grid">
-            {{ range $index, $thumb := $thumbs }}
-              {{- $labels := slice "Bedrooms" "Villas" "Hotels" "Apartments" -}}
+            {{ range $index, $card := first 4 $applications }}
+              {{- $cardTitle := $card -}}
+              {{- $cardBody := printf "Add reviewed application copy for %s." $title -}}
+              {{- $cardImage := index $neutralThumbs (mod $index (len $neutralThumbs)) -}}
+              {{- if reflect.IsMap $card -}}
+                {{- $cardTitle = index $card "title" | default (index $card "label") | default "Application" -}}
+                {{- $cardBody = index $card "body" | default (index $card "description") | default $cardBody -}}
+                {{- with (index $card "image" | default (index $card "src")) -}}
+                  {{- $cardImage = . -}}
+                {{- end -}}
+              {{- end -}}
+              {{- if hasPrefix $cardImage "static/" -}}{{- $cardImage = strings.TrimPrefix "static" $cardImage -}}{{- end -}}
+              {{- if and $cardImage (not (or (hasPrefix $cardImage "/") (hasPrefix $cardImage "http://") (hasPrefix $cardImage "https://"))) -}}
+                {{- $cardImage = printf "/%s" $cardImage -}}
+              {{- end -}}
+              {{- if and (not (or (hasPrefix $cardImage "http://") (hasPrefix $cardImage "https://"))) (not (fileExists (printf "static%s" $cardImage))) -}}
+                {{- $cardImage = index $neutralThumbs (mod $index (len $neutralThumbs)) -}}
+              {{- end -}}
               <article>
-                {{ if fileExists (printf "static%s" $thumb) }}<img src="{{ $thumb }}" alt="{{ index $labels $index }} with carbon crystal door">{{ end }}
-                <h3>{{ index $labels $index }}</h3>
-                <p>Balanced privacy, clean surfaces, and warm modern finishes.</p>
+                {{ if $cardImage }}<img src="{{ $cardImage }}" alt="{{ $cardTitle }} - {{ $title }}">{{ end }}
+                <h3>{{ $cardTitle }}</h3>
+                <p>{{ $cardBody }}</p>
               </article>
             {{ end }}
           </div>
@@ -226,11 +332,11 @@
     <aside class="door-product-sidebar" data-pagefind-ignore>
       <div class="door-product-side-card door-product-toc">
         <h2>On This Page</h2>
-        <a href="#standard"><span>01</span>The New Standard in Interior Doors</a>
-        <a href="#material"><span>02</span>Advanced Carbon Crystal Material</a>
-        <a href="#performance"><span>03</span>Performance You Can Feel</a>
-        <a href="#finishes"><span>04</span>Design Freedom & Custom Finishes</a>
-        <a href="#spaces"><span>05</span>Perfect for Every Modern Space</a>
+        <a href="#standard"><span>01</span>{{ $standardTitle }}</a>
+        <a href="#material"><span>02</span>{{ $materialTitle }}</a>
+        <a href="#performance"><span>03</span>{{ $performanceTitle }}</a>
+        <a href="#finishes"><span>04</span>{{ $finishesTitle }}</a>
+        <a href="#spaces"><span>05</span>{{ $applicationsTitle }}</a>
         {{ if gt (len $specs) 0 }}<a href="#specs"><span>06</span>Sustainable Choice, Lasting Value</a>{{ end }}
       </div>
       <div class="door-product-side-card">
@@ -242,9 +348,9 @@
       <div class="door-product-download-card">
         {{ if $heroImage }}<img src="{{ $heroImage }}" alt="" aria-hidden="true">{{ end }}
         <div>
-          <h2>Carbon Crystal Doors Product Brochure</h2>
-          <p>Explore materials, finishes, configurations, and project usage in detail.</p>
-          <a href="/contact/">Download PDF <span aria-hidden="true">-></span></a>
+          <h2>{{ $brochureTitle }}</h2>
+          <p>{{ $brochureBody }}</p>
+          <a href="{{ $brochureUrl }}">{{ .Params.brochureLabel | default "Request Details" }} <span aria-hidden="true">-></span></a>
         </div>
       </div>
     </aside>
