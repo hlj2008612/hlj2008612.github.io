@@ -409,6 +409,28 @@ main .container {
   font-size: 0.86rem;
 }
 
+[data-section="product-grid"] .json-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+[data-section="product-grid"] .json-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+[data-section="product-grid"] .json-card-actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+[data-section="product-grid"] .json-card-actions .button {
+  width: 100%;
+  justify-content: center;
+}
+
 .json-card h3,
 .json-card p {
   margin-top: 0;
