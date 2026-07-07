@@ -140,11 +140,6 @@
 {{- if and (not .Params.finishesTitle) $isAuroraDemo -}}{{- $finishesTitle = "Design Freedom & Custom Finishes" -}}{{- end -}}
 {{- $applicationsTitle := .Params.applicationsTitle | default "Recommended Applications" -}}
 {{- if and (not .Params.applicationsTitle) $isAuroraDemo -}}{{- $applicationsTitle = "Perfect for Every Modern Space" -}}{{- end -}}
-{{- $brochureTitle := .Params.brochureTitle | default (printf "%s Product Notes" $title) -}}
-{{- if and (not .Params.brochureTitle) $isAuroraDemo -}}{{- $brochureTitle = "Carbon Crystal Doors Product Brochure" -}}{{- end -}}
-{{- $brochureBody := .Params.brochureBody | default "Add a reviewed brochure link, configuration guide, or inquiry path for this product." -}}
-{{- if and (not .Params.brochureBody) $isAuroraDemo -}}{{- $brochureBody = "Explore materials, finishes, configurations, and project usage in detail." -}}{{- end -}}
-{{- $brochureUrl := .Params.brochureUrl | default "/contact/" -}}
 {{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
 {{- $related := partial "_markdown-list-items.html" (dict "Page" .CurrentSection "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
 {{- $related = where $related "url" "!=" .RelPermalink -}}
@@ -202,7 +197,6 @@
         <div class="door-product-button-row">
           <a class="door-product-button door-product-button-primary" href="{{ .Params.inquiryUrl | default "/contact/" }}">Request Quote <span aria-hidden="true">-></span></a>
           <a class="door-product-button" href="{{ .Params.inquiryUrl | default "/contact/" }}">Send Inquiry</a>
-          <a class="door-product-button door-product-button-download" href="{{ $brochureUrl }}">Download Catalog <span aria-hidden="true">v</span></a>
         </div>
       </div>
     </section>

@@ -2102,10 +2102,6 @@ main .container {
   color: #fff;
 }
 
-.door-product-button-download {
-  min-width: 210px;
-}
-
 .door-product-benefit-strip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -2630,11 +2626,6 @@ main .container {
   border-color: #a37139;
   background: #a37139;
   color: #fff;
-}
-
-.door-product-reference-shell .door-product-button-download {
-  grid-column: 1 / 2;
-  min-width: 0;
 }
 
 .door-product-reference-shell .door-product-benefit-strip {
