@@ -17,9 +17,6 @@ main:
   - label: Articles
     url: /articles/
     hasChildren: false
-  - label: Support
-    url: /support/
-    hasChildren: true
 language:
   label: EN
   url: "#"
