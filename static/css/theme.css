@@ -2677,7 +2677,18 @@ main .container {
 }
 
 .door-product-reference-shell .door-product-overview-band {
-  background: linear-gradient(90deg, #fbf7ef 0 35%, #e9ddcc 35% 100%);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.door-product-reference-shell .door-product-overview-band::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: min(100vw, calc((100vw + 1440px) / 2));
+  background: #f4ecdf;
+  content: "";
 }
 
 .door-product-reference-shell .door-product-overview-band .door-product-container {
