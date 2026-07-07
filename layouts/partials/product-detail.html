@@ -145,214 +145,154 @@
 {{- $related := partial "_markdown-list-items.html" (dict "Page" .CurrentSection "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
 {{- $related = where $related "url" "!=" .RelPermalink -}}
 
-<article class="door-product-detail" data-pagefind-body>
-  <header class="door-product-article-hero">
-    <div class="door-product-container">
-      <nav class="door-product-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><span>{{ $title }}</span>
-      </nav>
-      <p class="door-product-kicker">Product Inspiration</p>
-      <h1>{{ $title }}</h1>
-      {{ with $summary }}<p class="door-product-lede">{{ . }}</p>{{ end }}
-      <div class="door-product-meta">
-        <span>Carbon Crystal Door Team</span>
-        <span>{{ .Date.Format "Jan 2, 2006" }}</span>
-        <span>Product guide</span>
-      </div>
-    </div>
-  </header>
+<article class="door-product-detail door-product-commerce" data-pagefind-body>
+  <div class="door-product-container">
+    <nav class="door-product-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><span>Product Detail</span>
+    </nav>
 
-  <div class="door-product-container door-product-shell">
-    <main class="door-product-story">
-      <figure class="door-product-main-media" data-pagefind-ignore>
-        {{ if $heroImage }}
-          <img src="{{ $heroImage }}" alt="{{ .Params.imageAlt | default $title }}">
-        {{ else }}
-          <div class="door-product-faux-media">{{ $title }}</div>
-        {{ end }}
-      </figure>
+    {{- $heroBullets := .Params.bullets | default $hero.bullets | default (slice) -}}
+    {{- if eq (len $heroBullets) 0 -}}
+      {{- range first 6 $features -}}
+        {{- $featureTitle := . -}}
+        {{- if reflect.IsMap . -}}{{- $featureTitle = index . "title" | default (index . "label") | default "" -}}{{- end -}}
+        {{- with $featureTitle -}}{{- $heroBullets = $heroBullets | append . -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $galleryThumbs := slice $heroImage $overviewImage $performanceImage -}}
+    {{- if $isAuroraDemo -}}
+      {{- range (slice "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-room.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-plant.jpg") -}}
+        {{- $galleryThumbs = $galleryThumbs | append . -}}
+      {{- end -}}
+    {{- else -}}
+      {{- range $neutralThumbs -}}{{- $galleryThumbs = $galleryThumbs | append . -}}{{- end -}}
+    {{- end -}}
 
-      <section id="standard" class="door-product-section">
-        <span class="door-product-section-number">01</span>
-        <div>
-          <h2>{{ $standardTitle }}</h2>
-          {{ if .Content }}
-            <div class="door-product-richtext">{{ .Content }}</div>
+    <section class="door-product-hero-grid" aria-labelledby="door-product-title">
+      <div class="door-product-gallery" data-pagefind-ignore>
+        <figure class="door-product-main-media">
+          {{ if $heroImage }}
+            <img src="{{ $heroImage }}" alt="{{ .Params.imageAlt | default $title }}">
           {{ else }}
-            <p>{{ $overviewBody }}</p>
+            <div class="door-product-faux-media">{{ $title }}</div>
+          {{ end }}
+        </figure>
+        <div class="door-product-thumb-row" aria-label="Product gallery thumbnails">
+          {{ range first 5 $galleryThumbs }}
+            {{- if . -}}
+              <button type="button" aria-label="Preview product image">
+                <img src="{{ . }}" alt="">
+              </button>
+            {{- end -}}
           {{ end }}
         </div>
-      </section>
+      </div>
 
-      <section id="material" class="door-product-section door-product-split">
-        <span class="door-product-section-number">02</span>
-        <div class="door-product-copy">
-          <h2>{{ $materialTitle }}</h2>
+      <div class="door-product-hero-copy">
+        <p class="door-product-kicker">Product Detail</p>
+        <h1 id="door-product-title">{{ $title }}</h1>
+        {{ with $summary }}<p class="door-product-lede">{{ . }}</p>{{ end }}
+        <ul class="door-product-feature-list">
+          {{ range first 6 $heroBullets }}
+            <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+        <div class="door-product-button-row">
+          <a class="door-product-button door-product-button-primary" href="{{ .Params.inquiryUrl | default "/contact/" }}">Request Quote <span aria-hidden="true">-></span></a>
+          <a class="door-product-button" href="{{ .Params.inquiryUrl | default "/contact/" }}">Send Inquiry</a>
+          <a class="door-product-button door-product-button-download" href="{{ $brochureUrl }}">Download Catalog <span aria-hidden="true">v</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="door-product-benefit-strip" aria-label="Product benefits">
+      {{ range $index, $feature := first 6 $features }}
+        {{- $featureTitle := $feature -}}
+        {{- $featureBody := "" -}}
+        {{- if reflect.IsMap $feature -}}
+          {{- $featureTitle = index $feature "title" | default (index $feature "label") | default "" -}}
+          {{- $featureBody = index $feature "body" | default (index $feature "description") | default "" -}}
+        {{- end -}}
+        <article>
+          <span class="door-product-benefit-icon door-product-benefit-icon-{{ mod $index 6 }}" aria-hidden="true"></span>
+          <h2>{{ $featureTitle }}</h2>
+          {{ with $featureBody }}<p>{{ . }}</p>{{ end }}
+        </article>
+      {{ end }}
+    </section>
+  </div>
+
+  <section class="door-product-overview-band">
+    <div class="door-product-container door-product-overview-panel">
+      <div class="door-product-overview-copy">
+        <p class="door-product-kicker">Product Overview</p>
+        <h2>{{ $overview.title | default "Product Overview" }}</h2>
+        {{ if .Content }}
+          <div class="door-product-richtext">{{ .Content }}</div>
+        {{ else }}
           <p>{{ $overviewBody }}</p>
-          <ul class="door-product-checks">
-            {{ range first 5 $features }}
-              {{- $featureTitle := . -}}
-              {{- if reflect.IsMap . -}}{{- $featureTitle = index . "title" | default (index . "label") | default "" -}}{{- end -}}
-              {{ with $featureTitle }}<li>{{ . }}</li>{{ end }}
-            {{ end }}
-          </ul>
-        </div>
-        <figure class="door-product-inline-media" data-pagefind-ignore>
-          {{ if $overviewImage }}<img src="{{ $overviewImage }}" alt="{{ $title }} material detail">{{ end }}
-        </figure>
-      </section>
-
-      <section id="performance" class="door-product-section door-product-split">
-        <span class="door-product-section-number">03</span>
-        <div class="door-product-copy">
-          <h2>{{ $performanceTitle }}</h2>
-          <p>{{ $performanceBody }}</p>
-          <div class="door-product-performance">
-            {{ range first 4 $features }}
-              {{- $featureTitle := . -}}
-              {{- $featureBody := "" -}}
-              {{- if reflect.IsMap . -}}
-                {{- $featureTitle = index . "title" | default (index . "label") | default "" -}}
-                {{- $featureBody = index . "body" | default (index . "description") | default "" -}}
-              {{- end -}}
-              <article>
-                <span aria-hidden="true">+</span>
-                <h3>{{ $featureTitle }}</h3>
-                {{ with $featureBody }}<p>{{ . }}</p>{{ end }}
-              </article>
-            {{ end }}
-          </div>
-        </div>
-        <figure class="door-product-inline-media" data-pagefind-ignore>
-          {{ if $performanceImage }}<img src="{{ $performanceImage }}" alt="{{ $title }} performance detail">{{ end }}
-        </figure>
-      </section>
-
-      <section id="finishes" class="door-product-section door-product-finishes">
-        <span class="door-product-section-number">04</span>
-        <div>
-          <h2>{{ $finishesTitle }}</h2>
-          <p>{{ .Params.finishesBody | default "Use reviewed source data for available colors, textures, surfaces, and project-specific custom options." }}</p>
-          <div class="door-product-swatches">
-            {{ range $finishes }}
-              {{- $name := . -}}
-              {{- $hex := "#D8D1C5" -}}
-              {{- if reflect.IsMap . -}}
-                {{- $name = index . "name" | default (index . "label") | default "Finish" -}}
-                {{- $hex = index . "color" | default (index . "hex") | default "#D8D1C5" -}}
-              {{- else -}}
-                {{- $parts := split . " " -}}
-                {{- $last := index $parts (sub (len $parts) 1) -}}
-                {{- if hasPrefix $last "#" -}}
-                  {{- $hex = $last -}}
-                  {{- $name = delimit (first (sub (len $parts) 1) $parts) " " -}}
-                {{- end -}}
-              {{- end -}}
-              <span>
-                <i style="background: {{ $hex | safeCSS }}"></i>
-                <b>{{ $name }}</b>
-              </span>
-            {{ end }}
-          </div>
-        </div>
-        <blockquote>Design is not just what it looks like and feels like. Design is how it works.</blockquote>
-      </section>
-
-      <section id="spaces" class="door-product-section">
-        <span class="door-product-section-number">05</span>
-        <div>
-          <h2>{{ $applicationsTitle }}</h2>
-          <p>{{ .Params.applicationsBody | default (printf "Add reviewed application guidance for %s before production publication." $title) }}</p>
-          <div class="door-product-application-grid">
-            {{ range $index, $card := first 4 $applications }}
-              {{- $cardTitle := $card -}}
-              {{- $cardBody := printf "Add reviewed application copy for %s." $title -}}
-              {{- $cardImage := index $neutralThumbs (mod $index (len $neutralThumbs)) -}}
-              {{- if reflect.IsMap $card -}}
-                {{- $cardTitle = index $card "title" | default (index $card "label") | default "Application" -}}
-                {{- $cardBody = index $card "body" | default (index $card "description") | default $cardBody -}}
-                {{- with (index $card "image" | default (index $card "src")) -}}
-                  {{- $cardImage = . -}}
-                {{- end -}}
-              {{- end -}}
-              {{- if hasPrefix $cardImage "static/" -}}{{- $cardImage = strings.TrimPrefix "static" $cardImage -}}{{- end -}}
-              {{- if and $cardImage (not (or (hasPrefix $cardImage "/") (hasPrefix $cardImage "http://") (hasPrefix $cardImage "https://"))) -}}
-                {{- $cardImage = printf "/%s" $cardImage -}}
-              {{- end -}}
-              {{- if and (not (or (hasPrefix $cardImage "http://") (hasPrefix $cardImage "https://"))) (not (fileExists (printf "static%s" $cardImage))) -}}
-                {{- $cardImage = index $neutralThumbs (mod $index (len $neutralThumbs)) -}}
-              {{- end -}}
-              <article>
-                {{ if $cardImage }}<img src="{{ $cardImage }}" alt="{{ $cardTitle }} - {{ $title }}">{{ end }}
-                <h3>{{ $cardTitle }}</h3>
-                <p>{{ $cardBody }}</p>
-              </article>
-            {{ end }}
-          </div>
-        </div>
-      </section>
-
-      {{ if gt (len $specs) 0 }}
-        <section id="specs" class="door-product-section">
-          <span class="door-product-section-number">06</span>
-          <div>
-            <h2>Sustainable Choice, Lasting Value</h2>
-            <p>Review the key specification fields available for this product before confirming project requirements.</p>
-            <div class="door-product-spec-table">
-              {{ range $label, $value := $specs }}
-                {{- $specLabel := $label -}}
-                {{- $specValue := $value -}}
-                {{- if reflect.IsMap $value -}}
-                  {{- $specLabel = index $value "label" | default $label -}}
-                  {{- $specValue = index $value "value" | default "" -}}
-                {{- end -}}
-                <div><span>{{ $specLabel }}</span><strong>{{ $specValue }}</strong></div>
-              {{ end }}
-            </div>
-          </div>
-        </section>
-      {{ end }}
-
-      {{ if gt (len $related) 0 }}
-        <section class="door-product-related" aria-labelledby="related-products-title">
-          <h2 id="related-products-title">More Carbon Crystal Door Products</h2>
-          <div class="door-product-related-grid">
-            {{ range first 3 $related }}
-              <article>
-                {{ with .displayImage }}<img src="{{ . }}" alt="{{ $.Title }}" data-pagefind-ignore>{{ end }}
-                <h3><a href="{{ .url }}">{{ .title }}</a></h3>
-                {{ with .summary }}<p>{{ . }}</p>{{ end }}
-              </article>
-            {{ end }}
-          </div>
-        </section>
-      {{ end }}
-    </main>
-
-    <aside class="door-product-sidebar" data-pagefind-ignore>
-      <div class="door-product-side-card door-product-toc">
-        <h2>On This Page</h2>
-        <a href="#standard"><span>01</span>{{ $standardTitle }}</a>
-        <a href="#material"><span>02</span>{{ $materialTitle }}</a>
-        <a href="#performance"><span>03</span>{{ $performanceTitle }}</a>
-        <a href="#finishes"><span>04</span>{{ $finishesTitle }}</a>
-        <a href="#spaces"><span>05</span>{{ $applicationsTitle }}</a>
-        {{ if gt (len $specs) 0 }}<a href="#specs"><span>06</span>Sustainable Choice, Lasting Value</a>{{ end }}
-      </div>
-      <div class="door-product-side-card">
-        <span class="door-product-team-mark">C</span>
-        <h2>Carbon Crystal Door Team</h2>
-        <p>Experts in carbon crystal door innovation, manufacturing, and project solutions.</p>
-        <a class="door-product-side-button" href="/articles/">View All Articles</a>
-      </div>
-      <div class="door-product-download-card">
-        {{ if $heroImage }}<img src="{{ $heroImage }}" alt="" aria-hidden="true">{{ end }}
-        <div>
-          <h2>{{ $brochureTitle }}</h2>
-          <p>{{ $brochureBody }}</p>
-          <a href="{{ $brochureUrl }}">{{ .Params.brochureLabel | default "Request Details" }} <span aria-hidden="true">-></span></a>
+        {{ end }}
+        <div class="door-product-mini-features">
+          {{ range first 3 $features }}
+            {{- $featureTitle := . -}}
+            {{- if reflect.IsMap . -}}{{- $featureTitle = index . "title" | default (index . "label") | default "" -}}{{- end -}}
+            <span>{{ $featureTitle }}</span>
+          {{ end }}
         </div>
       </div>
-    </aside>
+      <figure class="door-product-overview-media" data-pagefind-ignore>
+        {{ if $overviewImage }}<img src="{{ $overviewImage }}" alt="{{ $title }} overview">{{ end }}
+      </figure>
+    </div>
+  </section>
+
+  <div class="door-product-container">
+    <section class="door-product-bottom-grid">
+      <div class="door-product-spec-card">
+        <h2>{{ $specSection.title | default "Specifications" }}</h2>
+        <div class="door-product-spec-table">
+          {{ range $label, $value := $specs }}
+            {{- $specLabel := $label -}}
+            {{- $specValue := $value -}}
+            {{- if reflect.IsMap $value -}}
+              {{- $specLabel = index $value "label" | default (index $value "title") | default $label -}}
+              {{- $specValue = index $value "value" | default (index $value "description") | default "" -}}
+            {{- end -}}
+            <div><span>{{ $specLabel }}</span><strong>{{ $specValue }}</strong></div>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="door-product-finish-card">
+        <h2>{{ $specSection.title2 | default "Colors & Finishes" }}</h2>
+        <p>{{ $specSection.body2 | default (.Params.finishesBody | default "Standard finishes plus project-specific customization are available after review.") }}</p>
+        <div class="door-product-finish-grid">
+          {{ range $index, $finish := first 6 $finishes }}
+            {{- $name := $finish -}}
+            {{- $hex := "#D8D1C5" -}}
+            {{- if reflect.IsMap $finish -}}
+              {{- $name = index $finish "name" | default (index $finish "label") | default "Finish" -}}
+              {{- $hex = index $finish "color" | default (index $finish "hex") | default "#D8D1C5" -}}
+            {{- else -}}
+              {{- $parts := split $finish " " -}}
+              {{- $last := index $parts (sub (len $parts) 1) -}}
+              {{- if hasPrefix $last "#" -}}
+                {{- $hex = $last -}}
+                {{- $name = delimit (first (sub (len $parts) 1) $parts) " " -}}
+              {{- end -}}
+            {{- end -}}
+            <article>
+              <span class="door-product-finish-swatch" style="background: linear-gradient(135deg, {{ $hex | safeCSS }}, color-mix(in srgb, {{ $hex | safeCSS }} 76%, #ffffff));"></span>
+              <h3>{{ $name }}</h3>
+            </article>
+          {{ end }}
+          <a class="door-product-custom-finish" href="/contact/">
+            <span aria-hidden="true"></span>
+            <strong>Custom Finish</strong>
+            <small>Any color available</small>
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
 </article>
