@@ -2495,8 +2495,8 @@ main .container {
   }
 }
 
-/* Aurora product-detail reference restoration. Scoped to the PDP shell so
-   product lists and generic detail pages keep their existing site styling. */
+/* Product-detail reference restoration. Scoped to product detail pages so
+   lists and non-product pages keep their existing site styling. */
 .door-product-reference-shell {
   background: #fbf7ef;
 }

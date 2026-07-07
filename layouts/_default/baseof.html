@@ -13,8 +13,8 @@
   {{- $contentBaseName := "" -}}
   {{- with .File -}}{{- $contentBaseName = .ContentBaseName -}}{{- end -}}
   {{- $productSlug := .Params.slug | default $contentBaseName -}}
-  {{- $isReferencePdp := and (eq .Section "products") (eq $productSlug "aurora-walnut-carbon-crystal-door") -}}
-  <body{{ if $isReferencePdp }} class="door-product-reference-shell"{{ end }}>
+  {{- $isProductDetailPage := and (eq .Section "products") .IsPage $productSlug -}}
+  <body{{ if $isProductDetailPage }} class="door-product-reference-shell"{{ end }}>
     {{ partial "header.html" . }}
     <main id="main">
       {{ block "main" . }}{{ end }}
