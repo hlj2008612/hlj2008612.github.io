@@ -1,6 +1,16 @@
-{{- /*
-  DEC-5 stub: door content does not yet declare an `image:` frontmatter.
-  Renders nothing. When door articles grow an image pipeline, replace
-  this stub with the full featured-image + responsive-image plumbing
-  local to this brand (do not cross-reference any other site).
-*/ -}}
+{{- $rawImage := .Params.image | default "" -}}
+{{- if hasPrefix $rawImage "static/" -}}{{- $rawImage = strings.TrimPrefix "static" $rawImage -}}{{- end -}}
+{{- if and $rawImage (not (or (hasPrefix $rawImage "/") (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://"))) -}}
+  {{- $rawImage = printf "/%s" $rawImage -}}
+{{- end -}}
+{{- $image := "" -}}
+{{- if or (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://") -}}
+  {{- $image = $rawImage -}}
+{{- else if and $rawImage (fileExists (printf "static%s" $rawImage)) -}}
+  {{- $image = $rawImage -}}
+{{- end -}}
+{{- with $image -}}
+  <figure class="content-featured-image" data-pagefind-ignore>
+    <img src="{{ . }}" alt="{{ $.Params.imageAlt | default $.Title }}">
+  </figure>
+{{- end -}}

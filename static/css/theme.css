@@ -1900,6 +1900,21 @@ main .container {
 }
 
 /* Product detail template */
+.content-featured-image {
+  width: min(1500px, calc(100% - 64px));
+  margin: 32px auto;
+  overflow: hidden;
+  border: 1px solid rgba(90, 70, 47, 0.16);
+  background: #f3eadf;
+}
+
+.content-featured-image img {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  object-fit: cover;
+}
+
 .door-product-detail {
   overflow: hidden;
   background: #fbf7ef;

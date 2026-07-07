@@ -1,6 +1,10 @@
 generatedFrom:
   source: design/sites/idwebsite-door/ui-pages.yaml
   note: Renderable page-module data generated from image2 JSON. Original uploaded JSON remains archived and is not overwritten.
+  renderData: component defaults + design module instance + operations overrides
+  designInstance: ../idwebsite-door/data/page_modules.design.yaml
+  operationsOverrides: design/sites/external-idwebsite-door/operations/page-module-overrides.yaml
+  mergePrecedence: operations override > design instance > component defaults
 sourceSync:
   strategy: json-first
   source: design/sites/<site>/ui-pages.yaml and archived uploaded page JSON
@@ -116,11 +120,13 @@ mediaPresets:
     format: SVG/PNG
     usage: ISO, CE, SGS, FSC and certification marks
 summary:
-  pageCount: 10
-  sectionCount: 79
-  missingAssetCount: 198
+  pageCount: 9
+  sectionCount: 66
+  missingAssetCount: 126
   contentMismatchCount: 9
-  reviewModuleCount: 64
+  reviewModuleCount: 54
+  operationOverrideSections: 22
+  operationAssetUploads: 0
 pages:
   home:
     type: home
@@ -207,7 +213,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/
             buttons: []
             step: "01"
             index: 1
@@ -219,7 +225,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/
             buttons: []
             step: "02"
             index: 2
@@ -231,7 +237,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/
             buttons: []
             step: "03"
             index: 3
@@ -243,7 +249,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/
             buttons: []
             step: "04"
             index: 4
@@ -255,7 +261,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/
             buttons: []
             step: "05"
             index: 5
@@ -267,7 +273,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/
             buttons: []
             step: "06"
             index: 6
@@ -357,7 +363,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -370,7 +376,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -383,7 +389,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -396,7 +402,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -409,7 +415,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "05"
             index: 5
@@ -422,7 +428,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "06"
             index: 6
@@ -487,7 +493,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "01"
             index: 1
@@ -499,7 +505,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "02"
             index: 2
@@ -828,7 +834,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "01"
             index: 1
@@ -904,7 +910,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "01"
             index: 1
@@ -916,7 +922,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "02"
             index: 2
@@ -928,7 +934,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "03"
             index: 3
@@ -940,7 +946,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "04"
             index: 4
@@ -952,7 +958,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             buttons: []
             step: "05"
             index: 5
@@ -1035,7 +1041,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /articles/
             buttons: []
             step: "01"
             index: 1
@@ -1048,7 +1054,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /articles/
             buttons: []
             step: "02"
             index: 2
@@ -1061,7 +1067,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /articles/
             buttons: []
             step: "03"
             index: 3
@@ -1143,7 +1149,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -1156,7 +1162,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -1169,7 +1175,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -1522,7 +1528,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/
             buttons: []
             step: "07"
             index: 7
@@ -1536,7 +1542,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/
             buttons: []
             step: "08"
             index: 8
@@ -1550,7 +1556,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/
             buttons: []
             step: "09"
             index: 9
@@ -1564,7 +1570,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/
             buttons: []
             step: "10"
             index: 10
@@ -1657,7 +1663,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/
             buttons: []
             step: "01"
             index: 1
@@ -1672,7 +1678,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /case-studies/
             buttons: []
             step: "02"
             index: 2
@@ -1755,7 +1761,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -1768,7 +1774,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -1781,7 +1787,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -1794,7 +1800,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -2015,7 +2021,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/?category=modern-minimalist-doors#product-grid
             buttons: []
             step: "01"
             index: 1
@@ -2028,7 +2034,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/?category=luxury-interior-doors#product-grid
             buttons: []
             step: "02"
             index: 2
@@ -2041,7 +2047,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/?category=wooden-texture-doors#product-grid
             buttons: []
             step: "03"
             index: 3
@@ -2054,7 +2060,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/?category=hotel-project-doors#product-grid
             buttons: []
             step: "04"
             index: 4
@@ -2067,7 +2073,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/?category=office-doors#product-grid
             buttons: []
             step: "05"
             index: 5
@@ -2080,7 +2086,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/?category=custom-doors#product-grid
             buttons: []
             step: "06"
             index: 6
@@ -2235,7 +2241,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "01"
             index: 1
           - title: Siena Wood Grain Door
@@ -2254,7 +2260,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "02"
             index: 2
           - title: Milano Matte Door
@@ -2273,7 +2279,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "03"
             index: 3
           - title: Horizon Hidden Door
@@ -2292,7 +2298,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "04"
             index: 4
           - title: Verona Hotel Door
@@ -2311,7 +2317,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "05"
             index: 5
           - title: Atlas Office Door
@@ -2330,7 +2336,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "06"
             index: 6
           - title: Lumi Beige Door
@@ -2349,7 +2355,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "07"
             index: 7
           - title: Nova Custom Door
@@ -2368,7 +2374,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "08"
             index: 8
           - title: Eclipse Acoustic Door
@@ -2387,7 +2393,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "09"
             index: 9
           - title: Vista Glass Insert Door
@@ -2406,7 +2412,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             step: "10"
             index: 10
         media:
@@ -2427,7 +2433,7 @@ pages:
             url: /products/aurora-walnut-carbon-crystal-door/
             variant: outline
           - label: Send Inquiry
-            url: /contact/
+            url: /products/aurora-walnut-carbon-crystal-door/
             variant: primary
         benefits: []
         finishes: []
@@ -2500,7 +2506,7 @@ pages:
             fallbackSrc: /images/demo/1000-1000.png
             displayImage: /images/demo/1000-1000.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#material-craftsmanship
             buttons: []
             step: "01"
             index: 1
@@ -2513,7 +2519,7 @@ pages:
             fallbackSrc: /images/demo/1000-1000.png
             displayImage: /images/demo/1000-1000.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#material-craftsmanship
             buttons: []
             step: "02"
             index: 2
@@ -2526,7 +2532,7 @@ pages:
             fallbackSrc: /images/demo/1000-1000.png
             displayImage: /images/demo/1000-1000.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#material-craftsmanship
             buttons: []
             step: "03"
             index: 3
@@ -2539,7 +2545,7 @@ pages:
             fallbackSrc: /images/demo/1000-1000.png
             displayImage: /images/demo/1000-1000.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#material-craftsmanship
             buttons: []
             step: "04"
             index: 4
@@ -2552,7 +2558,7 @@ pages:
             fallbackSrc: /images/demo/1000-1000.png
             displayImage: /images/demo/1000-1000.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#material-craftsmanship
             buttons: []
             step: "05"
             index: 5
@@ -2634,7 +2640,7 @@ pages:
             fallbackSrc: /images/demo/960-1200.png
             displayImage: /images/demo/960-1200.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "01"
             index: 1
@@ -2646,7 +2652,7 @@ pages:
             fallbackSrc: /images/demo/960-1200.png
             displayImage: /images/demo/960-1200.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "02"
             index: 2
@@ -2658,7 +2664,7 @@ pages:
             fallbackSrc: /images/demo/960-1200.png
             displayImage: /images/demo/960-1200.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "03"
             index: 3
@@ -2670,7 +2676,7 @@ pages:
             fallbackSrc: /images/demo/960-1200.png
             displayImage: /images/demo/960-1200.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "04"
             index: 4
@@ -2682,7 +2688,7 @@ pages:
             fallbackSrc: /images/demo/960-1200.png
             displayImage: /images/demo/960-1200.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "05"
             index: 5
@@ -2694,7 +2700,7 @@ pages:
             fallbackSrc: /images/demo/960-1200.png
             displayImage: /images/demo/960-1200.png
             usesDefaultImage: true
-            url: /contact/
+            url: /products/#application-spaces
             buttons: []
             step: "06"
             index: 6
@@ -2778,7 +2784,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /products/#custom-process
             buttons: []
             index: 1
           - step: "02"
@@ -2791,7 +2797,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /products/#custom-process
             buttons: []
             index: 2
           - step: "03"
@@ -2804,7 +2810,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /products/#custom-process
             buttons: []
             index: 3
           - step: "04"
@@ -2817,7 +2823,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /products/#custom-process
             buttons: []
             index: 4
           - step: "05"
@@ -2830,7 +2836,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /products/#custom-process
             buttons: []
             index: 5
         media: []
@@ -3302,7 +3308,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -3315,7 +3321,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -3328,7 +3334,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -3341,7 +3347,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -3354,7 +3360,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "05"
             index: 5
@@ -3367,7 +3373,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "06"
             index: 6
@@ -3503,7 +3509,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -3515,7 +3521,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -3527,7 +3533,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -3539,7 +3545,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -3620,7 +3626,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -3633,7 +3639,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -3646,7 +3652,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -3921,7 +3927,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -3935,7 +3941,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -3949,7 +3955,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -3963,7 +3969,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -3977,7 +3983,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "05"
             index: 5
@@ -4212,7 +4218,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /contact/#contact-form-section
             buttons: []
             step: "01"
             index: 1
@@ -4225,7 +4231,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /contact/#contact-form-section
             buttons: []
             step: "02"
             index: 2
@@ -4238,7 +4244,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /contact/#contact-form-section
             buttons: []
             step: "03"
             index: 3
@@ -4251,7 +4257,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /contact/#contact-form-section
             buttons: []
             step: "04"
             index: 4
@@ -4264,7 +4270,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /contact/#contact-form-section
             buttons: []
             step: "05"
             index: 5
@@ -4329,7 +4335,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -4342,7 +4348,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -4355,7 +4361,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -4368,7 +4374,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -4381,7 +4387,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "05"
             index: 5
@@ -4666,7 +4672,7 @@ pages:
             fallbackSrc: /images/demo/1600-900.png
             displayImage: /images/demo/1600-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /articles/how-carbon-crystal-doors-elevate-modern-interior-design/
             buttons: []
             step: "01"
             index: 1
@@ -4683,7 +4689,7 @@ pages:
             fallbackSrc: /images/demo/1600-900.png
             displayImage: /images/demo/1600-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: /articles/
             buttons: []
             step: "02"
             index: 2
@@ -5155,7 +5161,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /support/#support-faq
             buttons: []
             step: "01"
             index: 1
@@ -5169,7 +5175,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /support/#support-downloads
             buttons: []
             step: "02"
             index: 2
@@ -5183,7 +5189,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /support/#support-downloads
             buttons: []
             step: "03"
             index: 3
@@ -5197,7 +5203,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /support/#support-downloads
             buttons: []
             step: "04"
             index: 4
@@ -5211,7 +5217,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /support/#contact-support
             buttons: []
             step: "05"
             index: 5
@@ -5225,7 +5231,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: /support/#contact-support
             buttons: []
             step: "06"
             index: 6
@@ -5295,7 +5301,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -5310,7 +5316,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -5325,7 +5331,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -5340,7 +5346,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -5355,7 +5361,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             step: "05"
             index: 5
@@ -5434,7 +5440,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "01"
             index: 1
@@ -5449,7 +5455,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "02"
             index: 2
@@ -5464,7 +5470,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "03"
             index: 3
@@ -5479,7 +5485,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "04"
             index: 4
@@ -5494,7 +5500,7 @@ pages:
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            url: /contact/
+            url: ""
             buttons: []
             step: "05"
             index: 5
@@ -5581,7 +5587,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             index: 1
           - step: "02"
@@ -5594,7 +5600,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             index: 2
           - step: "03"
@@ -5607,7 +5613,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             index: 3
           - step: "04"
@@ -5620,7 +5626,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             index: 4
           - step: "05"
@@ -5633,7 +5639,7 @@ pages:
             fallbackSrc: ""
             displayImage: ""
             usesDefaultImage: false
-            url: /contact/
+            url: ""
             buttons: []
             index: 5
         media: []
@@ -5862,18 +5868,18 @@ pages:
         order: 1
         type: product-hero
         name: Product Detail Hero
-        eyebrow: "Products"
-        title: "Aurora Walnut"
-        subtitle: "Carbon Crystal Door"
-        body: "Aurora Walnut Carbon Crystal Door combines natural wood practicality with advanced carbon crystal technology, delivering exceptional stability, moisture resistance and rich wood-aesthetic elegance for premium interior spaces."
+        eyebrow: Products
+        title: Aurora Walnut
+        subtitle: Carbon Crystal Door
+        body: Aurora Walnut Carbon Crystal Door combines natural wood practicality with advanced carbon crystal technology, delivering exceptional stability, moisture resistance and rich wood-aesthetic elegance for premium interior spaces.
         breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
         bullets:
-          - "Premium carbon crystal surface, waterproof and moisture-resistant"
-          - "Ultra-stable structure, anti-deformation"
-          - "Honeycomb core is suitable for diverse access scenarios"
-          - "Excellent sound insulation for a quiet living experience"
-          - "Eco-friendly materials, healthy and safe"
-          - "Supports customized sizes and finishes"
+          - Premium carbon crystal surface, waterproof and moisture-resistant
+          - Ultra-stable structure, anti-deformation
+          - Honeycomb core is suitable for diverse access scenarios
+          - Excellent sound insulation for a quiet living experience
+          - Eco-friendly materials, healthy and safe
+          - Supports customized sizes and finishes
         downloadLabel: Download Catalog
         downloadUrl: /contact/
         buttons:
@@ -5887,13 +5893,13 @@ pages:
         media:
           - type: hero-image
             src: /images/products/aurora-walnut-hero.jpg
-            alt: "Aurora Walnut Carbon Crystal Door in modern interior"
+            alt: Aurora Walnut Carbon Crystal Door in modern interior
             ratio: 4:3
             exists: false
             fallbackSrc: /images/demo/1600-900.png
             displaySrc: /images/demo/1600-900.png
             usesDefaultImage: true
-            label: "Aurora Walnut Carbon Crystal Door in modern interior"
+            label: Aurora Walnut Carbon Crystal Door in modern interior
         finishes: []
         benefits: []
         stats: []
@@ -5901,7 +5907,7 @@ pages:
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Product names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -5912,11 +5918,11 @@ pages:
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#F8F4EE'
-          backgroundImage: ''
+          backgroundColor: "#F8F4EE"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -5927,9 +5933,15 @@ pages:
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: product-thumbs
         order: 2
         type: media-row
@@ -5939,51 +5951,51 @@ pages:
         body: ""
         breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items: []
         media:
-          - type: 
+          - type: null
             src: /images/demo/1000-1000.png
-            alt: "Door thumbnail 1"
+            alt: Door thumbnail 1
             exists: false
             fallbackSrc: /images/demo/1000-1000.png
             displaySrc: /images/demo/1000-1000.png
             usesDefaultImage: true
-            label: "Detail 1"
-          - type: 
+            label: Detail 1
+          - type: null
             src: /images/demo/1000-1000.png
-            alt: "Door thumbnail 2"
+            alt: Door thumbnail 2
             exists: false
             fallbackSrc: /images/demo/1000-1000.png
             displaySrc: /images/demo/1000-1000.png
             usesDefaultImage: true
-            label: "Detail 2"
-          - type: 
+            label: Detail 2
+          - type: null
             src: /images/demo/1000-1000.png
-            alt: "Door thumbnail 3"
+            alt: Door thumbnail 3
             exists: false
             fallbackSrc: /images/demo/1000-1000.png
             displaySrc: /images/demo/1000-1000.png
             usesDefaultImage: true
-            label: "Detail 3"
-          - type: 
+            label: Detail 3
+          - type: null
             src: /images/demo/1200-900.png
-            alt: "Door thumbnail 4"
+            alt: Door thumbnail 4
             exists: false
             fallbackSrc: /images/demo/1200-900.png
             displaySrc: /images/demo/1200-900.png
             usesDefaultImage: true
-            label: "Detail 4"
-          - type: 
+            label: Detail 4
+          - type: null
             src: /images/demo/1000-1000.png
-            alt: "Door thumbnail 5"
+            alt: Door thumbnail 5
             exists: false
             fallbackSrc: /images/demo/1000-1000.png
             displaySrc: /images/demo/1000-1000.png
             usesDefaultImage: true
-            label: "Detail 5"
+            label: Detail 5
         finishes: []
         benefits: []
         stats: []
@@ -5991,7 +6003,7 @@ pages:
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Product names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6002,11 +6014,11 @@ pages:
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#F8F4EE'
-          backgroundImage: ''
+          backgroundColor: "#F8F4EE"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6017,9 +6029,15 @@ pages:
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: product-benefits
         order: 3
         type: benefit-grid
@@ -6029,22 +6047,22 @@ pages:
         body: ""
         breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items:
-          - title: "Scratch Resistant"
-            description: "Resists scratches in surface protection"
-          - title: "Moisture Resistant"
-            description: "Stable in moisture and humidity"
-          - title: "Sound Insulation"
-            description: "Reduces noise and enhances privacy"
-          - title: "Easy Maintenance"
-            description: "Simple routine care easy to clean"
-          - title: "Eco-Friendly"
-            description: "Low emission materials healthy for interiors"
-          - title: "Stable Structure"
-            description: "Anti-deformation long service life"
+          - title: Scratch Resistant
+            description: Resists scratches in surface protection
+          - title: Moisture Resistant
+            description: Stable in moisture and humidity
+          - title: Sound Insulation
+            description: Reduces noise and enhances privacy
+          - title: Easy Maintenance
+            description: Simple routine care easy to clean
+          - title: Eco-Friendly
+            description: Low emission materials healthy for interiors
+          - title: Stable Structure
+            description: Anti-deformation long service life
         media: []
         finishes: []
         benefits: []
@@ -6053,7 +6071,7 @@ pages:
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Product names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6064,11 +6082,11 @@ pages:
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#F8F4EE'
-          backgroundImage: ''
+          backgroundColor: "#F8F4EE"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6079,34 +6097,38 @@ pages:
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: product-overview
         order: 4
         type: split-content
         name: Product Overview Split
         eyebrow: ""
-        title: "Product Overview"
-        subtitle: ''
-        body: "Aurora series embodies the perfect balance between nature and innovation. The carbon crystal surface faithfully reproduces the warmth of natural wood, while the internal engineered core delivers structural integrity, keeping long-term stability and performance.
-
-Designed for high-end residences, hotels, offices, and commercial projects, Aurora Walnut Carbon Crystal Door delivers a refined, minimalist aesthetic while maintaining durable, easy-care practicality."
+        title: Product Overview
+        subtitle: ""
+        body: Aurora series embodies the perfect balance between nature and innovation. The carbon crystal surface faithfully reproduces the warmth of natural wood, while the internal engineered core delivers structural integrity, keeping long-term stability and performance. Designed for high-end residences, hotels, offices, and commercial projects, Aurora Walnut Carbon Crystal Door delivers a refined, minimalist aesthetic while maintaining durable, easy-care practicality.
         breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items: []
         media:
-          - type: 
+          - type: null
             src: /images/demo/1600-900.png
-            alt: "Product overview"
+            alt: Product overview
             exists: false
             fallbackSrc: /images/demo/1600-900.png
             displaySrc: /images/demo/1600-900.png
             usesDefaultImage: true
-            label: "Product overview"
+            label: Product overview
         finishes: []
         benefits: []
         stats: []
@@ -6114,7 +6136,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Product names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6125,11 +6147,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#F8F4EE'
-          backgroundImage: ''
+          backgroundColor: "#F8F4EE"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6140,28 +6162,34 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: product-mini-features
         order: 5
         type: mini-features
         name: Product Overview Mini Features
         eyebrow: ""
-        title: ''
-        body: ''
+        title: ""
+        body: ""
         breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items:
           - title: Light Luxury Simple
-            description: ''
+            description: ""
           - title: Premium Quality
-            description: ''
+            description: ""
           - title: Durable Service
-            description: ''
+            description: ""
         media: []
         finishes: []
         benefits: []
@@ -6170,7 +6198,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification: []
         layout:
           fullBleed: false
@@ -6180,11 +6208,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 0
           paddingBottom: 0
-          backgroundColor: '#F8F4EE'
-          backgroundImage: ''
+          backgroundColor: "#F8F4EE"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6195,20 +6223,26 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 0px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 0px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: product-spec-and-finishes
         order: 6
         type: spec-and-finishes
         name: Specifications and Finishes
         eyebrow: ""
-        title: "Specifications"
+        title: Specifications
         body: ""
         breadcrumb: Home > Products > Aurora Walnut Carbon Crystal Door
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         items:
           - title: ""
             label: Door Type
@@ -6250,9 +6284,9 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
-        title2: "Colors & Finishes"
-        body2: "Five standard finishes plus full customization on request."
+          privacyNote: ""
+        title2: Colors & Finishes
+        body2: Five standard finishes plus full customization on request.
         buttons:
           - label: Custom Finish
             url: /contact/
@@ -6267,11 +6301,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#F8F4EE'
-          backgroundImage: ''
+          backgroundColor: "#F8F4EE"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6282,9 +6316,15 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #F8F4EE; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
   case-detail:
     type: case-detail
     title: Case Detail
@@ -6294,9 +6334,9 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         order: 1
         type: case-hero
         name: Case Detail Hero
-        eyebrow: "Case Studies"
-        title: "Modern Villa Interior"
-        subtitle: "Door Project"
+        eyebrow: Case Studies
+        title: Modern Villa Interior
+        subtitle: Door Project
         body: ""
         breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
         tags:
@@ -6311,13 +6351,13 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         media:
           - type: hero-image
             src: /images/cases/modern-villa-hero.jpg
-            alt: "Modern villa interior with carbon crystal doors"
+            alt: Modern villa interior with carbon crystal doors
             ratio: 16:7
             exists: false
             fallbackSrc: /images/demo/1600-900.png
             displaySrc: /images/demo/1600-900.png
             usesDefaultImage: true
-            label: "Modern villa interior"
+            label: Modern villa interior
         finishes: []
         benefits: []
         stats: []
@@ -6325,7 +6365,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Project names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6336,11 +6376,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#FFFFFF'
-          backgroundImage: ''
+          backgroundColor: "#FFFFFF"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6351,16 +6391,22 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: case-overview
         order: 2
         type: case-overview
         name: Project Overview
         eyebrow: ""
-        title: "Project Overview"
-        body: "This modern villa project is located in Shenzhen, designed for a family of five who value natural materials, refined aesthetics, and a quiet, comfortable living environment. The design team required interior doors that combine minimal elegance with high performance—delivering privacy, durability, and a cohesive look across multiple spaces. Carbon Crystal Door provided a full-scope solution including product selection, custom finishes, precise sizing, and fast delivery to ensure perfect execution."
+        title: Project Overview
+        body: This modern villa project is located in Shenzhen, designed for a family of five who value natural materials, refined aesthetics, and a quiet, comfortable living environment. The design team required interior doors that combine minimal elegance with high performance—delivering privacy, durability, and a cohesive look across multiple spaces. Carbon Crystal Door provided a full-scope solution including product selection, custom finishes, precise sizing, and fast delivery to ensure perfect execution.
         breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
         specs:
           - label: Project Type
@@ -6376,8 +6422,8 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           - label: Application Area
             value: Living Room, Bedroom, Study, Corridor, Closet
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items: []
         media: []
@@ -6388,7 +6434,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Project names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6399,11 +6445,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 72
           paddingBottom: 72
-          backgroundColor: '#FFFFFF'
-          backgroundImage: ''
+          backgroundColor: "#FFFFFF"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6414,9 +6460,15 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 72px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 72px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: case-gallery
         order: 3
         type: case-gallery
@@ -6426,59 +6478,59 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         body: ""
         breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items: []
         media:
-          - type: 
+          - type: null
             src: /images/demo/1600-900.png
-            alt: "Living room with carbon crystal door"
+            alt: Living room with carbon crystal door
             exists: false
             fallbackSrc: /images/demo/1600-900.png
             displaySrc: /images/demo/1600-900.png
             usesDefaultImage: true
-            label: "Living Room"
-          - type: 
+            label: Living Room
+          - type: null
             src: /images/demo/1200-900.png
-            alt: "Home office with door"
+            alt: Home office with door
             exists: false
             fallbackSrc: /images/demo/1200-900.png
             displaySrc: /images/demo/1200-900.png
             usesDefaultImage: true
-            label: "Home Office"
-          - type: 
+            label: Home Office
+          - type: null
             src: /images/demo/1200-900.png
-            alt: "Bedroom with door"
+            alt: Bedroom with door
             exists: false
             fallbackSrc: /images/demo/1200-900.png
             displaySrc: /images/demo/1200-900.png
             usesDefaultImage: true
-            label: "Bedroom"
-          - type: 
+            label: Bedroom
+          - type: null
             src: /images/demo/1200-900.png
-            alt: "Hallway with doors"
+            alt: Hallway with doors
             exists: false
             fallbackSrc: /images/demo/1200-900.png
             displaySrc: /images/demo/1200-900.png
             usesDefaultImage: true
-            label: "Hallway"
-          - type: 
+            label: Hallway
+          - type: null
             src: /images/demo/1200-900.png
-            alt: "Master bedroom"
+            alt: Master bedroom
             exists: false
             fallbackSrc: /images/demo/1200-900.png
             displaySrc: /images/demo/1200-900.png
             usesDefaultImage: true
-            label: "Master Bedroom"
-          - type: 
+            label: Master Bedroom
+          - type: null
             src: /images/demo/1200-900.png
-            alt: "Closet with sliding door"
+            alt: Closet with sliding door
             exists: false
             fallbackSrc: /images/demo/1200-900.png
             displaySrc: /images/demo/1200-900.png
             usesDefaultImage: true
-            label: "Closet"
+            label: Closet
         finishes: []
         benefits: []
         stats: []
@@ -6486,7 +6538,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Project names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6497,11 +6549,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 0
           paddingBottom: 72
-          backgroundColor: '#FFFFFF'
-          backgroundImage: ''
+          backgroundColor: "#FFFFFF"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6512,39 +6564,45 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 0px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: case-solution
         order: 4
         type: case-solution
         name: Our Solution
         eyebrow: ""
-        title: "Our Solution"
+        title: Our Solution
         body: ""
         breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items:
-          - title: "Sound Insulation"
-            description: "Solid core structure and sealing design ensure excellent noise reduction, creating a peaceful living environment."
+          - title: Sound Insulation
+            description: Solid core structure and sealing design ensure excellent noise reduction, creating a peaceful living environment.
             icon: sound
-          - title: "Moisture Resistance"
-            description: "Advanced carbon crystal board offers excellent water and moisture resistance, maintaining dimensional stability."
+          - title: Moisture Resistance
+            description: Advanced carbon crystal board offers excellent water and moisture resistance, maintaining dimensional stability.
             icon: droplet
-          - title: "Custom Size"
-            description: "Fully customizable sizes and specifications ensure perfect fit for every opening."
+          - title: Custom Size
+            description: Fully customizable sizes and specifications ensure perfect fit for every opening.
             icon: ruler
-          - title: "Color Matching"
-            description: "Multiple wood grain colors to match different interior design styles."
+          - title: Color Matching
+            description: Multiple wood grain colors to match different interior design styles.
             icon: palette
-          - title: "Easy Maintenance"
-            description: "Scratch-resistant surface, easy to clean and maintain lasting beauty."
+          - title: Easy Maintenance
+            description: Scratch-resistant surface, easy to clean and maintain lasting beauty.
             icon: brush
-          - title: "Natural Aesthetics"
-            description: "Understanding the client's needs for natural aesthetics, high performance, and long-term durability, we created a tailored solution that blends advanced materials with refined craftsmanship."
+          - title: Natural Aesthetics
+            description: Understanding the client's needs for natural aesthetics, high performance, and long-term durability, we created a tailored solution that blends advanced materials with refined craftsmanship.
             icon: leaf
         media: []
         finishes: []
@@ -6554,7 +6612,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Project names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6565,11 +6623,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 88
           paddingBottom: 88
-          backgroundColor: '#2A241E'
-          backgroundImage: ''
+          backgroundColor: "#2A241E"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: true
@@ -6580,54 +6638,60 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #2A241E; --container: 1500px; --columns: 1; --gap: 24px; --pt: 88px; --pb: 88px; --title-size: 32px; --body-size: 16px; --title-color: #FFFFFF; --body-color: #D8D8D8; --card-radius: 8px; --card-bg: rgba(255,255,255,0.07); --card-border: 1px solid rgba(215,178,122,0.24); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #2A241E; --container: 1500px; --columns: 1; --gap: 24px; --pt: 88px; --pb: 88px; --title-size: 32px; --body-size: 16px; --title-color: #FFFFFF; --body-color: #D8D8D8; --card-radius: 8px; --card-bg: rgba(255,255,255,0.07); --card-border: 1px solid rgba(215,178,122,0.24); --card-shadow: 0 16px 38px rgba(43,33,25,0.08); --media-height: 360px;"
       - id: case-products
         order: 5
         type: case-products
         name: Products Used In This Project
         eyebrow: ""
-        title: "Products Used In This Project"
+        title: Products Used In This Project
         body: ""
         breadcrumb: Home > Case Studies > Modern Villa Interior Door Project
         bullets: []
-        downloadLabel: ''
-        downloadUrl: ''
+        downloadLabel: ""
+        downloadUrl: ""
         buttons: []
         items:
-          - title: "CCD-01 Oak Veneer Door"
-            description: "Carbon Oak veneer with vertical grain pattern. Natural colors including white, cream, light grey, and walnut."
+          - title: CCD-01 Oak Veneer Door
+            description: Carbon Oak veneer with vertical grain pattern. Natural colors including white, cream, light grey, and walnut.
             image: /images/demo/1200-900.png
             imageExists: false
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            subtitle: "Carbon Crystal Board Door"
-          - title: "CCD-02 Warm Stone Door"
-            description: "Soft matte finish in warm stone tone with subtle texture pattern. Elegant texture with high durability."
+            subtitle: Carbon Crystal Board Door
+          - title: CCD-02 Warm Stone Door
+            description: Soft matte finish in warm stone tone with subtle texture pattern. Elegant texture with high durability.
             image: /images/demo/1200-900.png
             imageExists: false
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            subtitle: "Carbon Crystal Board Door"
-          - title: "CCD-03 Walnut Door"
-            description: "Rich walnut texture brings depth and sophistication to private spaces."
+            subtitle: Carbon Crystal Board Door
+          - title: CCD-03 Walnut Door
+            description: Rich walnut texture brings depth and sophistication to private spaces.
             image: /images/demo/1200-900.png
             imageExists: false
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            subtitle: "Carbon Crystal Board Door"
-          - title: "CCD-04 Powder Grey Door"
-            description: "Minimalist grey tone for a refined contemporary interior atmosphere."
+            subtitle: Carbon Crystal Board Door
+          - title: CCD-04 Powder Grey Door
+            description: Minimalist grey tone for a refined contemporary interior atmosphere.
             image: /images/demo/1200-900.png
             imageExists: false
             fallbackSrc: /images/demo/1200-900.png
             displayImage: /images/demo/1200-900.png
             usesDefaultImage: true
-            subtitle: "Carbon Crystal Board Door"
+            subtitle: Carbon Crystal Board Door
         media: []
         finishes: []
         benefits: []
@@ -6636,7 +6700,7 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         form:
           fields: []
           submitLabel: Submit
-          privacyNote: ''
+          privacyNote: ""
         factsNeedVerification:
           - Project names, copy and image paths are UI design examples awaiting source approval before publication.
         layout:
@@ -6647,11 +6711,11 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
           gap: 24
           paddingTop: 72
           paddingBottom: 72
-          backgroundColor: '#FFFFFF'
-          backgroundImage: ''
+          backgroundColor: "#FFFFFF"
+          backgroundImage: ""
           backgroundImageExists: false
-          backgroundFallbackImage: ''
-          backgroundDisplayImage: ''
+          backgroundFallbackImage: ""
+          backgroundDisplayImage: ""
           backgroundDisplayExists: false
         rendering:
           dark: false
@@ -6662,6 +6726,27 @@ Designed for high-end residences, hotels, offices, and commercial projects, Auro
         audit:
           missingAssets: []
           mismatchTerms: []
-          consumedFields: [layout, style, typography, content, components, responsive]
+          consumedFields:
+            - layout
+            - style
+            - typography
+            - content
+            - components
+            - responsive
           gate: review
-        cssVars: '--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 72px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;'
+        cssVars: "--section-bg: #FFFFFF; --container: 1500px; --columns: 1; --gap: 24px; --pt: 72px; --pb: 72px; --title-size: 32px; --body-size: 16px; --title-color: #2A241E; --body-color: #4A3F33; --card-radius: 8px; --card-bg: #FFFFFF; --card-border: 1px solid rgba(180,150,110,0.18); --card-shadow: 0 12px 32px rgba(43,33,25,0.08); --media-height: 360px;"
+renderDataLayers:
+  componentDefaults: design/component-registry/component-contracts.yaml
+  componentDefaultsLegacyCompat: design/component-registry/components.yaml
+  designInstance: ../idwebsite-door/data/page_modules.design.yaml
+  operationsOverrides: design/sites/external-idwebsite-door/operations/page-module-overrides.yaml
+  mergePrecedence: operations override > design instance > component defaults
+renderDataMerge:
+  generatedAt: 2026-07-07T10:55:01.408Z
+  stats:
+    componentDefaultsApplied: 0
+    operationSectionsApplied: 22
+    assetUploadsApplied: 0
+    replacedAssetRefs: 0
+    cardContactFallbackCount: 0
+    cardContactFallbackList: []
