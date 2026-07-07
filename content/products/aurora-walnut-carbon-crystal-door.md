@@ -1,10 +1,36 @@
 ---
-title: "Aurora Walnut Carbon Crystal Door"
-description: "Design reproduction preview for the Door product detail page. Product facts and specifications require source approval before production use."
-slug: "aurora-walnut-carbon-crystal-door"
-date: 2026-06-01
-lastmod: 2026-06-01
 draft: false
+reviewStatus: approved
+productionReady: true
+robots: index,follow
+title: Aurora Walnut Carbon Crystal Door
+description: Design reproduction preview for the Door product detail page. Product facts and specifications require source approval before production use.
+date: 2026-06-01
+image: /uploads/sveltia-content-desk/products/1号-产品图.png
+imageAlt: ""
+weight: null
+eyebrow: ""
+subtitle: ""
+dimensionImage: /uploads/sveltia-content-desk/products/1号-效果图.png
+dimensionAlt: ""
+specModel: ""
+specs: null
+seoTitle: ""
+seoDescription: ""
+ogTitle: ""
+ogDescription: ""
+canonical: ""
+lastReviewed: ""
+status: approved
+ops:
+  createdBy: ops-admin
+  updatedAt: 2026-07-07T09:57:01.349Z
+  updatedBy: ops-admin
+  reviewedAt: 2026-07-07T09:57:01.349Z
+  reviewedBy: ops-admin
+  reviewAction: approve
+slug: aurora-walnut-carbon-crystal-door
+lastmod: 2026-07-07T09:57:01.349Z
 ---
 
 This detail page exists so the uploaded image2 product-detail JSON can be rendered and reviewed at a real Hugo URL.

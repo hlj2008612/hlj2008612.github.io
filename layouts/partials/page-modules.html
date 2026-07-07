@@ -399,7 +399,16 @@
                       {{ range . }}
                         {{- $button := . -}}
                         {{- $variant := (index $button "variant") | default "" -}}
-                        <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+                        {{- $buttonLabel := index $button "label" | default "" -}}
+                        {{- $buttonUrl := index $button "url" | default "" -}}
+                        {{- if eq $type "category-cards" -}}
+                          {{- if eq (lower $buttonLabel) "reset" -}}
+                            {{- $buttonUrl = "/products/" -}}
+                          {{- else if or (not $buttonUrl) (eq $buttonUrl "/contact/") -}}
+                            {{- $buttonUrl = printf "/products/?category=%s#product-grid" $itemCategory -}}
+                          {{- end -}}
+                        {{- end -}}
+                        <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ $buttonUrl }}">{{ $buttonLabel }}</a>
                       {{ end }}
                     </div>
                   {{ end }}
@@ -502,7 +511,12 @@
             {{ range $section.buttons }}
               {{- $button := . -}}
               {{- $variant := (index $button "variant") | default "" -}}
-              <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
+              {{- $buttonLabel := index $button "label" | default "" -}}
+              {{- $buttonUrl := index $button "url" | default "" -}}
+              {{- if and (eq $sectionId "product-filter-bar") (eq (lower $buttonLabel) "reset") -}}
+                {{- $buttonUrl = "/products/" -}}
+              {{- end -}}
+              <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ $buttonUrl }}">{{ $buttonLabel }}</a>
             {{ end }}
           </div>
         {{ end }}
