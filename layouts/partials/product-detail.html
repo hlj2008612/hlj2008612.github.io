@@ -17,6 +17,9 @@
 {{- if gt (len $specMatches) 0 -}}{{- $specSection = index $specMatches 0 -}}{{- end -}}
 {{- $slug := .Params.slug | default .File.ContentBaseName -}}
 {{- $isAuroraDemo := eq $slug "aurora-walnut-carbon-crystal-door" -}}
+{{- if and $isAuroraDemo (not .Params.summary) -}}
+  {{- with $hero.body -}}{{- $summary = . -}}{{- end -}}
+{{- end -}}
 {{- $neutralHero := "/images/demo/1600-900.png" -}}
 {{- $neutralOverview := "/images/demo/1200-900.png" -}}
 {{- $neutralPerformance := "/images/demo/960-1200.png" -}}
@@ -59,6 +62,7 @@
 {{- end -}}
 
 {{- $heroImage := $image -}}
+{{- if and $isAuroraDemo (fileExists "static/images/products/aurora-walnut-hero.jpg") -}}{{- $heroImage = "/images/products/aurora-walnut-hero.jpg" -}}{{- end -}}
 {{- if and (not $heroImage) $isAuroraDemo -}}
   {{- with $hero.media -}}
     {{- range first 1 . -}}
@@ -72,9 +76,8 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- if and (not $heroImage) $isAuroraDemo (fileExists "static/images/products/aurora-walnut-hero.jpg") -}}{{- $heroImage = "/images/products/aurora-walnut-hero.jpg" -}}{{- end -}}
 {{- if not $heroImage -}}{{- $heroImage = $neutralHero -}}{{- end -}}
-{{- if and (not $overviewImage) $isAuroraDemo (fileExists "static/images/products/aurora-walnut-overview.jpg") -}}{{- $overviewImage = "/images/products/aurora-walnut-overview.jpg" -}}{{- end -}}
+{{- if and $isAuroraDemo (fileExists "static/images/products/aurora-walnut-overview.jpg") -}}{{- $overviewImage = "/images/products/aurora-walnut-overview.jpg" -}}{{- end -}}
 {{- if not $overviewImage -}}{{- $overviewImage = $neutralOverview -}}{{- end -}}
 {{- if not $performanceImage -}}{{- $performanceImage = cond $isAuroraDemo $heroImage $neutralPerformance -}}{{- end -}}
 
@@ -99,8 +102,9 @@
     (dict "name" "Custom surface" "color" "#8A8176")
   -}}
 {{- end -}}
-{{- $overviewBody := .Params.detailOverview | default .Params.overviewBody | default $summary -}}
+{{- $overviewBody := .Params.detailOverview | default .Params.overviewBody | default "" -}}
 {{- if and (not $overviewBody) $isAuroraDemo -}}{{- $overviewBody = $overview.body | default "" -}}{{- end -}}
+{{- if not $overviewBody -}}{{- $overviewBody = $summary -}}{{- end -}}
 {{- if not $overviewBody -}}{{- $overviewBody = printf "%s is a draft product detail record. Add verified materials, finishes, dimensions, and project copy before publishing." $title -}}{{- end -}}
 {{- $performanceBody := .Params.performanceBody | default "" -}}
 {{- if not $performanceBody -}}{{- $performanceBody = printf "Use product source fields to describe verified everyday performance for %s once the brand owner approves the facts." $title -}}{{- end -}}
@@ -161,9 +165,7 @@
     {{- end -}}
     {{- $galleryThumbs := slice $heroImage $overviewImage $performanceImage -}}
     {{- if $isAuroraDemo -}}
-      {{- range (slice "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-room.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-plant.jpg") -}}
-        {{- $galleryThumbs = $galleryThumbs | append . -}}
-      {{- end -}}
+      {{- $galleryThumbs = slice "/images/products/aurora-walnut-hero.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-room.jpg" -}}
     {{- else -}}
       {{- range $neutralThumbs -}}{{- $galleryThumbs = $galleryThumbs | append . -}}{{- end -}}
     {{- end -}}
@@ -227,7 +229,9 @@
       <div class="door-product-overview-copy">
         <p class="door-product-kicker">Product Overview</p>
         <h2>{{ $overview.title | default "Product Overview" }}</h2>
-        {{ if .Content }}
+        {{ if and $isAuroraDemo $overviewBody }}
+          <p>{{ $overviewBody }}</p>
+        {{ else if .Content }}
           <div class="door-product-richtext">{{ .Content }}</div>
         {{ else }}
           <p>{{ $overviewBody }}</p>
