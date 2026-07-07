@@ -3193,3 +3193,449 @@ main .container {
 .json-card.has-link .json-card-media img {
   transition: transform 0.3s ease;
 }
+
+/* Door case detail reference layout */
+.door-case-detail {
+  overflow: hidden;
+  background: #fffaf3;
+  color: #231b14;
+}
+
+.door-case-container {
+  width: min(1500px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.door-case-hero {
+  min-height: clamp(390px, 36vw, 500px);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background-image:
+    linear-gradient(90deg, rgba(26, 18, 12, 0.72) 0%, rgba(26, 18, 12, 0.48) 28%, rgba(26, 18, 12, 0.12) 68%, rgba(26, 18, 12, 0.08) 100%),
+    var(--door-case-hero-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.door-case-hero-inner {
+  padding: clamp(72px, 8vw, 128px) 0 clamp(56px, 7vw, 96px);
+}
+
+.door-case-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 34px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.door-case-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.door-case-breadcrumb a:hover {
+  color: #f1c587;
+}
+
+.door-case-hero h1 {
+  max-width: 720px;
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(41px, 4.2vw, 62px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.door-case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 30px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.door-case-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.door-case-meta span::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.door-case-meta span + span {
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.door-case-overview-section {
+  padding: 58px 0 32px;
+  background: #fffaf3;
+}
+
+.door-case-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+  gap: clamp(52px, 9vw, 150px);
+  align-items: start;
+}
+
+.door-case-kicker {
+  margin: 0 0 12px;
+  color: #8b5e28;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.door-case-overview-copy h2,
+.door-case-solution-intro h2,
+.door-case-products-section h2 {
+  margin: 0;
+  color: #201812;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 2.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.door-case-overview-copy h2::after,
+.door-case-solution-intro h2::after,
+.door-case-products-section h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-top: 18px;
+  background: #a77a3d;
+}
+
+.door-case-richtext {
+  max-width: 690px;
+  margin-top: 28px;
+  color: #4d4034;
+  font-size: 16px;
+  line-height: 1.82;
+}
+
+.door-case-richtext > *:first-child {
+  margin-top: 0;
+}
+
+.door-case-richtext > *:last-child {
+  margin-bottom: 0;
+}
+
+.door-case-fact-card {
+  padding: 22px 28px;
+  border: 1px solid rgba(115, 86, 52, 0.13);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 18px 42px rgba(63, 45, 28, 0.13);
+}
+
+.door-case-fact-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(129, 102, 73, 0.18);
+}
+
+.door-case-fact-row:last-child {
+  border-bottom: 0;
+}
+
+.door-case-fact-row span {
+  color: #6a5948;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.door-case-fact-row strong {
+  color: #2d251e;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.door-case-gallery-section {
+  padding: 0 0 44px;
+  background: #fffaf3;
+}
+
+.door-case-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.92fr) minmax(0, 0.9fr);
+  grid-template-rows: repeat(2, clamp(190px, 18vw, 305px));
+  gap: 12px;
+}
+
+.door-case-gallery figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8ddcf;
+}
+
+.door-case-gallery figure:first-child {
+  grid-row: 1 / span 2;
+}
+
+.door-case-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.door-case-solution-band {
+  position: relative;
+  padding: 58px 0;
+  color: #f7efe4;
+  background:
+    linear-gradient(90deg, rgba(26, 22, 18, 0.95), rgba(30, 25, 20, 0.9)),
+    url("/images/demo/2800-960.png") center / cover;
+}
+
+.door-case-solution-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.56fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 76px);
+  align-items: start;
+}
+
+.door-case-solution-intro h2 {
+  color: #fff;
+}
+
+.door-case-solution-intro h2::after {
+  background: #c79754;
+}
+
+.door-case-solution-intro p {
+  max-width: 380px;
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.door-case-solution-items {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.door-case-solution-items article {
+  min-width: 0;
+}
+
+.door-case-solution-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border: 1.5px solid #c79754;
+  border-radius: 50%;
+}
+
+.door-case-solution-items h3 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.door-case-solution-items p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.door-case-products-section {
+  padding: 54px 0 76px;
+  background: #fffaf3;
+}
+
+.door-case-products-section h2 {
+  margin-bottom: 30px;
+}
+
+.door-case-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px;
+}
+
+.door-case-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(125, 93, 57, 0.14);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.door-case-product-media {
+  display: block;
+  aspect-ratio: 1.38;
+  overflow: hidden;
+  background: #eee6dd;
+}
+
+.door-case-product-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.door-case-product-body {
+  padding: 16px 18px 20px;
+}
+
+.door-case-product-body h3 {
+  margin: 0 0 8px;
+  color: #231b14;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.door-case-product-body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.door-case-product-body h3 a:hover {
+  color: #9b6b32;
+}
+
+.door-case-product-body p {
+  margin: 0;
+  color: #615348;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1180px) {
+  .door-case-overview-grid,
+  .door-case-solution-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .door-case-fact-card {
+    max-width: 620px;
+  }
+
+  .door-case-solution-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .door-case-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .door-case-container {
+    width: min(100% - 36px, 520px);
+  }
+
+  .door-case-hero {
+    min-height: 540px;
+    background-position: 56% center;
+  }
+
+  .door-case-hero-inner {
+    padding: 72px 0 52px;
+  }
+
+  .door-case-breadcrumb {
+    margin-bottom: 26px;
+  }
+
+  .door-case-hero h1 {
+    font-size: clamp(38px, 13vw, 54px);
+  }
+
+  .door-case-meta {
+    display: grid;
+    gap: 10px;
+  }
+
+  .door-case-meta span + span {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .door-case-overview-section {
+    padding: 44px 0 26px;
+  }
+
+  .door-case-overview-grid {
+    gap: 32px;
+  }
+
+  .door-case-fact-card {
+    padding: 16px 18px;
+  }
+
+  .door-case-fact-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 13px 0;
+  }
+
+  .door-case-fact-row strong {
+    text-align: left;
+  }
+
+  .door-case-gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .door-case-gallery figure,
+  .door-case-gallery figure:first-child {
+    grid-row: auto;
+    aspect-ratio: 1.45;
+  }
+
+  .door-case-gallery figure:nth-child(n + 4) {
+    display: none;
+  }
+
+  .door-case-solution-band {
+    padding: 46px 0;
+  }
+
+  .door-case-solution-items,
+  .door-case-products-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .door-case-product-media {
+    aspect-ratio: 1.55;
+  }
+}

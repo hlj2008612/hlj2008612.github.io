@@ -1,0 +1,179 @@
+{{- $title := .Title -}}
+{{- $description := .Params.description | default "" -}}
+{{- $casePages := hugo.Data.page_modules.pages | default dict -}}
+{{- $caseData := index $casePages "case-detail" | default dict -}}
+{{- $sections := $caseData.sections | default (slice) -}}
+{{- $solutionMatches := where $sections "id" "case-solution" -}}
+{{- $solutionSection := dict -}}
+{{- if gt (len $solutionMatches) 0 -}}{{- $solutionSection = index $solutionMatches 0 -}}{{- end -}}
+
+{{- $rawHeroImage := .Params.heroImage | default .Params.image | default "" -}}
+{{- if hasPrefix $rawHeroImage "static/" -}}{{- $rawHeroImage = strings.TrimPrefix "static" $rawHeroImage -}}{{- end -}}
+{{- if and $rawHeroImage (not (or (hasPrefix $rawHeroImage "/") (hasPrefix $rawHeroImage "http://") (hasPrefix $rawHeroImage "https://"))) -}}
+  {{- $rawHeroImage = printf "/%s" $rawHeroImage -}}
+{{- end -}}
+{{- $heroImage := "" -}}
+{{- if or (hasPrefix $rawHeroImage "http://") (hasPrefix $rawHeroImage "https://") -}}
+  {{- $heroImage = $rawHeroImage -}}
+{{- else if and $rawHeroImage (fileExists (printf "static%s" $rawHeroImage)) -}}
+  {{- $heroImage = $rawHeroImage -}}
+{{- end -}}
+{{- if not $heroImage -}}{{- $heroImage = "/images/demo/2800-960.png" -}}{{- end -}}
+
+{{- $facts := .Params.projectFacts | default (slice) -}}
+{{- if eq (len $facts) 0 -}}
+  {{- $facts = slice
+    (dict "label" "Project Type" "value" (.Params.projectType | default "Pending source approval"))
+    (dict "label" "Location" "value" (.Params.location | default "Pending source approval"))
+    (dict "label" "Door Style" "value" (.Params.doorStyle | default "Pending source approval"))
+    (dict "label" "Finish" "value" (.Params.finish | default "Pending source approval"))
+    (dict "label" "Quantity" "value" (.Params.quantity | default "Pending source approval"))
+    (dict "label" "Application Area" "value" (.Params.applicationArea | default "Pending source approval"))
+  -}}
+{{- end -}}
+
+{{- $heroTags := .Params.caseTags | default (slice) -}}
+{{- if eq (len $heroTags) 0 -}}
+  {{- $heroTags = slice
+    (.Params.location | default "Location pending")
+    (.Params.projectType | default "Project type pending")
+    (.Params.solutionType | default "Interior Door Solution")
+  -}}
+{{- end -}}
+
+{{- $galleryImages := slice -}}
+{{- with .Params.gallery -}}
+  {{- range . -}}
+    {{- $src := . -}}
+    {{- $alt := $title -}}
+    {{- if reflect.IsMap . -}}
+      {{- $src = index . "src" | default (index . "image") | default "" -}}
+      {{- $alt = index . "alt" | default (index . "label") | default $title -}}
+    {{- end -}}
+    {{- if $src -}}
+      {{- if hasPrefix $src "static/" -}}{{- $src = strings.TrimPrefix "static" $src -}}{{- end -}}
+      {{- if and $src (not (or (hasPrefix $src "/") (hasPrefix $src "http://") (hasPrefix $src "https://"))) -}}{{- $src = printf "/%s" $src -}}{{- end -}}
+      {{- $galleryImages = $galleryImages | append (dict "src" $src "alt" $alt) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq (len $galleryImages) 0 -}}
+  {{- $galleryImages = slice
+    (dict "src" "/images/demo/1600-900.png" "alt" "Case living room visual")
+    (dict "src" "/images/products/aurora-walnut-overview.jpg" "alt" "Case bedroom visual")
+    (dict "src" "/images/demo/1200-900.png" "alt" "Case corridor visual")
+    (dict "src" "/images/products/aurora-walnut-thumb-room.jpg" "alt" "Case study room visual")
+    (dict "src" "/images/products/aurora-walnut-thumb-bedroom.jpg" "alt" "Case bedroom detail visual")
+  -}}
+{{- end -}}
+
+{{- $solutionItems := .Params.solutionItems | default $solutionSection.items | default (slice) -}}
+{{- $solutionIntro := .Params.solutionIntro | default "The project detail template supports verified owner-provided case content, visual galleries, solution notes, and related product references in one static Hugo page." -}}
+
+{{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
+{{- $products := slice -}}
+{{- with (.Site.GetPage "section" "products") -}}
+  {{- $products = partial "_markdown-list-items.html" (dict "Page" . "kind" "product" "includeDrafts" $includePreviewDrafts) -}}
+{{- end -}}
+
+<article class="door-case-detail" data-pagefind-body>
+  <section class="door-case-hero" style="--door-case-hero-image: url('{{ $heroImage }}');">
+    <div class="door-case-container door-case-hero-inner">
+      <nav class="door-case-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/case-studies/">Case Studies</a><span>/</span><span>{{ $title }}</span>
+      </nav>
+      <h1>{{ $title }}</h1>
+      <div class="door-case-meta" aria-label="Case metadata">
+        {{ range first 3 $heroTags }}
+          {{- $label := . -}}
+          {{- if reflect.IsMap . -}}{{- $label = index . "label" | default (index . "value") | default "" -}}{{- end -}}
+          {{ with $label }}<span>{{ . }}</span>{{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="door-case-overview-section">
+    <div class="door-case-container door-case-overview-grid">
+      <div class="door-case-overview-copy">
+        <p class="door-case-kicker">Project Overview</p>
+        <h2>Project Overview</h2>
+        {{ if .Content }}
+          <div class="door-case-richtext">{{ .Content }}</div>
+        {{ else }}
+          {{ with $description }}<p>{{ . }}</p>{{ end }}
+        {{ end }}
+      </div>
+      <aside class="door-case-fact-card" aria-label="Project facts">
+        {{ range $facts }}
+          {{- $label := index . "label" | default "" -}}
+          {{- $value := index . "value" | default "" -}}
+          <div class="door-case-fact-row">
+            <span>{{ $label }}</span>
+            <strong>{{ $value }}</strong>
+          </div>
+        {{ end }}
+      </aside>
+    </div>
+  </section>
+
+  <section class="door-case-gallery-section" aria-label="Project gallery">
+    <div class="door-case-container">
+      <div class="door-case-gallery">
+        {{ range first 5 $galleryImages }}
+          <figure>
+            <img src="{{ index . "src" }}" alt="{{ index . "alt" }}">
+          </figure>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="door-case-solution-band">
+    <div class="door-case-container door-case-solution-grid">
+      <div class="door-case-solution-intro">
+        <p class="door-case-kicker">Our Solution</p>
+        <h2>Our Solution</h2>
+        <p>{{ $solutionIntro }}</p>
+      </div>
+      <div class="door-case-solution-items">
+        {{ range first 5 $solutionItems }}
+          {{- $item := . -}}
+          <article>
+            <span class="door-case-solution-icon" aria-hidden="true"></span>
+            <h3>{{ index $item "title" }}</h3>
+            {{ with (index $item "description") }}<p>{{ . }}</p>{{ end }}
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{ if gt (len $products) 0 }}
+    <section class="door-case-products-section">
+      <div class="door-case-container">
+        <p class="door-case-kicker">Products Used</p>
+        <h2>Products Used in This Project</h2>
+        <div class="door-case-products-grid">
+          {{ range first 4 $products }}
+            {{- $item := . -}}
+            {{- $image := (index $item "displayImage") | default (index $item "image") -}}
+            {{- $description := index $item "description" | default "" -}}
+            {{- if or (in (lower $description) "todo") (in (lower $description) "placeholder") -}}{{- $description = "" -}}{{- end -}}
+            <article class="door-case-product-card">
+              {{ if $image }}
+                <a class="door-case-product-media" href="{{ index $item "url" }}" aria-label="{{ index $item "title" }}">
+                  <img src="{{ $image }}" alt="{{ index $item "title" }}">
+                </a>
+              {{ end }}
+              <div class="door-case-product-body">
+                <h3><a href="{{ index $item "url" }}">{{ index $item "title" }}</a></h3>
+                {{ with $description }}<p>{{ . }}</p>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+</article>
