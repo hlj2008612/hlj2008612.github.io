@@ -24,13 +24,13 @@ lastReviewed: ""
 status: approved
 ops:
   createdBy: ops-admin
-  updatedAt: 2026-07-07T09:57:01.349Z
+  updatedAt: 2026-07-07T12:27:24.196Z
   updatedBy: ops-admin
-  reviewedAt: 2026-07-07T09:57:01.349Z
+  reviewedAt: 2026-07-07T12:27:24.196Z
   reviewedBy: ops-admin
   reviewAction: approve
 slug: aurora-walnut-carbon-crystal-door
-lastmod: 2026-07-07T09:57:01.349Z
+lastmod: 2026-07-07T12:27:24.196Z
 ---
 
 This detail page exists so the uploaded image2 product-detail JSON can be rendered and reviewed at a real Hugo URL.

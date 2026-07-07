@@ -62,7 +62,6 @@
 {{- end -}}
 
 {{- $heroImage := $image -}}
-{{- if and $isAuroraDemo (fileExists "static/images/products/aurora-walnut-hero.jpg") -}}{{- $heroImage = "/images/products/aurora-walnut-hero.jpg" -}}{{- end -}}
 {{- if and (not $heroImage) $isAuroraDemo -}}
   {{- with $hero.media -}}
     {{- range first 1 . -}}
@@ -76,8 +75,9 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- if and (not $heroImage) $isAuroraDemo (fileExists "static/images/products/aurora-walnut-hero.jpg") -}}{{- $heroImage = "/images/products/aurora-walnut-hero.jpg" -}}{{- end -}}
 {{- if not $heroImage -}}{{- $heroImage = $neutralHero -}}{{- end -}}
-{{- if and $isAuroraDemo (fileExists "static/images/products/aurora-walnut-overview.jpg") -}}{{- $overviewImage = "/images/products/aurora-walnut-overview.jpg" -}}{{- end -}}
+{{- if and (not $overviewImage) $isAuroraDemo (fileExists "static/images/products/aurora-walnut-overview.jpg") -}}{{- $overviewImage = "/images/products/aurora-walnut-overview.jpg" -}}{{- end -}}
 {{- if not $overviewImage -}}{{- $overviewImage = $neutralOverview -}}{{- end -}}
 {{- if not $performanceImage -}}{{- $performanceImage = cond $isAuroraDemo $heroImage $neutralPerformance -}}{{- end -}}
 
@@ -160,10 +160,13 @@
     {{- end -}}
     {{- $galleryThumbs := slice $heroImage $overviewImage $performanceImage -}}
     {{- if $isAuroraDemo -}}
-      {{- $galleryThumbs = slice "/images/products/aurora-walnut-hero.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-room.jpg" -}}
+      {{- range (slice "/images/products/aurora-walnut-hero.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-room.jpg") -}}
+        {{- $galleryThumbs = $galleryThumbs | append . -}}
+      {{- end -}}
     {{- else -}}
       {{- range $neutralThumbs -}}{{- $galleryThumbs = $galleryThumbs | append . -}}{{- end -}}
     {{- end -}}
+    {{- $galleryThumbs = $galleryThumbs | uniq -}}
 
     <section class="door-product-hero-grid" aria-labelledby="door-product-title">
       <div class="door-product-gallery" data-pagefind-ignore>
