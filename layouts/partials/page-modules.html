@@ -17,7 +17,7 @@
   {{- $isFilter := or (in $type "filter") (in $section.id "filter") -}}
   {{- $isForm := or (in $type "form") (gt (len ($section.form.fields | default (slice))) 0) -}}
   {{- $isNarrow := lt (int ($section.layout.containerWidth | default 1320)) 1100 -}}
-  <section class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if $section.layout.backgroundDisplayExists }} has-bg-image{{ end }}" data-section="{{ $sectionId }}" style="{{ $section.cssVars | safeCSS }}">
+  <section id="{{ $sectionId }}" class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if $section.layout.backgroundDisplayExists }} has-bg-image{{ end }}" data-section="{{ $sectionId }}" style="{{ $section.cssVars | safeCSS }}">
     <div class="json-module-inner" data-pagefind-body>
       {{ if $isHero }}
         <div class="json-hero-grid">
@@ -374,8 +374,12 @@
             {{ range . }}
               {{- $item := . -}}
               {{- $itemUrl := (index $item "url") | default "" -}}
+              {{- $itemCategory := partial "product-category-slug.html" $item -}}
+              {{- if and (eq $type "category-cards") (or (not $itemUrl) (eq $itemUrl "/contact/")) -}}
+                {{- $itemUrl = printf "/products/?category=%s#product-grid" $itemCategory -}}
+              {{- end -}}
               {{- $hasUrl := and $itemUrl (gt (len $itemUrl) 0) -}}
-              <article class="json-card{{ if $hasUrl }} has-link{{ end }}">
+              <article class="json-card{{ if $hasUrl }} has-link{{ end }}" data-product-category="{{ $itemCategory }}" data-product-title="{{ index $item "title" | anchorize }}">
                 {{/* TEMP-PRODUCT-CARD-URL-2026-07-06D: overlay-link only renders when card has no buttons; otherwise buttons own the clickable area. */}}
                 {{- $itemButtons := (index $item "buttons") | default (slice) -}}
                 {{- $hasNoButtons := eq (len $itemButtons) 0 -}}
@@ -403,6 +407,33 @@
               </article>
             {{ end }}
           </div>
+          {{ if eq $sectionId "product-grid" }}
+            <script>
+              (() => {
+                const params = new URLSearchParams(window.location.search);
+                const selected = params.get("category");
+                if (!selected) return;
+                const normalize = (value) => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+                const wanted = normalize(selected);
+                const grid = document.querySelector('[data-section="product-grid"] .json-grid');
+                if (!grid) return;
+                const cards = [...grid.querySelectorAll("[data-product-category]")];
+                let visibleCount = 0;
+                cards.forEach((card) => {
+                  const category = normalize(card.dataset.productCategory);
+                  const title = normalize(card.dataset.productTitle);
+                  const visible = wanted === "all" || category === wanted || title.includes(wanted);
+                  card.hidden = !visible;
+                  if (visible) visibleCount += 1;
+                });
+                document.querySelectorAll('[data-section="product-series-entry"] [data-product-category]').forEach((card) => {
+                  card.classList.toggle("is-active", normalize(card.dataset.productCategory) === wanted);
+                });
+                grid.dataset.activeCategory = wanted;
+                grid.dataset.visibleCount = String(visibleCount);
+              })();
+            </script>
+          {{ end }}
         {{ end }}
 
         {{ with $section.media }}

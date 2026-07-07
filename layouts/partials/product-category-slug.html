@@ -1,0 +1,23 @@
+{{- $title := .title | default .Title | default "" -}}
+{{- $slug := .slug | default .Slug | default "" -}}
+{{- $category := .category | default .productType | default .series | default "" -}}
+{{- $source := printf "%s %s %s" $title $slug $category | lower -}}
+{{- $result := "" -}}
+{{- if in $source "custom" -}}
+  {{- $result = "custom-doors" -}}
+{{- else if or (in $source "hotel") (in $source "verona") -}}
+  {{- $result = "hotel-project-doors" -}}
+{{- else if or (in $source "office") (in $source "atlas") (in $source "eclipse") (in $source "acoustic") -}}
+  {{- $result = "office-doors" -}}
+{{- else if or (in $source "wood") (in $source "walnut") (in $source "siena") -}}
+  {{- $result = "wooden-texture-doors" -}}
+{{- else if or (in $source "luxury") (in $source "glass") (in $source "vista") -}}
+  {{- $result = "luxury-interior-doors" -}}
+{{- else if or (in $source "minimal") (in $source "slim") (in $source "matte") (in $source "hidden") (in $source "beige") (in $source "milano") (in $source "horizon") (in $source "lumi") -}}
+  {{- $result = "modern-minimalist-doors" -}}
+{{- else if $category -}}
+  {{- $result = anchorize $category -}}
+{{- else -}}
+  {{- $result = anchorize $title -}}
+{{- end -}}
+{{- return $result -}}
