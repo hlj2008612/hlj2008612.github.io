@@ -1,0 +1,183 @@
+{{- $title := .Title -}}
+{{- $description := .Params.description | default "Editorial source approval is required before production publication." -}}
+{{- $category := .Params.category | default "Design & Inspiration" -}}
+{{- $author := .Params.author | default "Carbon Crystal Door Team" -}}
+{{- $readingTime := printf "%d min read" .ReadingTime -}}
+
+{{- $rawImage := .Params.image | default "" -}}
+{{- if hasPrefix $rawImage "static/" -}}{{- $rawImage = strings.TrimPrefix "static" $rawImage -}}{{- end -}}
+{{- if and $rawImage (not (or (hasPrefix $rawImage "/") (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://"))) -}}
+  {{- $rawImage = printf "/%s" $rawImage -}}
+{{- end -}}
+{{- $heroImage := "" -}}
+{{- if or (hasPrefix $rawImage "http://") (hasPrefix $rawImage "https://") -}}
+  {{- $heroImage = $rawImage -}}
+{{- else if and $rawImage (fileExists (printf "static%s" $rawImage)) -}}
+  {{- $heroImage = $rawImage -}}
+{{- end -}}
+{{- if not $heroImage -}}{{- $heroImage = "/images/demo/1600-900.png" -}}{{- end -}}
+
+{{- $sections := slice
+  (dict "id" "standard" "number" "01" "title" "The New Standard in Interior Doors")
+  (dict "id" "material" "number" "02" "title" "Advanced Carbon Crystal Material")
+  (dict "id" "performance" "number" "03" "title" "Performance You Can Feel")
+  (dict "id" "finishes" "number" "04" "title" "Design Freedom & Custom Finishes")
+  (dict "id" "applications" "number" "05" "title" "Perfect for Every Modern Space")
+  (dict "id" "sustainable" "number" "06" "title" "Sustainable Choice, Lasting Value")
+  (dict "id" "conclusion" "number" "07" "title" "Conclusion")
+-}}
+
+<article class="door-article-detail" data-pagefind-body>
+  <div class="door-article-container">
+    <nav class="door-article-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><a href="/articles/">Resources</a><span>/</span><a href="/articles/">Blog</a><span>/</span><span>{{ $title }}</span>
+    </nav>
+
+    <div class="door-article-layout">
+      <main class="door-article-main">
+        <header class="door-article-header">
+          <p class="door-article-category">{{ $category }}</p>
+          <h1>{{ $title }}</h1>
+          <p class="door-article-description">{{ $description }}</p>
+          <div class="door-article-meta" aria-label="Article metadata">
+            <span>{{ .Date.Format "Jan 2, 2006" }}</span>
+            <span>By {{ $author }}</span>
+            <span>{{ $readingTime }}</span>
+          </div>
+        </header>
+
+        <figure class="door-article-hero-media">
+          <img src="{{ $heroImage }}" alt="{{ .Params.imageAlt | default $title }}">
+        </figure>
+
+        <section id="standard" class="door-article-section">
+          <span class="door-article-section-number">01</span>
+          <div>
+            <h2>The New Standard in Interior Doors</h2>
+            <div class="door-article-richtext">{{ .Content }}</div>
+          </div>
+        </section>
+
+        <section id="material" class="door-article-section door-article-split">
+          <span class="door-article-section-number">02</span>
+          <div>
+            <h2>Advanced Carbon Crystal Material</h2>
+            <p>Material composition, test evidence, and long-term performance statements remain pending human source approval before production publication.</p>
+            <ul class="door-article-checklist">
+              <li>Moisture and water resistance: source approval pending</li>
+              <li>Deformation and crack resistance: source approval pending</li>
+              <li>Scratch and impact resistance: source approval pending</li>
+              <li>Environmental and formaldehyde notes: source approval pending</li>
+              <li>Service-life and maintenance claims: source approval pending</li>
+            </ul>
+          </div>
+          <figure>
+            <img src="/images/demo/1200-900.png" alt="Material visual placeholder">
+          </figure>
+        </section>
+
+        <section id="performance" class="door-article-section door-article-performance">
+          <span class="door-article-section-number">03</span>
+          <div>
+            <h2>Performance You Can Feel</h2>
+            <p>Performance claims need approved testing or owner-provided evidence before they are treated as production facts.</p>
+            <div class="door-article-feature-grid">
+              {{ range (slice "Moisture Resistance" "Sound Insulation" "High Stability" "Easy Maintenance") }}
+                <article>
+                  <span aria-hidden="true"></span>
+                  <h3>{{ . }}</h3>
+                  <p>Pending source approval.</p>
+                </article>
+              {{ end }}
+            </div>
+          </div>
+          <figure>
+            <img src="/images/products/aurora-walnut-overview.jpg" alt="Interior door performance visual">
+          </figure>
+        </section>
+
+        <section id="finishes" class="door-article-section door-article-finishes">
+          <span class="door-article-section-number">04</span>
+          <div>
+            <h2>Design Freedom & Custom Finishes</h2>
+            <p>Finish names, colors, and availability should be confirmed against approved product records before production publication.</p>
+            <div class="door-article-swatch-row" aria-label="Finish swatches">
+              {{ range (slice
+                (dict "name" "Natural Oak" "color" "#b78958")
+                (dict "name" "Walnut" "color" "#7b5739")
+                (dict "name" "Ash Grey" "color" "#bcb7ae")
+                (dict "name" "Warm Beige" "color" "#d9c8b2")
+                (dict "name" "Matte White" "color" "#eee9df")
+                (dict "name" "Charcoal" "color" "#514b48")
+                (dict "name" "Stone Texture" "color" "#c9c3b8")
+              ) }}
+                <span style="--swatch: {{ index . "color" }};"><strong>{{ index . "name" }}</strong></span>
+              {{ end }}
+            </div>
+          </div>
+          <blockquote>Design quotation pending source approval.</blockquote>
+        </section>
+
+        <section id="applications" class="door-article-section door-article-applications">
+          <span class="door-article-section-number">05</span>
+          <div>
+            <h2>Perfect for Every Modern Space</h2>
+            <p>Application recommendations should be confirmed for the target product line and project context before publication.</p>
+            <div class="door-article-application-grid">
+              {{ range (slice
+                (dict "title" "Bedrooms" "image" "/images/products/aurora-walnut-thumb-bedroom.jpg")
+                (dict "title" "Villas" "image" "/images/products/aurora-walnut-thumb-door.jpg")
+                (dict "title" "Hotels" "image" "/images/products/aurora-walnut-thumb-room.jpg")
+                (dict "title" "Apartments" "image" "/images/products/aurora-walnut-thumb-plant.jpg")
+              ) }}
+                <article>
+                  <img src="{{ index . "image" }}" alt="{{ index . "title" }}">
+                  <h3>{{ index . "title" }}</h3>
+                  <p>Editorial copy pending approval.</p>
+                </article>
+              {{ end }}
+            </div>
+          </div>
+        </section>
+
+        <section id="sustainable" class="door-article-section">
+          <span class="door-article-section-number">06</span>
+          <div>
+            <h2>Sustainable Choice, Lasting Value</h2>
+            <p>Environmental positioning, durability statements, and sourcing notes must be backed by approved brand evidence before production use.</p>
+          </div>
+        </section>
+
+        <section id="conclusion" class="door-article-section">
+          <span class="door-article-section-number">07</span>
+          <div>
+            <h2>Conclusion</h2>
+            <p>This article detail page is ready for editorial review. Replace pending sections with approved article copy, evidence, and product references before production publication.</p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="door-article-sidebar" data-pagefind-ignore>
+        <nav class="door-article-toc" aria-label="On this page">
+          <h2>On This Page</h2>
+          {{ range $sections }}
+            <a href="#{{ index . "id" }}"><span>{{ index . "number" }}</span>{{ index . "title" }}</a>
+          {{ end }}
+        </nav>
+
+        <section class="door-article-author-card">
+          <div class="door-article-author-mark" aria-hidden="true">C</div>
+          <h2>{{ $author }}</h2>
+          <p>Editorial ownership and final article facts require human source approval before production use.</p>
+          <a class="door-article-button" href="/articles/">View All Articles</a>
+        </section>
+
+        <section class="door-article-resource-card">
+          <h2>Carbon Crystal Doors Product Brochure</h2>
+          <p>Explore materials, finishes, configurations, and project sourcing details.</p>
+          <a href="/products/">View Products <span aria-hidden="true">-></span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</article>
