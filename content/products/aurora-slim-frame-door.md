@@ -1,10 +1,29 @@
 ---
-title: "Aurora Slim Frame Door"
-description: "TODO:verify product description placeholder. Real copy must come from brand owner before publishing."
-slug: "aurora-slim-frame-door"
-date: 2026-07-06
-lastmod: 2026-07-06
 draft: true
+reviewStatus: pending-review
+productionReady: false
+robots: noindex,nofollow
+title: Aurora Slim Frame Door
+description: TODO:verify product description placeholder. Real copy must come from brand owner before publishing.
+date: 2026-07-06
+image: /uploads/sveltia-content-desk/products/4号-产品图.png
+imageAlt: ""
+weight: null
+eyebrow: ""
+subtitle: ""
+dimensionImage: /uploads/sveltia-content-desk/products/4号-效果图.png
+dimensionAlt: ""
+specs: {}
+ops:
+  reviewAction: submit
+  reviewedBy: ops-admin
+  reviewedAt: 2026-07-07T09:56:21.622Z
+  updatedBy: ops-admin
+  updatedAt: 2026-07-07T09:56:21.622Z
+  createdBy: ops-admin
+status: pending-review
+slug: aurora-slim-frame-door
+lastmod: 2026-07-07T09:56:21.622Z
 ---
 
 **Placeholder product page (TODO: real content).**
@@ -28,4 +47,4 @@ Real product specs, dimensions, finishes, certifications, application case studi
 
 ## Audit trail
 
-page-modules override links the cards in /products/ to this slug. Operations overrides at design/sites/idwebsite-door/operations/page-module-overrides.yaml carry the url binding. Refreshing the source design data does not silently overwrite this page because draft:true plus the explicit operations-owned url override prevent regression.
+page-modules override links the cards in /products/ to this slug. Operations overrides at design/sites/external-idwebsite-door/operations/page-module-overrides.yaml carry the url binding. Refreshing the source design data does not silently overwrite this page because draft:true plus the explicit operations-owned url override prevent regression.

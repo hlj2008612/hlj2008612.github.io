@@ -28,4 +28,4 @@ Real product specs, dimensions, finishes, certifications, application case studi
 
 ## Audit trail
 
-page-modules override links the cards in /products/ to this slug. Operations overrides at design/sites/idwebsite-door/operations/page-module-overrides.yaml carry the url binding. Refreshing the source design data does not silently overwrite this page because draft:true plus the explicit operations-owned url override prevent regression.
+page-modules override links the cards in /products/ to this slug. Operations overrides at design/sites/external-idwebsite-door/operations/page-module-overrides.yaml carry the url binding. Refreshing the source design data does not silently overwrite this page because draft:true plus the explicit operations-owned url override prevent regression.
