@@ -1,3 +1,9 @@
 {{ define "main" }}
-{{ partial "page-modules.html" (dict "pageType" "article-list" "Page" .) }}
+{{- $includePreviewDrafts := eq (getenv "HUGO_SVELTIA_PREVIEW_INCLUDE_DRAFTS") "true" -}}
+{{- $markdownArticleItems := partial "_markdown-list-items.html" (dict "Page" . "kind" "article" "includeDrafts" $includePreviewDrafts) -}}
+{{- $itemOverrides := dict -}}
+{{- if gt (len $markdownArticleItems) 0 -}}
+  {{- $itemOverrides = dict "featured-articles" (first 2 $markdownArticleItems) "article-main-content" $markdownArticleItems -}}
+{{- end -}}
+{{ partial "page-modules.html" (dict "pageType" "article-list" "Page" . "itemOverrides" $itemOverrides) }}
 {{ end }}
