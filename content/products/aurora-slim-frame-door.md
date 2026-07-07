@@ -1,8 +1,8 @@
 ---
-draft: true
-reviewStatus: pending-review
-productionReady: false
-robots: noindex,nofollow
+draft: false
+reviewStatus: approved
+productionReady: true
+robots: index,follow
 title: Aurora Slim Frame Door
 description: TODO:verify product description placeholder. Real copy must come from brand owner before publishing.
 date: 2026-07-06
@@ -15,15 +15,15 @@ dimensionImage: /uploads/sveltia-content-desk/products/4号-效果图.png
 dimensionAlt: ""
 specs: {}
 ops:
-  reviewAction: submit
+  reviewAction: approve
   reviewedBy: ops-admin
-  reviewedAt: 2026-07-07T09:56:21.622Z
+  reviewedAt: 2026-07-07T12:38:09.002Z
   updatedBy: ops-admin
-  updatedAt: 2026-07-07T09:56:21.622Z
+  updatedAt: 2026-07-07T12:38:09.002Z
   createdBy: ops-admin
-status: pending-review
+status: approved
 slug: aurora-slim-frame-door
-lastmod: 2026-07-07T09:56:21.622Z
+lastmod: 2026-07-07T12:38:09.002Z
 ---
 
 **Placeholder product page (TODO: real content).**

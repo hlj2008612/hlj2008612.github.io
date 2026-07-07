@@ -1,8 +1,8 @@
 ---
-draft: true
-reviewStatus: pending-review
-productionReady: false
-robots: noindex,nofollow
+draft: false
+reviewStatus: approved
+productionReady: true
+robots: index,follow
 title: Atlas Office Door
 description: TODO:verify product description placeholder. Real copy must come from brand owner before publishing.
 date: 2026-07-06
@@ -16,15 +16,15 @@ dimensionAlt: ""
 specModel: ""
 specs: {}
 ops:
-  reviewAction: submit
+  reviewAction: approve
   reviewedBy: ops-admin
-  reviewedAt: 2026-07-07T09:56:23.326Z
+  reviewedAt: 2026-07-07T12:38:11.211Z
   updatedBy: ops-admin
-  updatedAt: 2026-07-07T09:56:23.326Z
+  updatedAt: 2026-07-07T12:38:11.211Z
   createdBy: ops-admin
-status: pending-review
+status: approved
 slug: atlas-office-door
-lastmod: 2026-07-07T09:56:23.326Z
+lastmod: 2026-07-07T12:38:11.211Z
 ---
 
 **Placeholder product page (TODO: real content).**
