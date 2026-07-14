@@ -9,6 +9,8 @@ reviewStatus: approved
 status: approved
 productionReady: true
 robots: index,follow
+createdBy: ops-admin
+sourceChannel: ops-admin
 ops:
   createdBy: ops-admin
   updatedAt: 2026-07-07T13:25:40.055Z

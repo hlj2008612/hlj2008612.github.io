@@ -5,6 +5,11 @@ slug: "horizon-hidden-door"
 date: 2026-07-06
 lastmod: 2026-07-06
 draft: true
+reviewStatus: pending-review
+productionReady: false
+robots: noindex,nofollow
+createdBy: scaffold-placeholder
+sourceChannel: scaffold-placeholder
 ---
 
 **Placeholder product page (TODO: real content).**

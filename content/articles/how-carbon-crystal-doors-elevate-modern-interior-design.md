@@ -22,6 +22,7 @@ relatedProducts: []
 relatedCases: []
 status: approved
 robots: index,follow
+sourceChannel: sveltia-content-desk
 ops:
   createdBy: sveltia-cms
   updatedAt: 2026-07-07T13:25:42.202Z

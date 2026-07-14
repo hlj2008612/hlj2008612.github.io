@@ -92,6 +92,16 @@
   -}}
 {{- end -}}
 {{- $specs := .Params.specifications | default .Params.specs | default (slice) -}}
+{{- if eq (len $specs) 0 -}}
+  {{- with .Params.doorMaterial -}}{{- $specs = $specs | append (dict "label" "Door material" "value" .) -}}{{- end -}}
+  {{- with .Params.coreMaterial -}}{{- $specs = $specs | append (dict "label" "Core material" "value" .) -}}{{- end -}}
+  {{- with .Params.thickness -}}{{- $specs = $specs | append (dict "label" "Thickness" "value" .) -}}{{- end -}}
+  {{- with .Params.openingType -}}{{- $specs = $specs | append (dict "label" "Opening type" "value" .) -}}{{- end -}}
+  {{- with .Params.fireRating -}}{{- $specs = $specs | append (dict "label" "Fire rating" "value" .) -}}{{- end -}}
+  {{- with .Params.acousticRating -}}{{- $specs = $specs | append (dict "label" "Acoustic rating" "value" .) -}}{{- end -}}
+  {{- with .Params.finish -}}{{- $specs = $specs | append (dict "label" "Finish" "value" .) -}}{{- end -}}
+  {{- with .Params.sizeRange -}}{{- $specs = $specs | append (dict "label" "Size range" "value" .) -}}{{- end -}}
+{{- end -}}
 {{- if and (eq (len $specs) 0) $isAuroraDemo -}}{{- $specs = $specSection.items | default (slice) -}}{{- end -}}
 {{- $finishes := .Params.finishes | default (slice) -}}
 {{- if and (eq (len $finishes) 0) $isAuroraDemo -}}{{- $finishes = $specSection.finishes | default (slice) -}}{{- end -}}

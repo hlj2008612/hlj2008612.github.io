@@ -22,13 +22,21 @@
 
 {{- $facts := .Params.projectFacts | default (slice) -}}
 {{- if eq (len $facts) 0 -}}
+  {{- $doorTypesValue := "" -}}
+  {{- with .Params.doorTypes -}}
+    {{- if reflect.IsSlice . -}}{{- $doorTypesValue = delimit . ", " -}}{{- else -}}{{- $doorTypesValue = . -}}{{- end -}}
+  {{- end -}}
+  {{- $productsUsedValue := "" -}}
+  {{- with .Params.productsUsed -}}
+    {{- if reflect.IsSlice . -}}{{- $productsUsedValue = delimit . ", " -}}{{- else -}}{{- $productsUsedValue = . -}}{{- end -}}
+  {{- end -}}
   {{- $facts = slice
     (dict "label" "Project Type" "value" (.Params.projectType | default "Pending source approval"))
     (dict "label" "Location" "value" (.Params.location | default "Pending source approval"))
-    (dict "label" "Door Style" "value" (.Params.doorStyle | default "Pending source approval"))
-    (dict "label" "Finish" "value" (.Params.finish | default "Pending source approval"))
-    (dict "label" "Quantity" "value" (.Params.quantity | default "Pending source approval"))
-    (dict "label" "Application Area" "value" (.Params.applicationArea | default "Pending source approval"))
+    (dict "label" "Project Year" "value" (.Params.projectYear | default "Pending source approval"))
+    (dict "label" "Application" "value" (.Params.application | default "Pending source approval"))
+    (dict "label" "Door Types" "value" ($doorTypesValue | default "Pending source approval"))
+    (dict "label" "Products Used" "value" ($productsUsedValue | default "Pending source approval"))
   -}}
 {{- end -}}
 

@@ -1,0 +1,17 @@
+{
+  "name": "idwebsite-door",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hugo": "node scripts/hugo-0.163.3.mjs",
+    "hugo:version": "node scripts/hugo-0.163.3.mjs version",
+    "dev": "node scripts/hugo-0.163.3.mjs server",
+    "prebuild": "npm run sveltia:upload-filenames",
+    "build": "node scripts/hugo-0.163.3.mjs --gc --minify --cleanDestinationDir",
+    "prebuild:cloudflare": "npm run sveltia:upload-filenames",
+    "build:cloudflare": "node scripts/hugo-0.163.3.mjs --gc --minify --cleanDestinationDir",
+    "sveltia:upload-filenames": "node scripts/check-sveltia-upload-filenames.mjs",
+    "sveltia:upload-filenames:json": "node scripts/check-sveltia-upload-filenames.mjs --json"
+  }
+}

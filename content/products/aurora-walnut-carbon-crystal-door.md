@@ -3,15 +3,17 @@ draft: false
 reviewStatus: approved
 productionReady: true
 robots: index,follow
+createdBy: ops-admin
+sourceChannel: ops-admin
 title: Aurora Walnut Carbon Crystal Door
 description: Design reproduction preview for the Door product detail page. Product facts and specifications require source approval before production use.
 date: 2026-06-01
-image: /uploads/sveltia-content-desk/products/1号-产品图.png
+image: /uploads/sveltia-content-desk/products/door-product-01-main.png
 imageAlt: ""
 weight: null
 eyebrow: ""
 subtitle: ""
-dimensionImage: /uploads/sveltia-content-desk/products/1号-效果图.png
+dimensionImage: /uploads/sveltia-content-desk/products/door-product-01-effect.png
 dimensionAlt: ""
 specModel: ""
 specs: null

@@ -3,15 +3,17 @@ draft: false
 reviewStatus: approved
 productionReady: true
 robots: index,follow
+createdBy: ops-admin
+sourceChannel: ops-admin
 title: Eclipse Acoustic Door
 description: TODO:verify product description placeholder. Real copy must come from brand owner before publishing.
 date: 2026-07-06
-image: /uploads/sveltia-content-desk/products/2号-产品图.png
+image: /uploads/sveltia-content-desk/products/door-product-02-main.png
 imageAlt: ""
 weight: null
 eyebrow: ""
 subtitle: ""
-dimensionImage: /uploads/sveltia-content-desk/products/2号-效果图.png
+dimensionImage: /uploads/sveltia-content-desk/products/door-product-02-effect.png
 dimensionAlt: ""
 specModel: ""
 specs: null
