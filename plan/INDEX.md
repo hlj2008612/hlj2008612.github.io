@@ -1,8 +1,17 @@
 # Plan Index
 
-Last updated: 2026-07-14
+Last updated: 2026-07-16
 
 This folder records local implementation plans before code, content, layout, asset, function, configuration, or workflow changes are made.
+
+## Active Plans
+
+- plan: `2026-07-16-1400-contentops-site-repo-boundary.md`
+  - status: `review`
+  - priority: `P0`
+  - scope: Site-owned Door ContentOps/Sveltia contract and framework-update isolation.
+  - blockers: None.
+  - verification: Boundary audit, HTTP config routing, package exclusion, and Hugo build passed.
 
 ## Completed Plans
 

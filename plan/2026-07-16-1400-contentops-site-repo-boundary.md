@@ -1,0 +1,33 @@
+# ContentOps Site Repository Boundary
+
+- status: `review`
+- priority: `P0`
+- createdAt: `2026-07-16T14:00:00+08:00`
+- updatedAt: `2026-07-16T15:00:00+08:00`
+- scope:
+  - Add the Door-owned Sveltia contract at `config/contentops/sveltia.yml`.
+  - Ensure external Door selection uses Door fields and taxonomy options instead of the packaged LVK default.
+  - Verify framework update isolation and Hugo build compatibility.
+- outOfScope:
+  - No content fact changes.
+  - No deployment or remote push.
+  - No promotion beyond scaffold status.
+- tasks:
+  - id: `P0-001`
+    - status: `review`
+    - summary: Store and verify the Door editing contract in the standalone site repository.
+    - evidence: `config/contentops/sveltia.yml` is Door-owned and the live routing test proves selected-site config is served without an LVK fallback.
+    - risk: Wrong collection schema could expose LVK fields in Door editing.
+    - recommendedAction: Prefer the site-owned contract at runtime.
+    - verification: Boundary audit passed with 3 Door collections; Hugo build passed with 24 pages and 29 static files.
+- findings:
+  - Current external runtime falls back to the framework default site config when no site-owned contract exists.
+- review:
+  - Runtime config routing fails closed with HTTP 409 when the selected site has no contract.
+  - Customer release/package tests exclude framework copies of `platform/editor/sveltia/idwebsite-door`.
+- verification:
+  - `npm run contentops:site-boundary -- --site-root H:\\Github\\idwebsite-door`: passed.
+  - `hugo --source H:\\Github\\idwebsite-door --destination H:\\Github\\idwebsite\\.runtime\\contentops-site-boundary\\build-idwebsite-door --cleanDestinationDir`: passed.
+  - `npm run contentops:site-config-routing:test`: passed.
+- nextPlans:
+  - None unless compatibility validation identifies additional Door-specific fields.
