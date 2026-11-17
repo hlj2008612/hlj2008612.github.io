@@ -5,8 +5,8 @@
 # https://www.<your-domain>/* https://<your-domain>/:splat 301
 # https://<your-domain>/* https://www.<your-domain>/:splat 301
 
-# Editing pages are hosted outside this public site under the parent platform/editor workspace.
-/admin/* /404.html 404
+# Content management back office (Sveltia CMS) is now bundled with the site at /admin/.
+# Do NOT 404 it; it must be reachable for local editing and hosted deployments.
 
 # Basic 404 fallback.
 /* /404.html 404

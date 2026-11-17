@@ -24,6 +24,79 @@ site_url: http://127.0.0.1:1313
 display_url: http://127.0.0.1:1313
 
 collections:
+  # ============================================================
+  # 图片管理（页面级图片覆盖层）
+  # 这三个集合各自管理一个 data/ 下的简洁 YAML。
+  # 编辑在这里填图后，前台模板优先使用，留空则沿用原来的默认图。
+  # ============================================================
+  - name: visuals_brand
+    label: "图片管理 · 站点品牌"
+    label_singular: 品牌图
+    description: "全站 logo 等品牌图片。留空则使用默认图片。"
+    file: data/visuals_brand.json
+    format: json
+    media_folder: static/uploads/sveltia-content-desk/brand
+    public_folder: /uploads/sveltia-content-desk/brand
+    fields:
+      - { label: "站点 Logo", name: logo, widget: image, required: false, hint: "网站左上角 logo，建议 PNG 透明底。" }
+      - { label: "页脚 Logo（可选）", name: footerLogo, widget: image, required: false }
+
+  - name: visuals_home
+    label: "图片管理 · 首页"
+    label_singular: 首页图片
+    description: "首页顶部大 Banner 和 6 个产品分类入口图。留空则使用默认图片。"
+    file: data/visuals_home.json
+    format: json
+    media_folder: static/uploads/sveltia-content-desk/visuals
+    public_folder: /uploads/sveltia-content-desk/visuals
+    fields:
+      - label: "首页顶部大 Banner 图"
+        name: heroImage
+        widget: image
+        required: false
+        hint: "首页最上方的大图，建议 16:9 横图，1600x900 以上。"
+      - { label: "Banner 图片说明文字", name: heroAlt, widget: string, required: false }
+      - label: "分类入口图 1（Carbon Crystal Door）"
+        name: category1
+        widget: image
+        required: false
+      - label: "分类入口图 2（Interior Door Series）"
+        name: category2
+        widget: image
+        required: false
+      - label: "分类入口图 3（Hidden Frame Door）"
+        name: category3
+        widget: image
+        required: false
+      - label: "分类入口图 4（Door Accessories）"
+        name: category4
+        widget: image
+        required: false
+      - label: "分类入口图 5（Wall Panel Door）"
+        name: category5
+        widget: image
+        required: false
+      - label: "分类入口图 6（Wood Grain Door）"
+        name: category6
+        widget: image
+        required: false
+
+  - name: visuals_pages
+    label: "图片管理 · 频道页 Banner"
+    label_singular: 频道页 Banner
+    description: "各频道页顶部的 Banner 大图。留空则使用默认图片。"
+    file: data/visuals_pages.json
+    format: json
+    media_folder: static/uploads/sveltia-content-desk/visuals
+    public_folder: /uploads/sveltia-content-desk/visuals
+    fields:
+      - { label: "产品页 Banner (/products/)", name: productsHero, widget: image, required: false, hint: "建议 16:9 横图。" }
+      - { label: "案例页 Banner (/case-studies/)", name: caseStudiesHero, widget: image, required: false }
+      - { label: "关于我们 Banner (/about/)", name: aboutHero, widget: image, required: false }
+      - { label: "联系我们 Banner (/contact/)", name: contactHero, widget: image, required: false }
+      - { label: "文章页 Banner (/articles/)", name: articlesHero, widget: image, required: false }
+      - { label: "服务支持 Banner (/support/)", name: supportHero, widget: image, required: false }
+
   - name: products
     label: Door 产品
     label_singular: 产品
@@ -200,7 +273,7 @@ collections:
         name: relatedProducts
         widget: relation
         collection: products
-        search_fields: [title, slug, productType]
+        search_fields: [title, productType]
         value_field: "{{slug}}"
         display_fields: [title, productType]
         multiple: true
@@ -435,7 +508,7 @@ collections:
         name: relatedProducts
         widget: relation
         collection: products
-        search_fields: [title, slug, productType]
+        search_fields: [title, productType]
         value_field: "{{slug}}"
         display_fields: [title, productType]
         multiple: true
@@ -546,7 +619,7 @@ collections:
         name: relatedProducts
         widget: relation
         collection: products
-        search_fields: [title, slug, productType]
+        search_fields: [title, productType]
         value_field: "{{slug}}"
         display_fields: [title, productType]
         multiple: true
@@ -555,7 +628,7 @@ collections:
         name: relatedCases
         widget: relation
         collection: case-studies
-        search_fields: [title, slug, application]
+        search_fields: [title, application]
         value_field: "{{slug}}"
         display_fields: [title, application]
         multiple: true

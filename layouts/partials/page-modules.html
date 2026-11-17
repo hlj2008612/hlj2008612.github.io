@@ -4,6 +4,38 @@
 {{- $page := index $pages $pageType | default dict -}}
 {{- $sections := $page.sections | default (slice) -}}
 {{- $itemOverrides := .itemOverrides | default dict -}}
+
+{{/* ---- 后台图片覆盖层：编辑在 Sveltia「图片管理」里填的图优先，留空则沿用原图 ---- */}}
+{{- $visHome := hugo.Data.visuals_home | default dict -}}
+{{- $visPages := hugo.Data.visuals_pages | default dict -}}
+{{- $heroOverride := "" -}}
+{{- $heroAltOverride := "" -}}
+{{- if eq $pageType "home" -}}
+  {{- $heroOverride = $visHome.heroImage | default "" -}}
+  {{- $heroAltOverride = $visHome.heroAlt | default "" -}}
+{{- else -}}
+  {{- if eq $pageType "product-list" -}}{{- $heroOverride = $visPages.productsHero | default "" -}}{{- end -}}
+  {{- if eq $pageType "case-list" -}}{{- $heroOverride = $visPages.caseStudiesHero | default "" -}}{{- end -}}
+  {{- if eq $pageType "about" -}}{{- $heroOverride = $visPages.aboutHero | default "" -}}{{- end -}}
+  {{- if eq $pageType "contact" -}}{{- $heroOverride = $visPages.contactHero | default "" -}}{{- end -}}
+  {{- if eq $pageType "article-list" -}}{{- $heroOverride = $visPages.articlesHero | default "" -}}{{- end -}}
+  {{- if eq $pageType "support" -}}{{- $heroOverride = $visPages.supportHero | default "" -}}{{- end -}}
+{{- end -}}
+{{- $categoryOverrides := slice ($visHome.category1 | default "") ($visHome.category2 | default "") ($visHome.category3 | default "") ($visHome.category4 | default "") ($visHome.category5 | default "") ($visHome.category6 | default "") -}}
+{{/* ---- 页内编辑标识：每个可换图位带 data-edit-key / data-edit-file ---- */}}
+{{- $heroEditKey := "" -}}
+{{- $heroEditFile := "" -}}
+{{- if eq $pageType "home" -}}
+  {{- $heroEditKey = "heroImage" -}}{{- $heroEditFile = "data/visuals_home.json" -}}
+{{- else -}}
+  {{- $heroEditFile = "data/visuals_pages.json" -}}
+  {{- if eq $pageType "product-list" -}}{{- $heroEditKey = "productsHero" -}}{{- end -}}
+  {{- if eq $pageType "case-list" -}}{{- $heroEditKey = "caseStudiesHero" -}}{{- end -}}
+  {{- if eq $pageType "about" -}}{{- $heroEditKey = "aboutHero" -}}{{- end -}}
+  {{- if eq $pageType "contact" -}}{{- $heroEditKey = "contactHero" -}}{{- end -}}
+  {{- if eq $pageType "article-list" -}}{{- $heroEditKey = "articlesHero" -}}{{- end -}}
+  {{- if eq $pageType "support" -}}{{- $heroEditKey = "supportHero" -}}{{- end -}}
+{{- end -}}
   {{- range $section := $sections -}}
   {{- $sectionId := $section.id | default "" -}}
   {{- $sectionItems := $section.items | default (slice) -}}
@@ -17,7 +49,14 @@
   {{- $isFilter := or (in $type "filter") (in $section.id "filter") -}}
   {{- $isForm := or (in $type "form") (gt (len ($section.form.fields | default (slice))) 0) -}}
   {{- $isNarrow := lt (int ($section.layout.containerWidth | default 1320)) 1100 -}}
-  <section id="{{ $sectionId }}" class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if $section.layout.backgroundDisplayExists }} has-bg-image{{ end }}" data-section="{{ $sectionId }}" style="{{ $section.cssVars | safeCSS }}">
+  {{- $sectionCss := $section.cssVars | default "" -}}
+  {{- if and $isHero $heroOverride -}}
+    {{- $sectionCss = replaceRE "--section-image: *url\\([^)]*\\)" (printf "--section-image: url('%s')" $heroOverride) $sectionCss -}}
+    {{- if not (in $sectionCss "--section-image") -}}
+      {{- $sectionCss = printf "%s --section-image: url('%s');" $sectionCss $heroOverride -}}
+    {{- end -}}
+  {{- end -}}
+  <section id="{{ $sectionId }}" class="json-module module-{{ anchorize $type }}{{ if $isHero }} is-hero{{ end }}{{ if $isPageBanner }} is-page-banner{{ end }}{{ if $section.rendering.dark }} is-dark{{ end }}{{ if $section.layout.fullBleed }} is-full-bleed{{ end }}{{ if $isNarrow }} is-narrow{{ end }}{{ if or $section.layout.backgroundDisplayExists (and $isHero $heroOverride) }} has-bg-image{{ end }}" data-section="{{ $sectionId }}" style="{{ $sectionCss | safeCSS }}">
     <div class="json-module-inner" data-pagefind-body>
       {{ if $isHero }}
         <div class="json-hero-grid">
@@ -55,8 +94,11 @@
               {{ range first 1 . }}
                 {{- $media := . -}}
                 {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                {{- if $heroOverride -}}{{- $displaySrc = $heroOverride -}}{{- end -}}
+                {{- $heroAltText := index $media "label" | default (index $media "alt") | default "Design visual" -}}
+                {{- if and (eq $pageType "home") $heroAltOverride -}}{{- $heroAltText = $heroAltOverride -}}{{- end -}}
                 {{ if $displaySrc }}
-                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Design visual" }}">
+                  <img src="{{ $displaySrc }}" alt="{{ $heroAltText }}"{{ with $heroEditKey }} data-edit-key="{{ . }}" data-edit-file="{{ $heroEditFile }}"{{ end }}>
                 {{ else }}
                   <div class="json-faux-media"><span>{{ index $media "label" | default (index $media "alt") | default "Door visual" }}</span></div>
                 {{ end }}
@@ -371,8 +413,7 @@
 
         {{ with $sectionItems }}
           <div class="json-grid{{ if $isProcess }} json-process-grid{{ end }}">
-            {{ range . }}
-              {{- $item := . -}}
+            {{ range $itemIndex, $item := . }}
               {{- $itemUrl := (index $item "url") | default "" -}}
               {{- $itemCategory := partial "product-category-slug.html" $item -}}
               {{- if and (eq $type "category-cards") (or (not $itemUrl) (eq $itemUrl "/contact/")) -}}
@@ -385,8 +426,16 @@
                 {{- $hasNoButtons := eq (len $itemButtons) 0 -}}
                 {{ if and $hasUrl $hasNoButtons }}<a href="{{ $itemUrl }}" class="json-card-link"></a>{{ end }}
                 {{- $displayImage := (index $item "displayImage") | default (index $item "image") -}}
+                {{- if and (eq $sectionId "home-product-categories") (lt $itemIndex (len $categoryOverrides)) -}}
+                  {{- $catOverride := index $categoryOverrides $itemIndex -}}
+                  {{- if $catOverride -}}{{- $displayImage = $catOverride -}}{{- end -}}
+                {{- end -}}
+                {{- $catEditAttr := "" -}}
+                {{- if and (eq $sectionId "home-product-categories") (lt $itemIndex 6) -}}
+                  {{- $catEditAttr = printf " data-edit-key=\"category%d\" data-edit-file=\"data/visuals_home.json\"" (add $itemIndex 1) -}}
+                {{- end -}}
                 {{ if $displayImage }}
-                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"></div>
+                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"{{ $catEditAttr | safeHTMLAttr }}></div>
                 {{ else if (index $item "image") }}
                   <div class="json-faux-media" data-pagefind-ignore><span>{{ index $item "title" }}</span></div>
                 {{ end }}

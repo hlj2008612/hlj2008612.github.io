@@ -1,11 +1,13 @@
 {{- $site := hugo.Data.site -}}
 {{- $navigation := hugo.Data.navigation -}}
+{{- $visualsBrand := hugo.Data.visuals_brand | default dict -}}
 {{- $brandName := $site.brand.name | default .Site.Title -}}
+{{- $logo := $visualsBrand.logo | default $site.brand.logo -}}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand{{ with $site.brand.logo }} has-logo{{ end }}" href="/" aria-label="{{ $brandName }}">
-      {{ with $site.brand.logo }}
-        <img class="brand-logo" src="{{ . }}" alt="{{ $brandName }} logo">
+    <a class="brand{{ with $logo }} has-logo{{ end }}" href="/" aria-label="{{ $brandName }}">
+      {{ with $logo }}
+        <img class="brand-logo" src="{{ . }}" alt="{{ $brandName }} logo" data-edit-key="logo" data-edit-file="data/visuals_brand.json">
       {{ else }}
         <span class="brand-mark">D</span>
         <span>
