@@ -962,7 +962,7 @@
   async function boot() {
     // 读取 config.yml（与 Sveltia 同一份字段契约）
     try {
-      var res = await fetch("/admin/config.yml");
+      var res = await fetch("/admin/config-admin.yml");
       var text = await res.text();
       cfg = jsyaml.load(text, { schema: jsyaml.JSON_SCHEMA });
     } catch (e) {

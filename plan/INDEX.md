@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-0945-split-config-sveltia-compat.md`
+  - status: `completed`
+  - priority: `P1`
+  - scope: Config split - Sveltia keeps config.yml (7 JSON-only collections, md file collections unsupported by Sveltia); local admin v3 reads config-admin.yml (full 12 collections incl. page-content).
+  - blockers: None.
+  - verification: both YAML valid; Sveltia config has 0 md file collections; config-admin.yml served 200.
 - plan: `2026-11-17-0935-page-content-collections.md`
   - status: `completed`
   - priority: `P0`
