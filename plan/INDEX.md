@@ -1,10 +1,38 @@
 # Plan Index
 
-Last updated: 2026-07-16
+Last updated: 2026-11-17
 
 This folder records local implementation plans before code, content, layout, asset, function, configuration, or workflow changes are made.
 
 ## Active Plans
+
+- plan: `2026-11-17-0835-fix-launcher-filenames-and-startup-robustness.md`
+  - status: `completed`
+  - priority: `P1`
+  - scope: Restore proper Chinese filenames for launcher .bat / usage .txt (garbled by WeChat transfer encoding) and harden the launcher (free-port fallback 1313-1316, --baseURL override, readiness wait before opening browsers).
+  - blockers: None.
+  - verification: Clean build 24 pages; renamed files on disk; hugo server with --baseURL override probed HTTP 200; bat CRLF/no-BOM.
+
+- plan: `2026-11-16-2141-visual-image-manager.md`
+  - status: `review`
+  - priority: `P0`
+  - scope: Add a point-and-click visual image manager at /visual/ so non-technical editors can swap page images without knowing field names.
+  - blockers: None.
+  - verification: Clean build 24 pages/33 static files; inline JS syntax check passed; /visual/ returns 200 with all key elements and thumbnail assets reachable.
+
+- plan: `2026-11-16-2130-editable-site-visuals.md`
+  - status: `review`
+  - priority: `P0`
+  - scope: Expose page-level images (home hero, category images, channel banners, logo) to the CMS via a clean override layer grouped by purpose.
+  - blockers: None.
+  - verification: Clean build 24 pages/32 static files; functional test confirmed test images propagate to home hero (img + cssVars), category image, product hero, and logo; restored empty values afterwards.
+
+- plan: `2026-11-16-2120-self-contained-cms-backoffice.md`
+  - status: `review`
+  - priority: `P0`
+  - scope: Bundle a self-contained Sveltia CMS back office at /admin/ so the site opens after moving to another computer without the parent workspace.
+  - blockers: None.
+  - verification: Clean build (24 pages, 32 static files); node --check on CMS script passed; HTTP巡检 all front pages + /admin/ assets returned 200.
 
 - plan: `2026-07-16-1400-contentops-site-repo-boundary.md`
   - status: `review`
