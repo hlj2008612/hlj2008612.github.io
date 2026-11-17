@@ -13,6 +13,13 @@
     {{- with $pageDesc }}<meta name="description" content="{{ . }}">{{ end }}
     {{- $robots := .Params.robots | default $seo.robots | default "index,follow" -}}
     <meta name="robots" content="{{ $robots }}">
+    {{- /* 数据接入（后台「数据接入设置」配置）：GSC 验证 + GA4 统计。留空零影响。 */ -}}
+    {{- $as := hugo.Data.analytics_settings | default dict -}}
+    {{ with $as.googleSiteVerification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+    {{ with $as.gtagId }}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ . }}',{'send_page_view':true});</script>
+    {{ end }}
     <link rel="canonical" href="{{ .Permalink }}">
     {{- $ogImage := .Params.image | default "/images/demo/1600-900.png" -}}
     {{- if hasPrefix $ogImage "static/" -}}{{- $ogImage = strings.TrimPrefix "static" $ogImage -}}{{- end -}}

@@ -824,3 +824,18 @@ collections:
             fields:
               - { label: Step, name: step, widget: string }
               - { label: Text, name: text, widget: text, required: false }
+
+  # ============================================================
+  # 数据接入设置（GA4 统计埋点 + GSC 自动拉取参数）
+  # ============================================================
+  - name: analytics_settings
+    label: 数据接入设置
+    label_singular: 数据接入设置
+    file: data/analytics_settings.json
+    format: json
+    fields:
+      - { label: "GA4 衡量 ID（前台统计埋点）", name: gtagId, widget: string, required: false, hint: "格式 G-XXXXXXXXXX，analytics.google.com 创建媒体资源后获得。留空 = 不加载统计脚本。" }
+      - { label: "Google 站点验证码", name: googleSiteVerification, widget: string, required: false, hint: "GSC 的 HTML 标记验证方式里的 content 值，用于验证域名所有权。" }
+      - { label: "GA4 属性 ID（自动拉取用）", name: gaPropertyId, widget: string, required: false, hint: "纯数字属性 ID，GA4 管理 → 属性设置里查看。" }
+      - { label: "GSC 资源地址", name: gscPropertyUrl, widget: string, required: false, hint: "如 sc-domain:example.com 或 https://www.example.com/" }
+      - { label: "服务账号密钥路径", name: serviceAccountKey, widget: string, required: false, hint: "默认 credentials/service-account.json（相对项目根目录）。" }

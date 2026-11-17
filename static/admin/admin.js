@@ -201,7 +201,9 @@
   async function route() {
     var h = location.hash || "#/";
     var view = $("view");
-    if (h.indexOf("#/c/") === 0) {
+    if (h === "#/dashboard") {
+      await renderDashboard(view);
+    } else if (h.indexOf("#/c/") === 0) {
       await renderList(h.slice(4), view);
     } else if (h.indexOf("#/e/") === 0) {
       var rest = h.slice(4);
@@ -218,6 +220,12 @@
   function renderNav() {
     var nav = $("navGroups");
     nav.innerHTML = "";
+    var g0 = el("h4", null, "数据");
+    nav.appendChild(g0);
+    var dash = el("a");
+    dash.href = "#/dashboard";
+    dash.textContent = "数据看板";
+    nav.appendChild(dash);
     var g1 = el("h4", null, "内容");
     nav.appendChild(g1);
     folderColls().forEach(function (c) {
@@ -750,6 +758,139 @@
   function previewUrlOf(coll, slug) {
     var tpl = coll.preview_path || (coll.folder.replace(/^content\//, "") + "/{{slug}}/");
     return "/" + tpl.replace(/\{\{\s*slug\s*\}\}/g, slug);
+  }
+
+  /* ================= 数据看板 ================= */
+
+  async function renderDashboard(view) {
+    markActive("#/dashboard");
+    view.className = "";
+    view.innerHTML = "";
+    view.appendChild(el("div", "empty-tip", "加载中…"));
+
+    async function tryRead(rel) {
+      try { return JSON.parse(await readText(rel)); }
+      catch (e) { return null; }
+    }
+    var meta = await tryRead("data/analytics/meta.json");
+    var ga = await tryRead("data/analytics/ga4.json");
+    var gsc = await tryRead("data/analytics/gsc.json");
+
+    view.innerHTML = "";
+    var head = el("div", "edit-head");
+    head.appendChild(el("h2", null, "数据看板"));
+    if (meta && meta.fetchedAt) {
+      head.appendChild(el("span", "path", "数据截至 " + meta.fetchedAt + " · 近 " + (meta.days || 30) + " 天"));
+    }
+    view.appendChild(head);
+
+    if (!ga && !gsc) {
+      var tip = el("div", "field-card");
+      tip.innerHTML =
+        '<h3 style="margin-top:0">暂无数据 — 三步开启（全部免费）</h3>' +
+        '<ol class="dash-guide">' +
+        '<li><b>配置参数</b>：左侧「数据接入设置」填 GA4 属性 ID（纯数字）和 GSC 资源地址（如 <code>sc-domain:example.com</code>）。</li>' +
+        '<li><b>服务账号</b>：Google Cloud 建项目 → 启用 Analytics Data API + Search Console API → 建服务账号并下载 JSON 密钥 → 放到项目 <code>credentials/service-account.json</code> → 在 GA4 和 GSC 里给该账号邮箱授权（Viewer）。</li>' +
+        '<li><b>拉取数据</b>：双击项目根目录「拉取统计数据.bat」（或命令行 <code>python scripts/fetch_analytics.py</code>），每天自动拉取可配 Windows 计划任务。</li>' +
+        '</ol>' +
+        '<p class="hint">详细步骤写在 scripts/fetch_analytics.py 文件头部注释里。</p>';
+      view.appendChild(tip);
+      return;
+    }
+
+    function card(label, val, sub) {
+      var c = el("div", "kpi-card");
+      c.appendChild(el("span", "kpi-label", label));
+      c.appendChild(el("b", "kpi-val", String(val)));
+      if (sub) c.appendChild(el("span", "kpi-sub", sub));
+      return c;
+    }
+    function table(headers, rows, highlightCol) {
+      var wrap = el("div", "field-card");
+      var t = document.createElement("table");
+      t.className = "dash-table";
+      var tr = document.createElement("tr");
+      headers.forEach(function (h) { tr.appendChild(el("th", null, h)); });
+      t.appendChild(tr);
+      rows.slice(0, 20).forEach(function (r) {
+        var tr2 = document.createElement("tr");
+        r.forEach(function (cell, i) {
+          var td = el("td", null, String(cell));
+          if (i === highlightCol) td.className = "strong";
+          tr2.appendChild(td);
+        });
+        t.appendChild(tr2);
+      });
+      wrap.appendChild(t);
+      return wrap;
+    }
+    var num = function (n) { return Number(n || 0).toLocaleString("en-US"); };
+    var grid = el("div", "kpi-grid");
+    if (ga && ga.kpi) {
+      grid.appendChild(card("浏览量 PV", num(ga.kpi.pageViews)));
+      grid.appendChild(card("用户数", num(ga.kpi.users)));
+      grid.appendChild(card("会话数", num(ga.kpi.sessions)));
+      grid.appendChild(card("跳出率", (Number(ga.kpi.bounceRate) * 100).toFixed(1) + "%"));
+      grid.appendChild(card("平均停留", Math.round(Number(ga.kpi.avgSessionDuration)) + " 秒"));
+    }
+    if (gsc) {
+      grid.appendChild(card("有关键词点击的页面", num(gsc.pageCount || (gsc.pages || []).length)));
+    }
+    view.appendChild(grid);
+
+    var col2 = el("div", "dash-cols");
+    var colL = el("div");
+    var colR = el("div");
+    col2.appendChild(colL);
+    col2.appendChild(colR);
+    view.appendChild(col2);
+
+    if (gsc && (gsc.keywords || []).length) {
+      colL.appendChild(el("h3", "dash-h", "搜索关键词（Google 自然搜索）"));
+      colL.appendChild(table(
+        ["关键词", "点击", "展示", "CTR", "平均排名"],
+        gsc.keywords.map(function (k) { return [k.keys[0], num(k.clicks), num(k.impressions), k.ctr + "%", k.position]; }),
+        0
+      ));
+    }
+    if (gsc && (gsc.pages || []).length) {
+      colL.appendChild(el("h3", "dash-h", "搜索表现页面（收录 + 排名）"));
+      colL.appendChild(table(
+        ["页面", "点击", "展示", "平均排名"],
+        gsc.pages.map(function (p) { return [p.keys[0], num(p.clicks), num(p.impressions), p.position]; }),
+        0
+      ));
+    }
+    if (ga && (ga.sources || []).length) {
+      colR.appendChild(el("h3", "dash-h", "流量来源"));
+      colR.appendChild(table(
+        ["来源", "会话", "浏览量"],
+        ga.sources.map(function (s) { return [s.source || "(direct)", num(s.sessions), num(s.pageViews)]; }),
+        0
+      ));
+    }
+    if (ga && (ga.pages || []).length) {
+      colR.appendChild(el("h3", "dash-h", "热门页面"));
+      colR.appendChild(table(
+        ["页面", "浏览量"],
+        ga.pages.map(function (p) { return [p.path, num(p.pageViews)]; }),
+        1
+      ));
+    }
+    if (ga && (ga.daily || []).length) {
+      view.appendChild(el("h3", "dash-h", "每日浏览量趋势（近 " + ga.range.days + " 天）"));
+      var spark = el("div", "spark");
+      var max = Math.max.apply(null, ga.daily.map(function (d) { return d.pageViews || 0; })) || 1;
+      ga.daily.forEach(function (d) {
+        var bar = el("div", "spark-bar");
+        var fill = el("div", "spark-fill");
+        fill.style.height = Math.max(2, Math.round((d.pageViews / max) * 100)) + "%";
+        fill.title = d.date + " · " + d.pageViews + " PV";
+        bar.appendChild(fill);
+        spark.appendChild(bar);
+      });
+      view.appendChild(spark);
+    }
   }
 
   async function renderEditor(collName, fileName, isNew, view) {

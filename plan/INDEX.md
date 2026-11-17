@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-1055-analytics-automation.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Phase-2 analytics automation - GA4 gtag + GSC verification meta in baseof (config-driven via data/analytics_settings.json), admin data dashboard route (#/dashboard: KPIs, sources, pages, keywords, daily sparkline), admin 数据接入设置 collection, scripts/fetch_analytics.py (GA4 Data API + Search Console API via service account), 拉取统计数据.bat, credentials/ gitignored.
+  - blockers: User one-time setup - GA4 property ID, GSC property URL, service account JSON key.
+  - verification: node --check OK; YAML valid (13 collections); gtag injection live-tested on/off; graceful no-credentials run tested; deps installed.
 - plan: `2026-11-17-1045-admin-live-preview.md`
   - status: `completed`
   - priority: `P0`
