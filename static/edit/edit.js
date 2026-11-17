@@ -608,6 +608,61 @@
         }
       });
     });
+
+    // Hero 按钮文字就地编辑（保存为 heroButtons 覆盖）
+    var btnRow = document.querySelector(".is-hero .json-button-row");
+    if (btnRow && file) {
+      var btns = btnRow.querySelectorAll("a.button");
+      btns.forEach(function (a, i) {
+        if (a.getAttribute("data-btn-key")) return;
+        a.setAttribute("data-btn-key", "heroButtons");
+        a.setAttribute("data-orig", a.textContent);
+        a.classList.add("text-editable");
+        a.setAttribute("data-text-label", "✏️ 按钮 " + (i + 1) + " · 点我修改");
+        items.push({ el: a, label: "按钮 " + (i + 1), key: "heroButtons" });
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (a.isContentEditable) return;
+          if (!dirHandle) { toast("请先点顶部「授权文件夹」", true); authorize(); return; }
+          ensureYaml(function () {
+            a.contentEditable = "true";
+            a.focus();
+            var r = document.createRange();
+            r.selectNodeContents(a);
+            r.collapse(false);
+            var sel2 = window.getSelection();
+            sel2.removeAllRanges();
+            sel2.addRange(r);
+            toast("修改按钮文字，回车或点别处自动保存");
+          });
+        });
+        a.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); a.blur(); }
+          if (ev.key === "Escape") { a.textContent = a.getAttribute("data-orig"); a.blur(); }
+        });
+        a.addEventListener("blur", async function () {
+          if (!a.isContentEditable) return;
+          a.contentEditable = "false";
+          var txt = a.textContent.replace(/\s+/g, " ").trim();
+          var orig = a.getAttribute("data-orig").replace(/\s+/g, " ").trim();
+          if (txt === orig) return;
+          a.setAttribute("data-orig", a.textContent);
+          try {
+            var list = [];
+            btnRow.querySelectorAll("a.button").forEach(function (b) {
+              var cls = Array.prototype.slice.call(b.classList).filter(function (c) { return c !== "button"; });
+              list.push({ label: b.textContent.replace(/\s+/g, " ").trim(), url: b.getAttribute("href") || "/", variant: cls.join(" ") });
+            });
+            await saveTextField(file, "heroButtons", list);
+            toast("已保存：按钮文字（全站生效）");
+          } catch (err) {
+            a.textContent = a.getAttribute("data-orig");
+            toast("保存失败：" + (err && err.message ? err.message : err), true);
+          }
+        });
+      });
+    }
     return items;
   }
 
@@ -653,6 +708,26 @@
     });
   }
 
+  // 编辑模式拦截误点跳转：单击不再跳页，按住 Ctrl 再点才真正打开链接。
+  function blockLinks() {
+    document.addEventListener("click", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return; // 修饰键点击 = 真跳转
+      if (!ev.target.closest) return;
+      if (ev.target.closest('[data-edit-key]')) return;   // 换图目标，由图片处理器接管
+      if (ev.target.closest('[data-text-key]')) return;   // 文字目标，由文字处理器接管
+      var a = ev.target.closest("a[href]");
+      if (!a) return;
+      if (a.closest("#editBar") || a.closest("#editPanel")) return;
+      if (a.hasAttribute("data-btn-key")) return;          // Hero 按钮，由按钮编辑接管
+      if (a.isContentEditable || a.closest('[contenteditable="true"]')) return;
+      var href = a.getAttribute("href") || "";
+      if (href.charAt(0) === "#") return;                  // 页内锚点放行
+      ev.preventDefault();
+      ev.stopPropagation();
+      toast("编辑模式已阻止跳转 · 按住 Ctrl 再点可打开该链接");
+    }, true);
+  }
+
   fileInput = document.createElement("input");
   fileInput.type = "file";
   fileInput.accept = "image/*";
@@ -688,6 +763,7 @@
   var n = wireImages();
   var textItems = wireTexts();
   renderTextList(textItems);
+  blockLinks();
   followLinks();
 
   // 初始化字体设置：优先读已保存的数据；没授权时先用空配置看面板

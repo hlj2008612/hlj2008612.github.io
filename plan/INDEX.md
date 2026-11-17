@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-1020-edit-mode-link-guard.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Edit-mode link guard - global capture click handler blocks accidental navigation in visual editor (Ctrl+click to follow), hero button labels now inline-editable (saved as heroButtons override, live-tested).
+  - blockers: None.
+  - verification: node --check OK; heroButtons override renders (temp value on screen, restored clean); defaults render after restore.
 - plan: `2026-11-17-1010-visual-text-inline-editing.md`
   - status: `completed`
   - priority: `P0`
