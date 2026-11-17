@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-1010-visual-text-inline-editing.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Visual editor v3 - inline text editing on live pages (hero eyebrow/title/subtitle/body via contenteditable, saved to page front matter hero* keys), blue-outline text targets, panel text tab, per-page front matter file mapping.
+  - blockers: None.
+  - verification: node --check OK; clean build; hero override chain verified earlier.
 - plan: `2026-11-17-0945-split-config-sveltia-compat.md`
   - status: `completed`
   - priority: `P1`

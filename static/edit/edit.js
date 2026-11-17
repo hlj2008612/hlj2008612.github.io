@@ -79,6 +79,12 @@
     "body.editing [data-edit-key]::after{content:attr(data-edit-label);position:absolute;top:6px;right:6px;background:#e0942f;color:#1a1206;font:700 12px/1 'Microsoft YaHei',sans-serif;padding:5px 9px;border-radius:8px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none;}",
     "body.editing [data-edit-key].loc-flash{outline:5px solid #f2b15c !important;}",
 
+    "body.editing .text-editable{cursor:text !important;outline:2px dashed #4a90d9 !important;outline-offset:4px;border-radius:4px;position:relative;min-height:1em;transition:background .15s;}",
+    "body.editing .text-editable:hover{outline-color:#7ab3e8 !important;background:rgba(74,144,217,.10);}",
+    "body.editing .text-editable::after{content:attr(data-text-label);position:absolute;top:-10px;left:0;background:#4a90d9;color:#fff;font:700 12px/1 'Microsoft YaHei',sans-serif;padding:4px 9px;border-radius:8px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;}",
+    "body.editing .text-editable:focus{outline:3px solid #4a90d9 !important;background:rgba(74,144,217,.07);}",
+    "body.editing .text-editable.loc-flash{outline:4px solid #7ab3e8 !important;}",
+
     "#editBar{position:fixed;top:0;left:0;right:0;z-index:2147483647;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#1a1d24;color:#e9ebef;padding:9px 16px;font:14px/1.4 'Microsoft YaHei',sans-serif;box-shadow:0 3px 16px rgba(0,0,0,.4);border-bottom:2px solid #e0942f;}",
     "#editBar b{color:#f2b15c;font-size:15px;}",
     "#editBar .sp{flex:1;}",
@@ -329,6 +335,7 @@
       '<span class="state" id="editState">未授权</span>' +
       '<span class="sp"></span>' +
       '<button type="button" class="tabbtn" id="tabImg">图片列表</button>' +
+      '<button type="button" class="tabbtn" id="tabText">文字编辑</button>' +
       '<button type="button" class="tabbtn" id="tabTypo">字体设置</button>' +
       '<button type="button" id="editExit">退出编辑</button>';
     document.body.insertBefore(bar, document.body.firstChild);
@@ -340,6 +347,11 @@
       '  <h3>本页可换图位置</h3>' +
       '  <p class="hint">点击下面任意一项定位到页面；或直接点页面上带橙色框的图换图。</p>' +
       '  <div id="imgList"></div>' +
+      '</div>' +
+      '<div id="paneText" style="display:none">' +
+      '  <h3>本页可就地修改的文字</h3>' +
+      '  <p class="hint">点击页面里带蓝色虚线框的文字（大标题 / 副标题 / 正文 / 眉标题）直接输入修改，改完点别处或按回车自动保存。</p>' +
+      '  <div id="textList"></div>' +
       '</div>' +
       '<div id="paneTypo" style="display:none">' +
       '  <h3>字体设置</h3>' +
@@ -372,6 +384,7 @@
     });
 
     document.getElementById("tabImg").addEventListener("click", function () { showPane("img"); });
+    document.getElementById("tabText").addEventListener("click", function () { showPane("text"); });
     document.getElementById("tabTypo").addEventListener("click", function () { showPane("typo"); });
 
     wireTypoControls();
@@ -381,15 +394,19 @@
   function showPane(which) {
     var imgPane = document.getElementById("paneImg");
     var typoPane = document.getElementById("paneTypo");
+    var textPane = document.getElementById("paneText");
     var bImg = document.getElementById("tabImg");
     var bTypo = document.getElementById("tabTypo");
+    var bText = document.getElementById("tabText");
     var open = panel.classList.contains("open") && panel.getAttribute("data-pane") === which;
-    if (open) { panel.classList.remove("open"); bImg.classList.remove("on"); bTypo.classList.remove("on"); return; }
+    if (open) { panel.classList.remove("open"); bImg.classList.remove("on"); bTypo.classList.remove("on"); bText.classList.remove("on"); return; }
     panel.setAttribute("data-pane", which);
     panel.classList.add("open");
     imgPane.style.display = which === "img" ? "block" : "none";
+    textPane.style.display = which === "text" ? "block" : "none";
     typoPane.style.display = which === "typo" ? "block" : "none";
     bImg.classList.toggle("on", which === "img");
+    bText.classList.toggle("on", which === "text");
     bTypo.classList.toggle("on", which === "typo");
   }
 
@@ -489,6 +506,135 @@
     return items.length;
   }
 
+  /* ---------- 文字就地编辑（点击页面上的标题/副标题/正文直接改） ---------- */
+
+  var TEXT_FILE_MAP = {
+    "/": "content/_index.md",
+    "/about/": "content/about/_index.md",
+    "/contact/": "content/contact/_index.md",
+    "/support/": "content/support/_index.md",
+    "/applications/": "content/applications/_index.md",
+    "/products/": "content/products/_index.md",
+    "/case-studies/": "content/case-studies/_index.md",
+    "/articles/": "content/articles/_index.md"
+  };
+
+  var yamlLib = null;
+  function ensureYaml(cb) {
+    if (window.jsyaml) { yamlLib = window.jsyaml; cb(); return; }
+    var s = document.createElement("script");
+    s.src = "/admin/js-yaml.min.js";
+    s.onload = function () { yamlLib = window.jsyaml; cb(); };
+    s.onerror = function () { toast("YAML 组件加载失败，请刷新重试", true); };
+    document.head.appendChild(s);
+  }
+
+  function splitFMRaw(raw) {
+    var m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\s*\r?\n?/);
+    if (!m) return { fm: {}, body: raw };
+    var fm = {};
+    try { fm = yamlLib.load(m[1], { schema: yamlLib.JSON_SCHEMA }) || {}; } catch (e) {
+      toast("front matter 解析失败：" + e.message, true);
+    }
+    return { fm: fm, body: raw.slice(m[0].length) };
+  }
+  function joinFMRaw(fm, body) {
+    return "---\n" + yamlLib.dump(fm, { schema: yamlLib.JSON_SCHEMA, lineWidth: -1, noRefs: true }) + "---\n" + body;
+  }
+
+  async function saveTextField(file, key, value) {
+    if (!dirHandle) throw new Error("未授权文件夹");
+    var fh = await dirHandle.getFileHandle(file);
+    var raw = await (await fh.getFile()).text();
+    var p = splitFMRaw(raw);
+    if (value) p.fm[key] = value; else delete p.fm[key];
+    var w = await fh.createWritable();
+    await w.write(joinFMRaw(p.fm, p.body));
+    await w.close();
+  }
+
+  function wireTexts() {
+    var items = [];
+    var file = TEXT_FILE_MAP[window.location.pathname];
+    if (!file) return items;
+    var map = [
+      { sel: ".is-hero .json-eyebrow, .is-page-banner .json-eyebrow", key: "heroEyebrow", label: "眉标题（小字）" },
+      { sel: ".is-hero .json-title, .is-page-banner .json-title", key: "heroTitle", label: "大标题" },
+      { sel: ".is-hero .json-subtitle, .is-page-banner .json-subtitle", key: "heroSubtitle", label: "副标题" },
+      { sel: ".is-hero .json-body, .is-page-banner .json-body", key: "heroBody", label: "正文" }
+    ];
+    map.forEach(function (m) {
+      var elx = document.querySelector(m.sel);
+      if (!elx || elx.getAttribute("data-text-key")) return;
+      elx.setAttribute("data-text-key", m.key);
+      elx.setAttribute("data-text-label", "✏️ " + m.label + " · 点我修改");
+      elx.setAttribute("data-orig", elx.textContent);
+      elx.classList.add("text-editable");
+      items.push({ el: elx, label: m.label, key: m.key });
+      elx.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (elx.isContentEditable) return;
+        if (!dirHandle) { toast("请先点顶部「授权文件夹」", true); authorize(); return; }
+        ensureYaml(function () {
+          elx.contentEditable = "true";
+          elx.focus();
+          var r = document.createRange();
+          r.selectNodeContents(elx);
+          r.collapse(false);
+          var sel2 = window.getSelection();
+          sel2.removeAllRanges();
+          sel2.addRange(r);
+          toast("直接输入修改，改完点页面其他位置（或回车）自动保存");
+        });
+      });
+      elx.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); elx.blur(); }
+        if (ev.key === "Escape") { elx.textContent = elx.getAttribute("data-orig"); elx.blur(); }
+      });
+      elx.addEventListener("blur", async function () {
+        if (!elx.isContentEditable) return;
+        elx.contentEditable = "false";
+        var txt = elx.textContent.replace(/\s+/g, " ").trim();
+        var orig = elx.getAttribute("data-orig").replace(/\s+/g, " ").trim();
+        if (txt === orig) return;
+        elx.setAttribute("data-orig", elx.textContent);
+        try {
+          await saveTextField(file, m.key, txt);
+          toast("已保存：" + m.label + "（全站生效）");
+        } catch (err) {
+          elx.textContent = elx.getAttribute("data-orig");
+          toast("保存失败：" + (err && err.message ? err.message : err), true);
+        }
+      });
+    });
+    return items;
+  }
+
+  function renderTextList(items) {
+    var box = document.getElementById("textList");
+    if (!box) return;
+    if (!items.length) {
+      box.innerHTML = '<p class="hint" style="margin-top:8px">本页没有可就地编辑的文字（产品/案例/文章详情页请在后台编辑）。</p>';
+      return;
+    }
+    box.innerHTML = "";
+    items.forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "imgitem";
+      row.innerHTML = '<span class="dot" style="background:#4a90d9"></span>';
+      var label = document.createElement("span");
+      label.textContent = it.label;
+      row.appendChild(label);
+      row.addEventListener("click", function () {
+        it.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        it.el.classList.add("loc-flash");
+        setTimeout(function () { it.el.classList.remove("loc-flash"); }, 1400);
+      });
+      box.appendChild(row);
+    });
+  }
+
   // 编辑模式跟随：点站内导航跳转后，新页面仍带 ?edit=1。
   function followLinks() {
     var links = document.querySelectorAll("a[href]");
@@ -540,6 +686,8 @@
   document.body.appendChild(fileInput);
   document.body.appendChild(fontInput);
   var n = wireImages();
+  var textItems = wireTexts();
+  renderTextList(textItems);
   followLinks();
 
   // 初始化字体设置：优先读已保存的数据；没授权时先用空配置看面板
@@ -552,7 +700,7 @@
     syncTypoControls();
   })();
 
-  if (n === 0) toast("本页没有可换图位置；频道页 Banner 请到对应列表页", true);
+  if (n === 0 && textItems.length === 0) toast("本页没有可换图位置；详情页内容请在后台编辑", true);
 
   loadHandle().then(async function (h) {
     if (!h || !h.queryPermission) return;
