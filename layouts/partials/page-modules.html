@@ -22,6 +22,20 @@
   {{- if eq $pageType "support" -}}{{- $heroOverride = $visPages.supportHero | default "" -}}{{- end -}}
 {{- end -}}
 {{- $categoryOverrides := slice ($visHome.category1 | default "") ($visHome.category2 | default "") ($visHome.category3 | default "") ($visHome.category4 | default "") ($visHome.category5 | default "") ($visHome.category6 | default "") -}}
+{{/* ---- 页面文字覆盖层：页面 front matter 的 hero 参数优先（后台「页面内容」集合可改） ---- */}}
+{{- $PageCtx := .Page | default dict -}}
+{{- $heroEyebrowOverride := "" -}}
+{{- $heroTitleOverride := "" -}}
+{{- $heroSubtitleOverride := "" -}}
+{{- $heroBodyOverride := "" -}}
+{{- $heroButtonsOverride := slice -}}
+{{- if $PageCtx.Params -}}
+  {{- $heroEyebrowOverride = $PageCtx.Params.heroEyebrow | default "" -}}
+  {{- $heroTitleOverride = $PageCtx.Params.heroTitle | default "" -}}
+  {{- $heroSubtitleOverride = $PageCtx.Params.heroSubtitle | default "" -}}
+  {{- $heroBodyOverride = $PageCtx.Params.heroBody | default "" -}}
+  {{- with $PageCtx.Params.heroButtons -}}{{- $heroButtonsOverride = . -}}{{- end -}}
+{{- end -}}
 {{/* ---- 页内编辑标识：每个可换图位带 data-edit-key / data-edit-file ---- */}}
 {{- $heroEditKey := "" -}}
 {{- $heroEditFile := "" -}}
@@ -62,17 +76,22 @@
         <div class="json-hero-grid">
           <div class="json-module-copy">
             {{ with $section.breadcrumb }}<p class="json-kicker">{{ . }}</p>{{ end }}
-            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
-            <h1 class="json-title">{{ $section.title }}</h1>
-            {{ with $section.subtitle }}<p class="json-subtitle">{{ . }}</p>{{ end }}
-            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+            {{- $effEyebrow := $section.eyebrow }}{{ with $heroEyebrowOverride }}{{ $effEyebrow = . }}{{ end }}
+            {{ with $effEyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            {{- $effTitle := $section.title }}{{ with $heroTitleOverride }}{{ $effTitle = . }}{{ end }}
+            <h1 class="json-title">{{ $effTitle }}</h1>
+            {{- $effSubtitle := $section.subtitle }}{{ with $heroSubtitleOverride }}{{ $effSubtitle = . }}{{ end }}
+            {{ with $effSubtitle }}<p class="json-subtitle">{{ . }}</p>{{ end }}
+            {{- $effBody := $section.body }}{{ with $heroBodyOverride }}{{ $effBody = . }}{{ end }}
+            {{ with $effBody }}<p class="json-body">{{ . }}</p>{{ end }}
             {{ with $section.bullets }}
               <ul class="json-bullets">
                 {{ range . }}<li>{{ . }}</li>{{ end }}
               </ul>
             {{ end }}
             <div class="json-button-row">
-              {{ range $section.buttons }}
+              {{- $effButtons := $section.buttons }}{{ with $heroButtonsOverride }}{{ $effButtons = . }}{{ end }}
+              {{ range $effButtons }}
                 {{- $button := . -}}
                 {{- $variant := (index $button "variant") | default "" -}}
                 <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>

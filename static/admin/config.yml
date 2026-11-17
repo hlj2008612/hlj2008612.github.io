@@ -149,6 +149,92 @@ collections:
           - { label: "字体名称", name: name, widget: string, hint: "引用时使用的名称，建议仅字母数字和连字符。" }
           - { label: "字体文件", name: file, widget: file, required: false }
 
+  # ============================================================
+  # 页面内容（页面标题 / Hero 大标题 / 副标题 / 按钮）
+  # 覆盖 data/page_modules.yaml 的对应文字；留空 = 沿用数据文件默认
+  # ============================================================
+  - name: pages_home
+    label: "页面内容 · 首页"
+    label_singular: 首页内容
+    description: "首页标题、Hero 大标题、副标题、正文与按钮文字。"
+    file: content/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { label: 页面标题（浏览器标签页 / SEO）, name: title, widget: string }
+      - { label: 页面描述（SEO）, name: description, widget: text }
+      - { label: Hero 眉标题（大标题上方小字）, name: heroEyebrow, widget: string, required: false }
+      - { label: Hero 大标题, name: heroTitle, widget: string, required: false, hint: "留空则沿用数据文件默认（当前为 Carbon Crystal Door）。" }
+      - { label: Hero 副标题, name: heroSubtitle, widget: text, required: false }
+      - { label: Hero 正文, name: heroBody, widget: text, required: false }
+      - label: Hero 按钮
+        name: heroButtons
+        widget: list
+        required: false
+        hint: "留空显示默认按钮（Get a Quote / View Products）。建议 1-2 个。"
+        fields:
+          - { label: 按钮文字, name: label, widget: string }
+          - { label: 链接, name: url, widget: string }
+          - label: 按钮样式
+            name: variant
+            widget: select
+            required: false
+            options:
+              - { label: 主按钮（橙色实底）, value: primary }
+              - { label: 描边按钮, value: outline }
+              - { label: 次按钮（深色）, value: secondary-dark }
+
+  - name: pages_about
+    label: "页面内容 · 关于我们"
+    label_singular: 关于页内容
+    description: "关于页标题与 Banner 文字。"
+    file: content/about/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { label: 页面标题（浏览器标签页 / SEO）, name: title, widget: string }
+      - { label: 页面描述（SEO）, name: description, widget: text }
+      - { label: Banner 大标题, name: heroTitle, widget: string, required: false }
+      - { label: Banner 副标题, name: heroSubtitle, widget: text, required: false }
+      - { label: Banner 正文, name: heroBody, widget: text, required: false }
+
+  - name: pages_contact
+    label: "页面内容 · 联系我们"
+    label_singular: 联系页内容
+    description: "联系页标题与 Banner 文字。"
+    file: content/contact/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { label: 页面标题（浏览器标签页 / SEO）, name: title, widget: string }
+      - { label: 页面描述（SEO）, name: description, widget: text }
+      - { label: Banner 大标题, name: heroTitle, widget: string, required: false }
+      - { label: Banner 副标题, name: heroSubtitle, widget: text, required: false }
+      - { label: Banner 正文, name: heroBody, widget: text, required: false }
+
+  - name: pages_support
+    label: "页面内容 · 服务支持"
+    label_singular: 支持页内容
+    description: "服务支持页标题与 Banner 文字。"
+    file: content/support/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { label: 页面标题（浏览器标签页 / SEO）, name: title, widget: string }
+      - { label: 页面描述（SEO）, name: description, widget: text }
+      - { label: Banner 大标题, name: heroTitle, widget: string, required: false }
+      - { label: Banner 副标题, name: heroSubtitle, widget: text, required: false }
+      - { label: Banner 正文, name: heroBody, widget: text, required: false }
+
+  - name: pages_applications
+    label: "页面内容 · 应用场景"
+    label_singular: 应用页内容
+    description: "应用场景页标题与 Banner 文字。"
+    file: content/applications/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { label: 页面标题（浏览器标签页 / SEO）, name: title, widget: string }
+      - { label: 页面描述（SEO）, name: description, widget: text }
+      - { label: Banner 大标题, name: heroTitle, widget: string, required: false }
+      - { label: Banner 副标题, name: heroSubtitle, widget: text, required: false }
+      - { label: Banner 正文, name: heroBody, widget: text, required: false }
+
   - name: products
     label: Door 产品
     label_singular: 产品

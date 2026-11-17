@@ -267,10 +267,15 @@
       entriesCache[collName] = out;
       return out;
     }
-    // file 集合：单文件
+    // file 集合：单文件（JSON 或 Markdown front matter）
     var raw = await readText(coll.file);
-    var data = JSON.parse(raw);
-    entriesCache[collName] = [{ name: coll.file, rel: coll.file, fm: data, body: "", isFile: true }];
+    if (/\.md$/i.test(coll.file) || coll.format === "yaml-frontmatter") {
+      var pm = splitFM(raw);
+      entriesCache[collName] = [{ name: coll.file, rel: coll.file, fm: pm.fm, body: pm.body, isFile: true, isMd: true }];
+    } else {
+      var data = JSON.parse(raw);
+      entriesCache[collName] = [{ name: coll.file, rel: coll.file, fm: data, body: "", isFile: true }];
+    }
     return entriesCache[collName];
   }
   function entryTitle(e, coll) {
@@ -757,11 +762,19 @@
     view.appendChild(el("div", "empty-tip", "加载中…"));
 
     var isFileColl = !!coll.file;
+    var isMdFile = isFileColl && (/\.md$/i.test(coll.file) || coll.format === "yaml-frontmatter");
     var data, body = "", relPath, fmKeysOrder = null;
     try {
       if (isFileColl) {
         relPath = coll.file;
-        data = JSON.parse(await readText(coll.file));
+        var fileRaw = await readText(coll.file);
+        if (isMdFile) {
+          var fmParsed = splitFM(fileRaw);
+          data = fmParsed.fm;
+          body = fmParsed.body;
+        } else {
+          data = JSON.parse(fileRaw);
+        }
       } else if (isNew) {
         relPath = "";
         data = {};
@@ -818,7 +831,8 @@
       tip.innerHTML = "📌 新条目保存后会自动生成页面，届时右侧出现实时预览。<br>当前可先编辑左侧表单，编辑完成点「保存」。";
       grid.appendChild(tip);
     } else {
-      curPreviewUrl = isFileColl ? "/" : previewUrlOf(coll, fileName.replace(/\.md$/i, ""));
+      var filePreviewMap = { pages_home: "/", pages_about: "/about/", pages_contact: "/contact/", pages_support: "/support/", pages_applications: "/applications/" };
+      curPreviewUrl = isFileColl ? (filePreviewMap[collName] || "/") : previewUrlOf(coll, fileName.replace(/\.md$/i, ""));
       var prevCol = el("div", "prev-col");
       var prevBar = el("div", "prev-bar");
       prevBar.appendChild(el("b", null, "实时预览"));
@@ -868,9 +882,9 @@
     /* 字段表单（超过 8 个字段自动分组折叠） */
     buildGroupedFields(coll, coll.fields || [], data, formCol);
 
-    /* 正文（markdown body） */
+    /* 正文（markdown body）：文件夹集合或 Markdown 单文件集合 */
     var bodyCard = null;
-    if (!isFileColl) {
+    if (!isFileColl || isMdFile) {
       bodyCard = el("div", "field-card");
       var bf = el("div", "field");
       bf.appendChild(el("label", null, "正文（Markdown）"));
@@ -901,7 +915,9 @@
         if (data[k] !== undefined) data[k] = new Date().toISOString();
       });
       try {
-        if (isFileColl) {
+        if (isMdFile) {
+          await writeText(coll.file, joinFM(data, body));
+        } else if (isFileColl) {
           await writeText(coll.file, JSON.stringify(data, null, 2) + "\n");
         } else {
           await writeText(relPath, joinFM(data, body));

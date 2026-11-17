@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-0935-page-content-collections.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Page-level text editing - hero overrides in page-modules.html (front matter heroEyebrow/heroTitle/heroSubtitle/heroBody/heroButtons) + 5 new config.yml file collections (页面内容: 首页/关于/联系/支持/应用); admin.js md-file-collection support.
+  - blockers: None.
+  - verification: live test TEMP-HERO-TEST override rendered; fallback buttons intact; YAML 12 collections valid; restored clean.
 - plan: `2026-11-17-0929-admin-v3_1-split-preview-and-groups.md`
   - status: `completed`
   - priority: `P1`
