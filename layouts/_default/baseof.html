@@ -9,6 +9,18 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/main.css">
     {{ if fileExists "static/css/theme.css" }}<link rel="stylesheet" href="/css/theme.css">{{ end }}
+    {{- /* 可视化编辑器/后台保存的字体设置（data/visuals_typography.json）。留空则完全不影响输出。 */ -}}
+    {{- with hugo.Data.visuals_typography -}}
+      {{- if or .bodyFont .headingFont .baseFontSize .fonts -}}
+        <style>
+          {{ range .fonts }}@font-face{font-family:"{{ .name }}";src:url("{{ .file }}");font-display:swap;}
+          {{ end }}
+          {{ with .baseFontSize }}html{font-size:{{ . }}px;}{{ end }}
+          {{ with .bodyFont }}body{font-family:{{ . | safeCSS }} !important;}{{ end }}
+          {{ with .headingFont }}h1,h2,h3,h4,h5,h6,.site-title{font-family:{{ . | safeCSS }} !important;}{{ end }}
+        </style>
+      {{- end -}}
+    {{- end -}}
   </head>
   {{- $contentBaseName := "" -}}
   {{- with .File -}}{{- $contentBaseName = .ContentBaseName -}}{{- end -}}

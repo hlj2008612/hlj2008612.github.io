@@ -1,9 +1,17 @@
 /*
- * 页内图片编辑（所见即所得）
+ * 可视化编辑器 v2（所见即所得）
  * 仅在 URL 带 ?edit=1 时激活；正常访问本文件不做任何事。
- * 用法：打开首页 http://127.0.0.1:1313/?edit=1
- *       -> 顶部出现“编辑模式”工具条 -> 点“授权文件夹”选项目根目录
- *       -> 点页面上任意带框的图片 -> 选新图 -> 自动保存并刷新，立即看到效果。
+ *
+ * 功能：
+ *   1. 图片编辑：点页面上任意带橙色框的图片即可更换，每个位置显示中文名称；
+ *      右侧面板「图片」页签列出本页所有可换图位置，点击可定位。
+ *   2. 字体设置：正文字体、标题字体、整站字号，支持上传自定义字体文件
+ *      （woff2 / woff / ttf / otf）；改动实时预览，点保存写入
+ *      data/visuals_typography.json，全站前台自动生效。
+ *
+ * 用法：打开 http://127.0.0.1:1313/?edit=1
+ *       -> 顶部工具条点「授权文件夹」选项目根目录（仅需一次）
+ *       -> 点图换图 / 打开面板调字体。
  */
 (function () {
   "use strict";
@@ -14,15 +22,50 @@
   var remembered = false;
   try { remembered = sessionStorage.getItem(EDIT_FLAG) === "1"; } catch (e) {}
 
-  // 编辑模式：URL 带 ?edit=1，或本次会话已进入过编辑模式（点导航跟随）
   if (!fromUrl && !remembered) return; // 非编辑模式：直接退出，零影响
 
-  // 记住本次标签页处于编辑模式，点内部链接跳转后依然保持
   try { sessionStorage.setItem(EDIT_FLAG, "1"); } catch (e) {}
 
   var dirHandle = null;
-  var selected = null; // { img, key, file }
+  var selected = null; // { el, key, file }
   var fileInput = null;
+  var fontInput = null;
+  var typoCache = null;
+
+  var TYPO_FILE = "data/visuals_typography.json";
+
+  var FONT_PRESETS = [
+    { label: "跟随主题默认", value: "" },
+    { label: "微软雅黑", value: '"Microsoft YaHei", "PingFang SC", sans-serif' },
+    { label: "苹方", value: '"PingFang SC", "Microsoft YaHei", sans-serif' },
+    { label: "黑体", value: "SimHei, sans-serif" },
+    { label: "宋体", value: 'SimSun, "Songti SC", serif' },
+    { label: "楷体", value: 'KaiTi, "Kaiti SC", STKaiti, serif' },
+    { label: "Arial", value: "Arial, Helvetica, sans-serif" },
+    { label: "Georgia", value: 'Georgia, "Times New Roman", serif' },
+    { label: "Times New Roman", value: '"Times New Roman", Times, serif' },
+    { label: "Verdana", value: "Verdana, Geneva, sans-serif" }
+  ];
+
+  var IMG_LABELS = {
+    logo: "站点 Logo",
+    footerLogo: "页脚 Logo",
+    heroImage: "首页大 Banner",
+    category1: "首页分类图 1",
+    category2: "首页分类图 2",
+    category3: "首页分类图 3",
+    category4: "首页分类图 4",
+    category5: "首页分类图 5",
+    category6: "首页分类图 6",
+    productsHero: "产品页 Banner",
+    caseStudiesHero: "案例页 Banner",
+    aboutHero: "关于页 Banner",
+    contactHero: "联系页 Banner",
+    articlesHero: "文章页 Banner",
+    supportHero: "支持页 Banner"
+  };
+
+  function labelOf(key) { return IMG_LABELS[key] || key; }
 
   function css(text) {
     var s = document.createElement("style");
@@ -33,21 +76,48 @@
   css([
     "body.editing [data-edit-key]{outline:3px dashed #e0942f !important;outline-offset:-3px;cursor:pointer !important;position:relative;transition:filter .15s;}",
     "body.editing [data-edit-key]:hover{filter:brightness(.82);outline-color:#f2b15c !important;}",
-    "body.editing [data-edit-key]::after{content:'换图';position:absolute;top:6px;right:6px;background:#e0942f;color:#1a1206;font:700 12px/1 'Microsoft YaHei',sans-serif;padding:5px 9px;border-radius:8px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none;}",
-    "#editBar{position:fixed;top:0;left:0;right:0;z-index:2147483647;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#1a1d24;color:#e9ebef;padding:10px 18px;font:14px/1.4 'Microsoft YaHei',sans-serif;box-shadow:0 3px 16px rgba(0,0,0,.4);border-bottom:2px solid #e0942f;}",
+    "body.editing [data-edit-key]::after{content:attr(data-edit-label);position:absolute;top:6px;right:6px;background:#e0942f;color:#1a1206;font:700 12px/1 'Microsoft YaHei',sans-serif;padding:5px 9px;border-radius:8px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none;}",
+    "body.editing [data-edit-key].loc-flash{outline:5px solid #f2b15c !important;}",
+
+    "#editBar{position:fixed;top:0;left:0;right:0;z-index:2147483647;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#1a1d24;color:#e9ebef;padding:9px 16px;font:14px/1.4 'Microsoft YaHei',sans-serif;box-shadow:0 3px 16px rgba(0,0,0,.4);border-bottom:2px solid #e0942f;}",
     "#editBar b{color:#f2b15c;font-size:15px;}",
     "#editBar .sp{flex:1;}",
-    "#editBar button{cursor:pointer;font:700 13px/1 'Microsoft YaHei',sans-serif;padding:9px 15px;border-radius:8px;border:1px solid #303644;background:#222632;color:#e9ebef;}",
+    "#editBar button{cursor:pointer;font:700 13px/1 'Microsoft YaHei',sans-serif;padding:9px 14px;border-radius:8px;border:1px solid #303644;background:#222632;color:#e9ebef;transition:background .15s;}",
+    "#editBar button:hover{background:#2a3040;}",
     "#editBar button.primary{background:#e0942f;color:#1a1206;border-color:#e0942f;}",
+    "#editBar button.tabbtn.on{background:#3a4256;border-color:#5a6478;}",
     "#editBar .state{font-size:12px;color:#9aa2b1;}",
     "#editBar .state.on{color:#7fe0a0;}",
-    "body.editing{padding-top:62px !important;}",
+    "body.editing{padding-top:56px !important;}",
+
+    "#editPanel{position:fixed;top:64px;right:16px;width:330px;max-height:calc(100vh - 92px);overflow:auto;z-index:2147483000;background:#1a1d24;border:1px solid #303644;border-radius:14px;padding:16px;color:#e9ebef;font:13px/1.6 'Microsoft YaHei',sans-serif;box-shadow:0 10px 36px rgba(0,0,0,.5);display:none;}",
+    "#editPanel.open{display:block;}",
+    "#editPanel h3{margin:0 0 4px;font-size:14px;color:#f2b15c;font-weight:700;}",
+    "#editPanel .hint{color:#9aa2b1;font-size:12px;margin:0 0 12px;}",
+    "#editPanel label{display:block;margin:12px 0 5px;font-weight:700;color:#c8cfdb;font-size:12px;}",
+    "#editPanel select,#editPanel input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #303644;background:#222632;color:#e9ebef;font:13px 'Microsoft YaHei',sans-serif;}",
+    "#editPanel input[type=range]{width:100%;accent-color:#e0942f;}",
+    "#editPanel .sizeval{color:#f2b15c;font-weight:700;}",
+    "#editPanel button{cursor:pointer;font:700 13px/1 'Microsoft YaHei',sans-serif;padding:10px 14px;border-radius:8px;border:1px solid #303644;background:#222632;color:#e9ebef;}",
+    "#editPanel button.primary{background:#e0942f;color:#1a1206;border-color:#e0942f;}",
+    "#editPanel .row{display:flex;gap:8px;margin-top:14px;}",
+    "#editPanel .row button{flex:1;}",
+    "#editPanel .fontitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #303644;border-radius:8px;margin-top:8px;background:#222632;}",
+    "#editPanel .fontitem span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+    "#editPanel .fontitem button{padding:5px 9px;font-size:12px;}",
+    "#editPanel .imgitem{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #303644;border-radius:8px;margin-top:8px;background:#222632;cursor:pointer;transition:background .15s;}",
+    "#editPanel .imgitem:hover{background:#2a3040;}",
+    "#editPanel .imgitem .dot{width:8px;height:8px;border-radius:50%;background:#e0942f;flex:none;}",
+    "#editPanel .imgitem span{flex:1;}",
+    "#editPanel .empty{color:#9aa2b1;font-size:12px;margin-top:10px;}",
+
     "#editToast{position:fixed;right:20px;bottom:20px;z-index:2147483647;background:#3fae63;color:#fff;padding:12px 18px;border-radius:10px;font:14px 'Microsoft YaHei',sans-serif;transform:translateY(140px);transition:.28s;box-shadow:0 8px 28px rgba(0,0,0,.4);}",
     "#editToast.show{transform:translateY(0);}",
     "#editToast.err{background:#e2605b;}"
   ].join(""));
 
-  // 用 IndexedDB 记住已授权的目录句柄，跨页面/刷新不用重复选文件夹
+  /* ---------- 目录授权（与 v1 相同的持久化机制） ---------- */
+
   var DB_NAME = "doorImageEditDB";
   function idbHandle(mode, fn) {
     return new Promise(function (resolve, reject) {
@@ -86,27 +156,6 @@
     toast._t = setTimeout(function () { t.className = ""; }, 2600);
   }
 
-  function buildBar() {
-    var bar = document.createElement("div");
-    bar.id = "editBar";
-    bar.innerHTML =
-      '<b>编辑模式</b>' +
-      '<span>点页面上任意带橙色框的图片即可更换</span>' +
-      '<button type="button" class="primary" id="editAuth">授权文件夹</button>' +
-      '<span class="state" id="editState">未授权</span>' +
-      '<span class="sp"></span>' +
-      '<button type="button" id="editExit">退出编辑</button>';
-    document.body.insertBefore(bar, document.body.firstChild);
-
-    document.getElementById("editAuth").addEventListener("click", authorize);
-    document.getElementById("editExit").addEventListener("click", function () {
-      try { sessionStorage.removeItem(EDIT_FLAG); } catch (e) {}
-      var u = new URL(window.location.href);
-      u.searchParams.delete("edit");
-      window.location.href = u.toString();
-    });
-  }
-
   function setState(text, on) {
     var s = document.getElementById("editState");
     if (!s) return;
@@ -118,21 +167,22 @@
     if (!window.showDirectoryPicker) { toast("请用 Edge / Chrome 打开", true); return; }
     try {
       dirHandle = await window.showDirectoryPicker();
+      var p = "granted";
       if (dirHandle.queryPermission) {
-        var p = await dirHandle.queryPermission({ mode: "readwrite" });
-        if (p !== "granted" && p === "prompt") {
-          p = await dirHandle.requestPermission({ mode: "readwrite" });
-        }
-        if (p !== "granted") { toast("需要读写权限才能保存", true); dirHandle = null; return; }
+        p = await dirHandle.queryPermission({ mode: "readwrite" });
+        if (p === "prompt") p = await dirHandle.requestPermission({ mode: "readwrite" });
       }
+      if (p !== "granted") { toast("需要读写权限才能保存", true); dirHandle = null; return; }
       try { await saveHandle(dirHandle); } catch (e) {}
-      setState("已授权 · 点图即可换", true);
-      toast("已授权，点任意带框图片换图");
+      setState("已授权 · 可以保存", true);
+      toast("已授权，点带框图片即可换图");
     } catch (e) {
       if (e && e.name === "AbortError") return;
       toast("授权失败：" + (e && e.message ? e.message : e), true);
     }
   }
+
+  /* ---------- 文件读写 ---------- */
 
   async function readJson(rel) {
     var fh = await dirHandle.getFileHandle(rel);
@@ -154,33 +204,297 @@
     await w.close();
     return "/uploads/visuals/" + name;
   }
+  async function writeFont(file) {
+    var dir = await dirHandle.getDirectoryHandle("static/uploads/fonts", { create: true });
+    var ext = (file.name.split(".").pop() || "woff2").toLowerCase().replace(/[^a-z0-9]/g, "") || "woff2";
+    var base = file.name.replace(/\.[^.]+$/, "").replace(/[^\w\u4e00-\u9fa5-]+/g, "-").replace(/^-+|-+$/g, "") || "font";
+    var name = base + "_" + Date.now() + "." + ext;
+    var fh = await dir.getFileHandle(name, { create: true });
+    var w = await fh.createWritable();
+    await w.write(file);
+    await w.close();
+    return { file: "/uploads/fonts/" + name, name: base };
+  }
+
+  /* ---------- 字体设置 ---------- */
+
+  function normalizeTypo(t) {
+    t = t && typeof t === "object" ? t : {};
+    t.bodyFont = typeof t.bodyFont === "string" ? t.bodyFont : "";
+    t.headingFont = typeof t.headingFont === "string" ? t.headingFont : "";
+    t.baseFontSize = t.baseFontSize ? parseInt(t.baseFontSize, 10) || "" : "";
+    t.fonts = Array.isArray(t.fonts) ? t.fonts : [];
+    return t;
+  }
+
+  function injectFontFaces(t) {
+    var el = document.getElementById("typoFontFaces");
+    if (!el) { el = document.createElement("style"); el.id = "typoFontFaces"; document.head.appendChild(el); }
+    el.textContent = (t.fonts || []).map(function (f) {
+      return '@font-face{font-family:"' + f.name + '";src:url("' + f.file + '");font-display:swap;}';
+    }).join("\n");
+  }
+
+  function applyTypoLive(t) {
+    injectFontFaces(t);
+    var el = document.getElementById("typoLive");
+    if (!el) { el = document.createElement("style"); el.id = "typoLive"; document.head.appendChild(el); }
+    var parts = [];
+    if (t.baseFontSize) parts.push("html{font-size:" + t.baseFontSize + "px !important;}");
+    if (t.bodyFont) parts.push("body{font-family:" + t.bodyFont + " !important;}");
+    if (t.headingFont) parts.push("h1,h2,h3,h4,h5,h6,.site-title{font-family:" + t.headingFont + " !important;}");
+    el.textContent = parts.join("\n");
+  }
+
+  function refreshFontOptions() {
+    var t = typoCache;
+    ["bodyFontSel", "headingFontSel"].forEach(function (id) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      var cur = id === "bodyFontSel" ? t.bodyFont : t.headingFont;
+      sel.innerHTML = "";
+      FONT_PRESETS.forEach(function (p) {
+        var o = document.createElement("option");
+        o.value = p.value; o.textContent = p.label;
+        sel.appendChild(o);
+      });
+      (t.fonts || []).forEach(function (f) {
+        var o = document.createElement("option");
+        o.value = '"' + f.name + '", sans-serif';
+        o.textContent = "自定义 · " + f.name;
+        sel.appendChild(o);
+      });
+      sel.value = cur;
+      if (sel.value !== cur) sel.value = "";
+    });
+    renderFontList();
+  }
+
+  function renderFontList() {
+    var box = document.getElementById("fontList");
+    if (!box) return;
+    var fonts = (typoCache.fonts || []);
+    if (!fonts.length) { box.innerHTML = '<p class="hint" style="margin-top:8px">还没有上传自定义字体。</p>'; return; }
+    box.innerHTML = "";
+    fonts.forEach(function (f, i) {
+      var item = document.createElement("div");
+      item.className = "fontitem";
+      var name = document.createElement("span");
+      name.textContent = f.name;
+      name.title = f.file;
+      var del = document.createElement("button");
+      del.type = "button"; del.textContent = "移除";
+      del.addEventListener("click", async function () {
+        typoCache.fonts.splice(i, 1);
+        try { await writeJson(TYPO_FILE, typoCache); toast("已移除（文件保留在 static/uploads/fonts/）"); }
+        catch (e) { toast("保存失败：" + e.message, true); }
+        refreshFontOptions(); applyTypoLive(typoCache);
+      });
+      item.appendChild(name); item.appendChild(del);
+      box.appendChild(item);
+    });
+  }
+
+  function renderImageList(items) {
+    var box = document.getElementById("imgList");
+    if (!box) return;
+    if (!items.length) { box.innerHTML = '<p class="hint" style="margin-top:8px">本页没有可换图位置；频道页 Banner 请到对应列表页打开。</p>'; return; }
+    box.innerHTML = "";
+    items.forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "imgitem";
+      row.innerHTML = '<span class="dot"></span>';
+      var label = document.createElement("span");
+      label.textContent = it.label;
+      row.appendChild(label);
+      row.addEventListener("click", function () {
+        it.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        it.el.classList.add("loc-flash");
+        setTimeout(function () { it.el.classList.remove("loc-flash"); }, 1400);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- 面板与工具条 UI ---------- */
+
+  var panel = null;
+
+  function buildUI() {
+    var bar = document.createElement("div");
+    bar.id = "editBar";
+    bar.innerHTML =
+      '<b>编辑模式</b>' +
+      '<button type="button" class="primary" id="editAuth">授权文件夹</button>' +
+      '<span class="state" id="editState">未授权</span>' +
+      '<span class="sp"></span>' +
+      '<button type="button" class="tabbtn" id="tabImg">图片列表</button>' +
+      '<button type="button" class="tabbtn" id="tabTypo">字体设置</button>' +
+      '<button type="button" id="editExit">退出编辑</button>';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    panel = document.createElement("div");
+    panel.id = "editPanel";
+    panel.innerHTML =
+      '<div id="paneImg">' +
+      '  <h3>本页可换图位置</h3>' +
+      '  <p class="hint">点击下面任意一项定位到页面；或直接点页面上带橙色框的图换图。</p>' +
+      '  <div id="imgList"></div>' +
+      '</div>' +
+      '<div id="paneTypo" style="display:none">' +
+      '  <h3>字体设置</h3>' +
+      '  <p class="hint">改动即时预览，点「保存」后全站生效。</p>' +
+      '  <label>正文字体</label>' +
+      '  <select id="bodyFontSel"></select>' +
+      '  <label>标题字体</label>' +
+      '  <select id="headingFontSel"></select>' +
+      '  <label>整站字号 <span class="sizeval" id="sizeVal"></span></label>' +
+      '  <input type="range" id="baseSize" min="14" max="19" step="0.5">' +
+      '  <label>上传自定义字体（woff2 / woff / ttf / otf）</label>' +
+      '  <input type="text" id="fontName" placeholder="字体名称，如 MyBrandFont" />' +
+      '  <div class="row" style="margin-top:8px">' +
+      '    <button type="button" class="primary" id="fontUpload">选择字体文件上传</button>' +
+      '  </div>' +
+      '  <div id="fontList"></div>' +
+      '  <div class="row">' +
+      '    <button type="button" class="primary" id="typoSave">保存字体设置</button>' +
+      '    <button type="button" id="typoReset">还原默认</button>' +
+      '  </div>' +
+      '</div>';
+    document.body.appendChild(panel);
+
+    document.getElementById("editAuth").addEventListener("click", authorize);
+    document.getElementById("editExit").addEventListener("click", function () {
+      try { sessionStorage.removeItem(EDIT_FLAG); } catch (e) {}
+      var u = new URL(window.location.href);
+      u.searchParams.delete("edit");
+      window.location.href = u.toString();
+    });
+
+    document.getElementById("tabImg").addEventListener("click", function () { showPane("img"); });
+    document.getElementById("tabTypo").addEventListener("click", function () { showPane("typo"); });
+
+    wireTypoControls();
+    wireFontUpload();
+  }
+
+  function showPane(which) {
+    var imgPane = document.getElementById("paneImg");
+    var typoPane = document.getElementById("paneTypo");
+    var bImg = document.getElementById("tabImg");
+    var bTypo = document.getElementById("tabTypo");
+    var open = panel.classList.contains("open") && panel.getAttribute("data-pane") === which;
+    if (open) { panel.classList.remove("open"); bImg.classList.remove("on"); bTypo.classList.remove("on"); return; }
+    panel.setAttribute("data-pane", which);
+    panel.classList.add("open");
+    imgPane.style.display = which === "img" ? "block" : "none";
+    typoPane.style.display = which === "typo" ? "block" : "none";
+    bImg.classList.toggle("on", which === "img");
+    bTypo.classList.toggle("on", which === "typo");
+  }
+
+  function wireTypoControls() {
+    var bodySel = document.getElementById("bodyFontSel");
+    var headSel = document.getElementById("headingFontSel");
+    var size = document.getElementById("baseSize");
+    var sizeVal = document.getElementById("sizeVal");
+
+    bodySel.addEventListener("change", function () {
+      typoCache.bodyFont = bodySel.value;
+      applyTypoLive(typoCache);
+    });
+    headSel.addEventListener("change", function () {
+      typoCache.headingFont = headSel.value;
+      applyTypoLive(typoCache);
+    });
+    size.addEventListener("input", function () {
+      var v = parseFloat(size.value);
+      sizeVal.textContent = v + " px";
+      typoCache.baseFontSize = v === 16 ? "" : v;
+      applyTypoLive(typoCache);
+    });
+
+    document.getElementById("typoSave").addEventListener("click", async function () {
+      if (!dirHandle) { toast("请先点顶部「授权文件夹」", true); authorize(); return; }
+      try {
+        await writeJson(TYPO_FILE, typoCache);
+        toast("字体设置已保存，全站生效");
+        setTimeout(function () { window.location.reload(); }, 600);
+      } catch (e) {
+        toast("保存失败：" + (e && e.message ? e.message : e), true);
+      }
+    });
+    document.getElementById("typoReset").addEventListener("click", async function () {
+      if (!dirHandle) { toast("请先点顶部「授权文件夹」", true); authorize(); return; }
+      typoCache.bodyFont = ""; typoCache.headingFont = ""; typoCache.baseFontSize = "";
+      applyTypoLive(typoCache); syncTypoControls();
+      try { await writeJson(TYPO_FILE, typoCache); toast("已还原默认"); }
+      catch (e) { toast("保存失败：" + e.message, true); }
+    });
+  }
+
+  function syncTypoControls() {
+    var size = document.getElementById("baseSize");
+    var sizeVal = document.getElementById("sizeVal");
+    var v = typoCache.baseFontSize || 16;
+    size.value = v;
+    sizeVal.textContent = v + " px";
+    refreshFontOptions();
+  }
+
+  function wireFontUpload() {
+    document.getElementById("fontUpload").addEventListener("click", function () {
+      if (!dirHandle) { toast("请先点顶部「授权文件夹」", true); authorize(); return; }
+      fontInput.value = "";
+      fontInput.click();
+    });
+    fontInput.addEventListener("change", async function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var customName = (document.getElementById("fontName").value || "").trim();
+      try {
+        var saved = await writeFont(file);
+        var name = customName || saved.name;
+        typoCache.fonts.push({ name: name, file: saved.file });
+        await writeJson(TYPO_FILE, typoCache);
+        document.getElementById("fontName").value = "";
+        refreshFontOptions(); applyTypoLive(typoCache);
+        toast("字体已上传：「" + name + "」，可在上方选择使用");
+      } catch (err) {
+        toast("上传失败：" + (err && err.message ? err.message : err), true);
+      }
+    });
+  }
+
+  /* ---------- 图片编辑 ---------- */
 
   function wireImages() {
+    var items = [];
     var imgs = document.querySelectorAll("[data-edit-key]");
     imgs.forEach(function (img) {
+      var key = img.getAttribute("data-edit-key");
+      var label = labelOf(key);
+      img.setAttribute("data-edit-label", label);
+      items.push({ el: img, key: key, label: label });
       img.addEventListener("click", function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        if (!dirHandle) { toast("请先点顶部“授权文件夹”", true); authorize(); return; }
-        selected = {
-          key: img.getAttribute("data-edit-key"),
-          file: img.getAttribute("data-edit-file")
-        };
+        if (!dirHandle) { toast("请先点顶部「授权文件夹」", true); authorize(); return; }
+        selected = { key: key, file: img.getAttribute("data-edit-file") };
         fileInput.value = "";
         fileInput.click();
       }, true);
     });
-    return imgs.length;
+    renderImageList(items);
+    return items.length;
   }
 
-  // 让编辑模式“跟随”：点站内导航跳转后，新页面仍在编辑模式。
-  // sessionStorage 已保证状态延续；这里再给链接补上 ?edit=1，使 URL 也一致。
+  // 编辑模式跟随：点站内导航跳转后，新页面仍带 ?edit=1。
   function followLinks() {
     var links = document.querySelectorAll("a[href]");
     links.forEach(function (a) {
       var href = a.getAttribute("href");
       if (!href) return;
-      // 只处理站内页面链接，跳过锚点、外链、mailto/tel、文件下载
       if (href.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(href)) return;
       if (/^(https?:)?\/\//i.test(href) && href.indexOf(window.location.host) === -1) return;
       if (/\.(pdf|zip|png|jpg|jpeg|gif|svg|css|js)$/i.test(href)) return;
@@ -214,21 +528,44 @@
     }
   });
 
+  fontInput = document.createElement("input");
+  fontInput.type = "file";
+  fontInput.accept = ".woff2,.woff,.ttf,.otf";
+  fontInput.style.display = "none";
+
+  /* ---------- 启动 ---------- */
+
   document.body.classList.add("editing");
-  buildBar();
+  buildUI();
   document.body.appendChild(fileInput);
+  document.body.appendChild(fontInput);
   var n = wireImages();
   followLinks();
-  if (n === 0) toast("本页没有带编辑框的图片；频道页 Banner 请到对应列表页", true);
 
-  // 尝试恢复上次授权的目录（跨页面跳转后无需重复选择）
+  // 初始化字体设置：优先读已保存的数据；没授权时先用空配置看面板
+  (async function initTypo() {
+    try {
+      if (dirHandle) typoCache = normalizeTypo(await readJson(TYPO_FILE));
+      else typoCache = normalizeTypo(null);
+    } catch (e) { typoCache = normalizeTypo(null); }
+    applyTypoLive(typoCache);
+    syncTypoControls();
+  })();
+
+  if (n === 0) toast("本页没有可换图位置；频道页 Banner 请到对应列表页", true);
+
   loadHandle().then(async function (h) {
     if (!h || !h.queryPermission) return;
     try {
       var p = await h.queryPermission({ mode: "readwrite" });
       if (p === "granted") {
         dirHandle = h;
-        setState("已授权 · 点图即可换", true);
+        setState("已授权 · 可以保存", true);
+        try {
+          typoCache = normalizeTypo(await readJson(TYPO_FILE));
+          applyTypoLive(typoCache);
+          syncTypoControls();
+        } catch (e) {}
       } else {
         setState("需重新授权", false);
       }

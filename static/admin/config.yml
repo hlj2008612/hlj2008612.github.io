@@ -97,6 +97,58 @@ collections:
       - { label: "文章页 Banner (/articles/)", name: articlesHero, widget: image, required: false }
       - { label: "服务支持 Banner (/support/)", name: supportHero, widget: image, required: false }
 
+  # ============================================================
+  # 字体设置（与可视化编辑器「字体设置」页签共用同一份数据）
+  # ============================================================
+  - name: typography
+    label: "字体设置"
+    label_singular: 字体设置
+    description: "正文字体、标题字体与整站字号。留空则使用主题默认。"
+    file: data/visuals_typography.json
+    format: json
+    fields:
+      - label: 正文字体
+        name: bodyFont
+        widget: select
+        required: false
+        hint: "留空 = 跟随主题默认。"
+        options:
+          - { label: "跟随主题默认", value: "" }
+          - { label: "微软雅黑", value: '"Microsoft YaHei", "PingFang SC", sans-serif' }
+          - { label: "苹方", value: '"PingFang SC", "Microsoft YaHei", sans-serif' }
+          - { label: "黑体", value: "SimHei, sans-serif" }
+          - { label: "宋体", value: 'SimSun, "Songti SC", serif' }
+          - { label: "楷体", value: 'KaiTi, "Kaiti SC", STKaiti, serif' }
+          - { label: "Arial", value: "Arial, Helvetica, sans-serif" }
+          - { label: "Georgia", value: 'Georgia, "Times New Roman", serif' }
+          - { label: "Times New Roman", value: '"Times New Roman", Times, serif' }
+          - { label: "Verdana", value: "Verdana, Geneva, sans-serif" }
+      - label: 标题字体
+        name: headingFont
+        widget: select
+        required: false
+        hint: "留空 = 跟随正文字体。自定义上传的字体请先在下方列表添加，再手填字体名。"
+        options:
+          - { label: "跟随主题默认", value: "" }
+          - { label: "微软雅黑", value: '"Microsoft YaHei", "PingFang SC", sans-serif' }
+          - { label: "苹方", value: '"PingFang SC", "Microsoft YaHei", sans-serif' }
+          - { label: "黑体", value: "SimHei, sans-serif" }
+          - { label: "宋体", value: 'SimSun, "Songti SC", serif' }
+          - { label: "楷体", value: 'KaiTi, "Kaiti SC", STKaiti, serif' }
+          - { label: "Arial", value: "Arial, Helvetica, sans-serif" }
+          - { label: "Georgia", value: 'Georgia, "Times New Roman", serif' }
+          - { label: "Times New Roman", value: '"Times New Roman", Times, serif' }
+          - { label: "Verdana", value: "Verdana, Geneva, sans-serif" }
+      - { label: "整站字号 (px，留空 = 16)", name: baseFontSize, widget: string, required: false, hint: "建议 14-19，影响全站文字大小。" }
+      - label: 自定义字体列表
+        name: fonts
+        widget: list
+        required: false
+        hint: "上传字体文件后，在正文字体/标题字体里引用字体名（如 MyBrandFont）。"
+        fields:
+          - { label: "字体名称", name: name, widget: string, hint: "引用时使用的名称，建议仅字母数字和连字符。" }
+          - { label: "字体文件", name: file, widget: file, required: false }
+
   - name: products
     label: Door 产品
     label_singular: 产品
