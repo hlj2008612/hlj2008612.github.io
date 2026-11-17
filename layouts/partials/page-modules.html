@@ -121,7 +121,7 @@
               {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
               <div class="json-thumb">
                 {{ if $displaySrc }}
-                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Detail" }}">
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Detail" }}" loading="lazy" decoding="async">
                 {{ else }}
                   <div class="json-faux-media"><span>{{ index $media "label" | default "Detail" }}</span></div>
                 {{ end }}
@@ -145,7 +145,7 @@
                 {{- $media := . -}}
                 {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
                 {{ if $displaySrc }}
-                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Overview" }}">
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Overview" }}" loading="lazy" decoding="async">
                 {{ else }}
                   <div class="json-faux-media"><span>{{ index $media "label" | default "Overview" }}</span></div>
                 {{ end }}
@@ -338,7 +338,7 @@
                   {{- $media := . -}}
                   {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
                   {{ if $displaySrc }}
-                    <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Gallery" }}">
+                    <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Gallery" }}" loading="lazy" decoding="async">
                   {{ end }}
                 {{ end }}
               </div>
@@ -347,7 +347,7 @@
                   {{- $media := . -}}
                   {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
                   {{ if $displaySrc }}
-                    <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Thumbnail" }}">
+                    <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Thumbnail" }}" loading="lazy" decoding="async">
                   {{ end }}
                 {{ end }}
               </div>
@@ -435,7 +435,7 @@
                   {{- $catEditAttr = printf " data-edit-key=\"category%d\" data-edit-file=\"data/visuals_home.json\"" (add $itemIndex 1) -}}
                 {{- end -}}
                 {{ if $displayImage }}
-                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"{{ $catEditAttr | safeHTMLAttr }}></div>
+                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"{{ $catEditAttr | safeHTMLAttr }} loading="lazy" decoding="async"></div>
                 {{ else if (index $item "image") }}
                   <div class="json-faux-media" data-pagefind-ignore><span>{{ index $item "title" }}</span></div>
                 {{ end }}
@@ -501,7 +501,7 @@
               {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
               {{ if $displaySrc }}
                 <div class="json-media">
-                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Design visual" }}">
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Design visual" }}" loading="lazy" decoding="async">
                 </div>
               {{ end }}
             {{ end }}

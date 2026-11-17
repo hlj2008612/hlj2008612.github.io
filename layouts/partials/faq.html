@@ -1,5 +1,46 @@
 {{- /*
-  DEC-5 stub for idwebsite-door: door content does not yet declare a `faq:` frontmatter.
-  Renders nothing. When door articles grow an FAQ pipeline, replace this stub
-  with the full faq.html partial local to this brand.
+  可见 FAQ 区块（GEO 核心：AI 引擎引用可见的问答内容，而不只是 JSON-LD）。
+  数据来源：页面 front matter 的 geo.questions（{question, answer} 数组）或 faq 数组。
 */ -}}
+{{- $qs := slice -}}
+{{- with .Params.geo -}}
+  {{- with .questions -}}
+    {{- range . -}}
+      {{- if reflect.IsMap . -}}
+        {{- $q := index . "question" | default "" -}}
+        {{- $a := index . "answer" | default "" -}}
+        {{- if and $q $a -}}{{- $qs = $qs | append (dict "question" $q "answer" $a) -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Params.faq -}}
+  {{- range . -}}
+    {{- if reflect.IsMap . -}}
+      {{- $q := index . "question" | default index . "q" | default "" -}}
+      {{- $a := index . "answer" | default index . "a" | default "" -}}
+      {{- if and $q $a -}}{{- $qs = $qs | append (dict "question" $q "answer" $a) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $qs) 0 -}}
+<style>
+  .door-faq{border-top:1px solid rgba(0,0,0,.08);padding:3rem 0;}
+  .door-faq .door-faq-inner{max-width:900px;margin:0 auto;padding:0 1.5rem;}
+  .door-faq h2{margin-bottom:.5rem;}
+  .door-faq-item{padding:1.1rem 0;border-bottom:1px dashed rgba(0,0,0,.1);}
+  .door-faq-item h3{margin:0 0 .35rem;font-size:1.02rem;}
+  .door-faq-item p{margin:0;line-height:1.7;}
+</style>
+<section class="door-faq" aria-labelledby="door-faq-heading">
+  <div class="door-faq-inner">
+    <h2 id="door-faq-heading">Frequently Asked Questions</h2>
+    {{ range $qs }}
+      <div class="door-faq-item">
+        <h3>{{ .question }}</h3>
+        <p>{{ .answer }}</p>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

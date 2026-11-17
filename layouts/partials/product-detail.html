@@ -182,7 +182,7 @@
       <div class="door-product-gallery" data-pagefind-ignore>
         <figure class="door-product-main-media">
           {{ if $heroImage }}
-            <img src="{{ $heroImage }}" alt="{{ .Params.imageAlt | default $title }}">
+            <img src="{{ $heroImage }}" alt="{{ .Params.imageAlt | default $title }}" fetchpriority="high">
           {{ else }}
             <div class="door-product-faux-media">{{ $title }}</div>
           {{ end }}
@@ -305,5 +305,39 @@
         </div>
       </div>
     </section>
+
+    {{- /* SEO/GEO：可见 FAQ + 相关产品内链 + 结构化数据 */ -}}
+    {{ partial "faq.html" . }}
+    {{- if gt (len $related) 0 -}}
+    <style>
+      .door-product-related{padding:3rem 0;border-top:1px solid rgba(0,0,0,.08);}
+      .door-product-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:1.25rem;}
+      .door-product-related-card{display:block;border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;}
+      .door-product-related-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;}
+      .door-product-related-card strong{display:block;padding:0.9rem 1rem 0.2rem;}
+      .door-product-related-card p{margin:0;padding:0 1rem 1rem;font-size:.9rem;opacity:.75;line-height:1.6;}
+    </style>
+    <section class="door-product-related" aria-labelledby="related-products-heading">
+      <div class="door-product-container">
+        <p class="door-product-kicker">Keep Exploring</p>
+        <h2 id="related-products-heading">Related Products</h2>
+        <div class="door-product-related-grid">
+          {{ range first 3 $related }}
+            {{- $rImage := (index . "displayImage") | default (index . "image") -}}
+            {{- $rTitle := index . "title" -}}
+            {{- $rSummary := index . "summary" | default (index . "description") -}}
+            {{- $rUrl := index . "url" -}}
+            <a class="door-product-related-card" href="{{ $rUrl }}">
+              {{ with $rImage }}<img src="{{ . }}" alt="{{ $rTitle }}" loading="lazy" decoding="async">{{ end }}
+              <strong>{{ $rTitle }}</strong>
+              {{ with $rSummary }}<p>{{ . | truncate 110 }}</p>{{ end }}
+            </a>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+    {{- end -}}
   </div>
+  {{ partial "geo-jsonld.html" . }}
+  {{- partial "breadcrumb-jsonld.html" (dict "Page" . "pre" (slice (dict "url" "/products/" "name" "Products"))) -}}
 </article>

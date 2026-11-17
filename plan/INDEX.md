@@ -6,6 +6,13 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-0855-seo-geo-sitewide-restructure.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Site-wide SEO/GEO template overhaul — head meta (index,follow, canonical, OG/Twitter), Organization/WebSite/BreadcrumbList JSON-LD, robots.txt + sitemap, visible FAQ partial, related-content internal links, lazy images, neutral default SEO copy.
+  - blockers: None.
+  - verification: Clean build; robots/canonical/JSON-LD verified in public output across page types; live server probes 200.
+
 - plan: `2026-11-17-0835-fix-launcher-filenames-and-startup-robustness.md`
   - status: `completed`
   - priority: `P1`

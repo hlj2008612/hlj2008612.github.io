@@ -184,4 +184,33 @@
       </div>
     </section>
   {{ end }}
+
+  {{- /* SEO/GEO：可见 FAQ + 相关案例内链 + 结构化数据 */ -}}
+  {{ partial "faq.html" . }}
+  {{- $relatedCases := first 3 (where (where site.RegularPages "Section" "case-studies") "Permalink" "!=" .Permalink) -}}
+  {{- if gt (len $relatedCases) 0 -}}
+  <style>
+    .door-case-related{border-top:1px solid rgba(0,0,0,.08);padding:3rem 0;}
+    .door-case-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:1.25rem;}
+    .door-case-related-card{display:block;border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:1.1rem 1.2rem;text-decoration:none;color:inherit;background:#fff;}
+    .door-case-related-card strong{display:block;margin-bottom:.3rem;}
+    .door-case-related-card p{margin:0;font-size:.9rem;opacity:.75;line-height:1.6;}
+  </style>
+  <section class="door-case-related" aria-labelledby="related-cases-heading">
+    <div class="door-case-container">
+      <p class="door-case-kicker">More Projects</p>
+      <h2 id="related-cases-heading">Related Case Studies</h2>
+      <div class="door-case-related-grid">
+        {{ range $relatedCases }}
+          <a class="door-case-related-card" href="{{ .RelPermalink }}">
+            <strong>{{ .Title }}</strong>
+            {{ with .Params.description }}<p>{{ . | truncate 110 }}</p>{{ end }}
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{- end -}}
+  {{ partial "geo-jsonld.html" . }}
+  {{- partial "breadcrumb-jsonld.html" (dict "Page" . "pre" (slice (dict "url" "/case-studies/" "name" "Case Studies"))) -}}
 </article>

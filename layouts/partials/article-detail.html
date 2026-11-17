@@ -155,6 +155,23 @@
             <p>This article detail page is ready for editorial review. Replace pending sections with approved article copy, evidence, and product references before production publication.</p>
           </div>
         </section>
+
+        {{- /* SEO/GEO：可见 FAQ + 相关文章内链 */ -}}
+        {{ partial "faq.html" . }}
+        {{- $relatedArticles := first 3 (where (where site.RegularPages "Section" "articles") "Permalink" "!=" .Permalink) -}}
+        {{- if gt (len $relatedArticles) 0 -}}
+        <section id="related-articles" class="door-article-section">
+          <span class="door-article-section-number">08</span>
+          <div>
+            <h2>Related Articles</h2>
+            <div class="door-article-related-list">
+              {{ range $relatedArticles }}
+                <p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.description }}<br><small>{{ . | truncate 120 }}</small>{{ end }}</p>
+              {{ end }}
+            </div>
+          </div>
+        </section>
+        {{- end -}}
       </main>
 
       <aside class="door-article-sidebar" data-pagefind-ignore>
@@ -180,4 +197,6 @@
       </aside>
     </div>
   </div>
+  {{ partial "geo-jsonld.html" . }}
+  {{- partial "breadcrumb-jsonld.html" (dict "Page" . "pre" (slice (dict "url" "/articles/" "name" "Articles"))) -}}
 </article>
