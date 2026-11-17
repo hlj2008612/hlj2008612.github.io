@@ -710,9 +710,9 @@
     return "content";
   }
 
-  function buildGroupedFields(coll, fields, data, container) {
+  function buildGroupedFields(coll, fields, data, container, onChange) {
     if (fields.length <= 8) {
-      buildFields(coll, fields, data, container, null);
+      buildFields(coll, fields, data, container, onChange);
       return;
     }
     var groups = [
@@ -737,7 +737,7 @@
         card.classList.toggle("closed");
       });
       container.appendChild(card);
-      buildFields(coll, items, data, card.querySelector(".gbody"), null);
+      buildFields(coll, items, data, card.querySelector(".gbody"), onChange);
     });
   }
 
@@ -826,6 +826,7 @@
 
     var curPreviewUrl = null;
     var curIframe = null;
+    var iframeBase = null;
     if (isNew) {
       var tip = el("div", "prev-tip");
       tip.innerHTML = "📌 新条目保存后会自动生成页面，届时右侧出现实时预览。<br>当前可先编辑左侧表单，编辑完成点「保存」。";
@@ -837,6 +838,8 @@
       var prevBar = el("div", "prev-bar");
       prevBar.appendChild(el("b", null, "实时预览"));
       prevBar.appendChild(el("span", "prev-url", curPreviewUrl));
+      var liveState = el("span", "prev-live", "");
+      prevBar.appendChild(liveState);
       var refBtn = el("button", "btn small", "刷新");
       refBtn.type = "button";
       prevBar.appendChild(refBtn);
@@ -850,7 +853,9 @@
       prevCol.appendChild(prevBar);
       curIframe = document.createElement("iframe");
       curIframe.className = "prev-frame";
-      curIframe.src = curPreviewUrl;
+      // preview=1：强制前台以"访客视角"加载（不进入可视化编辑模式）
+      iframeBase = curPreviewUrl + (curPreviewUrl.indexOf("?") >= 0 ? "&" : "?") + "preview=1";
+      curIframe.src = iframeBase;
       prevCol.appendChild(curIframe);
       refBtn.addEventListener("click", refreshPreview);
       hideBtn.addEventListener("click", function () {
@@ -860,8 +865,21 @@
     }
 
     function refreshPreview() {
-      if (!curIframe || !curPreviewUrl) return;
-      curIframe.src = curPreviewUrl + (curPreviewUrl.indexOf("?") >= 0 ? "&" : "?") + "_p=" + Date.now();
+      if (!curIframe || !iframeBase) return;
+      curIframe.src = iframeBase + "&_p=" + Date.now();
+    }
+
+    /* 实时预览：输入停顿后自动保存草稿，Hugo 秒级重建，预览自动刷新 */
+    var liveTimer = null;
+    function setLiveState(txt, cls) {
+      if (liveState) { liveState.textContent = txt; liveState.className = "prev-live" + (cls ? " " + cls : ""); }
+    }
+    function scheduleLiveSave() {
+      if (!curIframe) return;              // 新建条目暂无预览，仍走手动保存
+      if (!root) { setLiveState("未授权 · 手动保存生效", "warn"); return; }
+      clearTimeout(liveTimer);
+      setLiveState("● 同步中…", "busy");
+      liveTimer = setTimeout(function () { save(true); }, 700);
     }
 
     /* 新建：文件名 */
@@ -880,7 +898,7 @@
     }
 
     /* 字段表单（超过 8 个字段自动分组折叠） */
-    buildGroupedFields(coll, coll.fields || [], data, formCol);
+    buildGroupedFields(coll, coll.fields || [], data, formCol, scheduleLiveSave);
 
     /* 正文（markdown body）：文件夹集合或 Markdown 单文件集合 */
     var bodyCard = null;
@@ -892,14 +910,14 @@
       bta.className = "code";
       bta.rows = 16;
       bta.value = body;
-      bta.addEventListener("input", function () { body = bta.value; });
+      bta.addEventListener("input", function () { body = bta.value; scheduleLiveSave(); });
       bf.appendChild(bta);
       bodyCard.appendChild(bf);
       formCol.appendChild(bodyCard);
     }
 
-    /* 保存 */
-    async function save() {
+    /* 保存（silent=true 时由实时预览自动调用，不弹提示） */
+    async function save(silent) {
       if (!(await ensureAuth())) return;
       if (isNew && !isFileColl) {
         var slug = slugInput.value.trim();
@@ -923,7 +941,12 @@
           await writeText(relPath, joinFM(data, body));
         }
         delete entriesCache[collName];
-        toast("已保存：" + relPath + "，正在刷新预览…");
+        if (silent) {
+          var t = new Date();
+          setLiveState("✓ 已同步 " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + ":" + String(t.getSeconds()).padStart(2, "0"), "ok");
+        } else {
+          toast("已保存：" + relPath + "，正在刷新预览…");
+        }
         // Hugo watch 重建通常在 1 秒内完成，分两次刷新保证拿到新内容
         if (!isNew || isFileColl) {
           setTimeout(refreshPreview, 900);
@@ -935,7 +958,7 @@
         toast("保存失败：" + e.message, true);
       }
     }
-    saveBtn.addEventListener("click", save);
+    saveBtn.addEventListener("click", function () { save(false); });
     document.addEventListener("keydown", function keySave(ev) {
       if ((ev.ctrlKey || ev.metaKey) && ev.key === "s") {
         ev.preventDefault();

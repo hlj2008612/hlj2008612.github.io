@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-1045-admin-live-preview.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Admin live preview - debounced auto-save on field/body input (700ms) with silent save + auto iframe refresh (Hugo rebuild <1s verified); preview iframes forced to preview=1 (visitor view, suppresses visual edit mode via sessionStorage flag clear); live sync status indicator in preview bar.
+  - blockers: None.
+  - verification: node --check both scripts OK; Hugo rebuild latency 1s live-tested; preview=1 returns 200 with edit mode inactive.
 - plan: `2026-11-17-1020-edit-mode-link-guard.md`
   - status: `completed`
   - priority: `P0`

@@ -18,6 +18,11 @@
 
   var params = new URLSearchParams(window.location.search);
   var EDIT_FLAG = "doorEditMode";
+  // preview=1：后台实时预览专用，强制访客视角（清掉本标签页的编辑标志）
+  if (params.has("preview")) {
+    try { sessionStorage.removeItem(EDIT_FLAG); } catch (e) {}
+    return;
+  }
   var fromUrl = params.get("edit") === "1";
   var remembered = false;
   try { remembered = sessionStorage.getItem(EDIT_FLAG) === "1"; } catch (e) {}

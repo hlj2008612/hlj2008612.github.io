@@ -170,3 +170,9 @@ fieldset.obj legend { font-weight: 700; font-size: 13px; padding: 0 8px; }
   #sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e3e6ea; }
   #main { padding: 16px; }
 }
+
+/* 实时预览状态指示 */
+.prev-live { font-size: 12px; color: #98a1ab; white-space: nowrap; }
+.prev-live.busy { color: #e0942f; }
+.prev-live.ok { color: #1c7c3c; }
+.prev-live.warn { color: #c0392b; }
