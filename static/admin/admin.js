@@ -291,6 +291,20 @@
     head.appendChild(h);
     if (coll.description) head.appendChild(el("div", "desc", coll.description));
     if (coll.folder && coll.create !== false) {
+      var search = el("div", "search-box");
+      var si = document.createElement("input");
+      si.type = "text";
+      si.placeholder = "搜索标题或文件名…";
+      search.appendChild(si);
+      head.appendChild(search);
+      si.addEventListener("input", function () {
+        var kw = si.value.trim().toLowerCase();
+        list.querySelectorAll(".entry-row").forEach(function (row) {
+          row.style.display = !kw || row.getAttribute("data-search").indexOf(kw) >= 0 ? "" : "none";
+        });
+      });
+    }
+    if (coll.folder && coll.create !== false) {
       var addBtn = el("button", "btn primary", "＋ 新建");
       addBtn.type = "button";
       addBtn.addEventListener("click", function () { nav("#/new/" + collName); });
@@ -315,6 +329,7 @@
     if (!entries.length) { list.appendChild(el("div", "empty-tip", "暂无条目，点右上角「新建」创建")); return; }
     entries.forEach(function (e) {
       var row = el("div", "entry-row");
+      row.setAttribute("data-search", (entryTitle(e, coll) + " " + e.name).toLowerCase());
       var img = (e.fm && (e.fm.image || e.fm.heroImage || e.fm.logo)) || "";
       if (img) {
         var th = el("img", "thumb");
@@ -679,6 +694,48 @@
     });
   }
 
+  /* 字段分组：长表单按语义分组，常用组默认展开 */
+  function fieldGroupOf(f) {
+    var n = f.name || "", w = f.widget || "string";
+    if (w === "hidden") return "base";
+    if (["title", "description", "date", "weight", "draft", "image", "imageAlt", "eyebrow", "subtitle", "summary", "author", "authorTitle", "category", "application", "location", "projectType", "productType", "capacity", "power", "client", "heroImage"].indexOf(n) >= 0) return "base";
+    if (w === "image" || w === "file") return "media";
+    if (/^(seo|og|canonical|robots)/.test(n) || n === "keywords") return "seo";
+    if (n === "geo" || n === "faq" || n === "factSources" || n === "lastReviewed") return "geo";
+    return "content";
+  }
+
+  function buildGroupedFields(coll, fields, data, container) {
+    if (fields.length <= 8) {
+      buildFields(coll, fields, data, container, null);
+      return;
+    }
+    var groups = [
+      { key: "base", label: "基础信息", open: true },
+      { key: "media", label: "图片", open: true },
+      { key: "content", label: "内容区块", open: true },
+      { key: "seo", label: "SEO 与分享", open: false },
+      { key: "geo", label: "GEO · FAQ · 事实来源", open: false }
+    ];
+    var map = { base: [], media: [], content: [], seo: [], geo: [] };
+    fields.forEach(function (f) { map[fieldGroupOf(f)].push(f); });
+    groups.forEach(function (g) {
+      var items = map[g.key];
+      if (!items.length) return;
+      var card = el("div", "field-card gcard" + (g.open ? "" : " closed"));
+      var gt = el("div", "gtitle");
+      gt.appendChild(el("span", "arrow", "▼"));
+      gt.appendChild(document.createTextNode(g.label + "（" + items.length + "）"));
+      card.appendChild(gt);
+      card.appendChild(el("div", "gbody"));
+      card.querySelector(".gtitle").addEventListener("click", function () {
+        card.classList.toggle("closed");
+      });
+      container.appendChild(card);
+      buildFields(coll, items, data, card.querySelector(".gbody"), null);
+    });
+  }
+
   /* ================= 编辑页 ================= */
 
   function slugify(s) {
@@ -731,7 +788,7 @@
     head.appendChild(el("span", "path", isFileColl ? coll.file : relPath || "（新文件）"));
     head.appendChild(el("span", "sp"));
     if (!isFileColl && !isNew) {
-      var pv = el("a", "btn ghost", "前台预览");
+      var pv = el("a", "btn ghost", "新窗口预览");
       pv.href = previewUrlOf(coll, fileName.replace(/\.md$/i, ""));
       pv.target = "_blank";
       head.appendChild(pv);
@@ -748,6 +805,51 @@
     actions.appendChild(backBtn);
     view.appendChild(actions);
 
+    /* 分屏布局：左表单 + 右实时预览 */
+    var grid = el("div", "edit-grid");
+    var formCol = el("div", "form-col");
+    grid.appendChild(formCol);
+    view.appendChild(grid);
+
+    var curPreviewUrl = null;
+    var curIframe = null;
+    if (isNew) {
+      var tip = el("div", "prev-tip");
+      tip.innerHTML = "📌 新条目保存后会自动生成页面，届时右侧出现实时预览。<br>当前可先编辑左侧表单，编辑完成点「保存」。";
+      grid.appendChild(tip);
+    } else {
+      curPreviewUrl = isFileColl ? "/" : previewUrlOf(coll, fileName.replace(/\.md$/i, ""));
+      var prevCol = el("div", "prev-col");
+      var prevBar = el("div", "prev-bar");
+      prevBar.appendChild(el("b", null, "实时预览"));
+      prevBar.appendChild(el("span", "prev-url", curPreviewUrl));
+      var refBtn = el("button", "btn small", "刷新");
+      refBtn.type = "button";
+      prevBar.appendChild(refBtn);
+      var openLink = el("a", "btn small", "新窗口");
+      openLink.href = curPreviewUrl;
+      openLink.target = "_blank";
+      prevBar.appendChild(openLink);
+      var hideBtn = el("button", "btn small", "收起");
+      hideBtn.type = "button";
+      prevBar.appendChild(hideBtn);
+      prevCol.appendChild(prevBar);
+      curIframe = document.createElement("iframe");
+      curIframe.className = "prev-frame";
+      curIframe.src = curPreviewUrl;
+      prevCol.appendChild(curIframe);
+      refBtn.addEventListener("click", refreshPreview);
+      hideBtn.addEventListener("click", function () {
+        prevCol.classList.add("hide");
+      });
+      grid.appendChild(prevCol);
+    }
+
+    function refreshPreview() {
+      if (!curIframe || !curPreviewUrl) return;
+      curIframe.src = curPreviewUrl + (curPreviewUrl.indexOf("?") >= 0 ? "&" : "?") + "_p=" + Date.now();
+    }
+
     /* 新建：文件名 */
     var slugInput = null;
     if (isNew && !isFileColl) {
@@ -760,13 +862,11 @@
       slugInput.value = slugify(data.title || "");
       f0.appendChild(slugInput);
       card0.appendChild(f0);
-      view.appendChild(card0);
+      formCol.appendChild(card0);
     }
 
-    /* 字段表单 */
-    var card = el("div", "field-card");
-    view.appendChild(card);
-    buildFields(coll, coll.fields || [], data, card, null);
+    /* 字段表单（超过 8 个字段自动分组折叠） */
+    buildGroupedFields(coll, coll.fields || [], data, formCol);
 
     /* 正文（markdown body） */
     var bodyCard = null;
@@ -781,7 +881,7 @@
       bta.addEventListener("input", function () { body = bta.value; });
       bf.appendChild(bta);
       bodyCard.appendChild(bf);
-      view.appendChild(bodyCard);
+      formCol.appendChild(bodyCard);
     }
 
     /* 保存 */
@@ -807,8 +907,12 @@
           await writeText(relPath, joinFM(data, body));
         }
         delete entriesCache[collName];
-        toast("已保存：" + relPath + "（前台几秒后自动更新）");
-        if (isNew && !isFileColl) {
+        toast("已保存：" + relPath + "，正在刷新预览…");
+        // Hugo watch 重建通常在 1 秒内完成，分两次刷新保证拿到新内容
+        if (!isNew || isFileColl) {
+          setTimeout(refreshPreview, 900);
+          setTimeout(refreshPreview, 2600);
+        } else {
           nav("#/e/" + collName + "/" + encodeURIComponent(relPath.split("/").pop()));
         }
       } catch (e) {

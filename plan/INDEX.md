@@ -6,6 +6,12 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-0929-admin-v3_1-split-preview-and-groups.md`
+  - status: `completed`
+  - priority: `P1`
+  - scope: Admin usability increment - split live preview, field grouping, list search.
+  - blockers: None.
+  - verification: node --check OK; live assets updated.
 - plan: `2026-11-17-0910-local-admin-editor-v3.md`
   - status: `completed`
   - priority: `P0`
