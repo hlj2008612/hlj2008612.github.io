@@ -1,89 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="robots" content="noindex" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Door 内容管理后台</title>
-    <style>
-      /* 跳回可视化换图页的浮动按钮：层级极高，Sveltia 渲染后依然可见 */
-      #toVisualFab {
-        position: fixed;
-        left: 18px;
-        bottom: 18px;
-        z-index: 2147483647;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 12px 18px;
-        background: #e0942f;
-        color: #1a1206;
-        font: 700 14px/1 "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
-        text-decoration: none;
-        border-radius: 10px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
-        border: 2px solid #fff2dc;
-      }
-      #toVisualFab:hover { background: #f2b15c; }
-      #toVisualFab:active { transform: translateY(1px); }
-    </style>
-  </head>
-  <body>
-    <!--
-      Sveltia CMS 后台入口。
-      优先加载随包附带的本地脚本（离线可用）；仅当本地脚本加载失败时回退到官方 CDN。
-      脚本会自动读取同目录的 config.yml（内容来自站点 config/contentops/sveltia.yml）。
-      本地编辑方式：用 Edge/Chrome 打开本页 -> Work with Local Repository -> 选择项目根目录。
-    -->
-    <script>
-      function loadLocalFallback() {
-        var s = document.createElement("script");
-        s.src = "https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js";
-        s.onerror = function () {
-          document.body.innerHTML =
-            '<p style="font:16px sans-serif;padding:24px">后台脚本加载失败：请确认已联网，' +
-            '或确认 static/admin/sveltia-cms.js 文件存在。</p>';
-        };
-        document.head.appendChild(s);
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>网站后台 · 本地内容管理</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header id="topbar">
+    <b class="brand">网站后台</b>
+    <span class="state" id="authState">未授权文件夹</span>
+    <span class="sp"></span>
+    <a class="btn ghost" href="/" target="_blank">打开前台</a>
+    <a class="btn ghost" href="/admin/sveltia.html" title="原 Sveltia 后台（备用）">经典后台</a>
+    <button class="btn primary" id="authBtn" type="button">打开项目文件夹</button>
+  </header>
 
-      // 插入“回到可视化换图”浮动按钮。Sveltia 是 SPA，会重建页面内容，
-      // 因此用高 z-index 固定定位，并在多个时机确保按钮存在。
-      function ensureVisualFab() {
-        if (document.getElementById("toVisualFab")) return;
-        var a = document.createElement("a");
-        a.id = "toVisualFab";
-        a.href = "/visual/";
-        a.title = "回到可视化换图页面";
-        a.textContent = "← 可视化换图";
-        (document.body || document.documentElement).appendChild(a);
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", ensureVisualFab);
-      } else {
-        ensureVisualFab();
-      }
-      // Sveltia 渲染可能清空/重建 body：用 MutationObserver 监听，
-      // 只要按钮被移除就立刻重新插入，比定时兜底更可靠。
-      window.addEventListener("load", function () {
-        ensureVisualFab();
-        try {
-          var observer = new MutationObserver(function () {
-            if (!document.getElementById("toVisualFab")) {
-              ensureVisualFab();
-            }
-          });
-          observer.observe(document.body || document.documentElement, {
-            childList: true,
-            subtree: true
-          });
-        } catch (e) {
-          // 观察失败时退回定时兜底
-          setTimeout(ensureVisualFab, 500);
-          setTimeout(ensureVisualFab, 1500);
-        }
-      });
-    </script>
-    <script src="./sveltia-cms.js" onerror="loadLocalFallback()"></script>
-  </body>
+  <div id="layout">
+    <nav id="sidebar">
+      <div class="group" id="navGroups"></div>
+    </nav>
+    <main id="main">
+      <div id="view" class="view-home">
+        <div class="home-card">
+          <h2>欢迎使用本地内容后台</h2>
+          <p>界面与操作方式沿用成熟 CMS 的「集合 → 条目 → 表单」模式，全部改动直接保存到本地项目文件，前台页面会自动热更新。</p>
+          <ol>
+            <li>点击右上角 <b>「打开项目文件夹」</b>，选择项目根目录 <code>idwebsite-door</code>（只需一次，之后自动记住）。</li>
+            <li>左侧选择要编辑的内容集合（产品 / 案例 / 文章 / 图片 / 字体）。</li>
+            <li>编辑后点 <b>保存</b>，几秒后前台自动更新。</li>
+          </ol>
+          <p class="muted">建议使用 Edge 或 Chrome。图片上传会存入 <code>static/uploads/sveltia-content-desk/</code> 对应子目录。</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/admin/js-yaml.min.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
 </html>

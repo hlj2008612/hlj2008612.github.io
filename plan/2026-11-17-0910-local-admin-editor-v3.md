@@ -1,0 +1,23 @@
+# Plan: 2026-11-17-0910-local-admin-editor-v3
+
+- status: completed
+- priority: P0
+- type: feature
+- scope: Replace Sveltia backoffice UX with a self-contained local admin editor ("admin v3") that copies the Sveltia/Decap editor interaction model (collection list -> entry form -> save) while keeping local File System Access persistence.
+- context:
+  - User cannot reliably use Sveltia (browser support wall, local-repo friction, known date/format pitfalls).
+  - Research conclusion: keep Sveltia's field contract (static/admin/config.yml stays the single source of truth) and reuse its UI pattern; swap the engine to the proven edit.js local-write mechanism.
+- changes:
+  - static/admin/index.html: new custom admin shell (sidebar collections, entry list, form editor).
+  - static/admin/admin.js: config-driven form engine (widgets: string/text/markdown/image/file/select/number/list/object/relation/hidden/keyvalue/datetime), YAML front matter round-trip via vendored js-yaml (JSON_SCHEMA), image upload per collection media_folder, new-entry creation, IndexedDB folder authorization (same pattern as edit.js).
+  - static/admin/admin.css: Chinese light-theme UI.
+  - static/admin/sveltia.html: keep original Sveltia loader as fallback entry.
+  - static/admin/js-yaml.min.js: vendored js-yaml 4.1.0.
+- constraints:
+  - No changes to hugo templates or content; editor-only.
+  - config.yml untouched; robots stays /admin disallow.
+  - Keep draft/hidden defaults from config.yml on create (content gating policy preserved).
+- review:
+  - Pending after verification.
+- verification: node --check OK; build clean; /admin/, admin.js, admin.css, sveltia.html all 200 on live server; config.yml parses (7 collections, products 56 fields); YAML round-trip identical on all content files.
+- nextPlans: []

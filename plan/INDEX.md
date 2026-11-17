@@ -6,6 +6,13 @@ This folder records local implementation plans before code, content, layout, ass
 
 ## Active Plans
 
+- plan: `2026-11-17-0910-local-admin-editor-v3.md`
+  - status: `completed`
+  - priority: `P0`
+  - scope: Local admin editor v3 — Sveltia UI pattern + config.yml contract, local File System Access persistence, form engine with 13 widget types, image upload, new-entry creation, Ctrl+S save.
+  - blockers: None.
+  - verification: build clean; YAML round-trip identical on all content files; /admin/ 200 on live server.
+
 - plan: `2026-11-17-0855-seo-geo-sitewide-restructure.md`
   - status: `completed`
   - priority: `P0`
