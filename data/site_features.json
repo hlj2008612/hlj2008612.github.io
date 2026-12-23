@@ -1,0 +1,24 @@
+{
+  "_note": "占位配置：上线前请替换 whatsapp.number 为真实 WhatsApp 号码（纯数字，含国家区号）；语言切换目前为演示占位，接入真实多语言内容后启用。",
+  "whatsapp": {
+    "number": "0000000000000",
+    "message": "Hello, I would like to know more about CHUN HUI doors.",
+    "_placeholder": true
+  },
+  "languageSwitch": {
+    "enabled": true,
+    "options": [
+      { "code": "EN", "label": "EN" },
+      { "code": "ZH", "label": "ZH" }
+    ],
+    "_placeholder": true
+  },
+  "cookie": {
+    "title": "We value your privacy",
+    "body": "We use cookies to enhance your browsing experience and analyze our traffic.",
+    "acceptLabel": "Accept All",
+    "rejectLabel": "Reject All",
+    "policyLabel": "Cookie Policy",
+    "policyUrl": "/support/"
+  }
+}

@@ -9,7 +9,7 @@ sections:
   - id: home-hero
     order: 1
     type: hero
-    name: 首页 Hero
+    name: Home Hero
     eyebrow: ""
     title: Carbon Crystal Door
     body: ""
@@ -72,7 +72,7 @@ sections:
   - id: home-product-categories
     order: 2
     type: category-mosaic
-    name: 产品分类入口区
+    name: Product Categories Section
     eyebrow: ""
     title: Product Categories
     body: ""
@@ -173,7 +173,7 @@ sections:
       submitLabel: Submit
       privacyNote: ""
     factsNeedVerification:
-      - 分类名称来自参考图，若用于碳晶门站点，可替换为 Carbon Crystal Doors、Interior Doors、Engineering Doors、Custom Doors 等真实分类
+      - Category names come from reference images; for a carbon crystal door site, replace with real categories such as Carbon Crystal Doors, Interior Doors, Engineering Doors, Custom Doors
     layout:
       fullBleed: false
       containerWidth: 1500
@@ -221,7 +221,7 @@ sections:
   - id: home-feature-icons
     order: 3
     type: icon-strip
-    name: 产品卖点图标条
+    name: Product Highlights Icon Strip
     eyebrow: ""
     title: Key Advantages
     body: ""
@@ -316,7 +316,7 @@ sections:
       submitLabel: Submit
       privacyNote: ""
     factsNeedVerification:
-      - 卖点文字来自参考页面地板品类，碳晶门正式站点需替换为防潮、防变形、静音、环保、易清洁、支持定制等
+      - Highlight copy comes from the flooring category of the reference page; replace with real carbon crystal door benefits such as moisture resistance, warp resistance, sound insulation, eco-friendliness, easy cleaning and customization
     layout:
       fullBleed: false
       containerWidth: 1500
@@ -352,7 +352,7 @@ sections:
   - id: home-product-features
     order: 4
     type: feature-showcase
-    name: Product Features 产品特性区
+    name: Product Features Section
     eyebrow: ""
     title: Product Features
     body: Showcase product structure, pattern design, material performance and application details through premium catalog-style visual boards.
@@ -442,7 +442,7 @@ sections:
   - id: home-finish-decor
     order: 5
     type: finish-decor
-    name: Finish Decor 饰面展示区
+    name: Finish Decor Section
     eyebrow: ""
     title: Finish Decor
     body: A refined showcase of wood grains, stone textures, dark tones and soft neutral finishes for premium home decoration.
@@ -525,7 +525,7 @@ sections:
   - id: home-custom-requirements
     order: 6
     type: inquiry-form-split
-    name: 定制需求表单区
+    name: Custom Requirements Form Section
     eyebrow: ""
     title: Describe Your Customized Requirements
     body: Tell us your project needs. We provide customized sizes, finishes, technical support and professional quotation for global customers.
@@ -611,7 +611,7 @@ sections:
   - id: home-company-factory
     order: 7
     type: company-factory
-    name: 公司简介与工厂实力区
+    name: Company Profile & Factory Section
     eyebrow: ""
     title: Company Profile
     body: A professional manufacturer focused on premium home material solutions, with modern production facilities, experienced teams and global project service capability.
@@ -655,7 +655,7 @@ sections:
       submitLabel: Submit
       privacyNote: ""
     factsNeedVerification:
-      - 70+、800 等数据来自参考图视觉示例，正式上线前需替换为真实企业数据
+      - Figures like 70+ and 800 are visual examples from reference images; replace with real company data before launch
     layout:
       fullBleed: true
       containerWidth: 1500
@@ -693,7 +693,7 @@ sections:
   - id: home-scenario-application
     order: 8
     type: scenario-application
-    name: 应用场景区
+    name: Application Scenarios Section
     eyebrow: ""
     title: Scenario Application
     body: ""
@@ -769,7 +769,7 @@ sections:
   - id: home-new-product-launch
     order: 9
     type: new-product-launch
-    name: 新品发布区
+    name: New Product Launch Section
     eyebrow: ""
     title: New Product Launch
     body: Explore our latest material colors and product textures designed for modern interiors.
@@ -858,7 +858,7 @@ sections:
       submitLabel: Submit
       privacyNote: ""
     factsNeedVerification:
-      - 产品型号为参考图示例，正式上线前需替换为真实产品编号
+      - Product model numbers are reference examples; replace with real product codes before launch
     layout:
       fullBleed: false
       containerWidth: 1500
@@ -899,7 +899,7 @@ sections:
   - id: home-news-display
     order: 10
     type: news-display
-    name: 新闻展示区
+    name: News Section
     eyebrow: ""
     title: News Display
     body: ""
@@ -967,7 +967,7 @@ sections:
       submitLabel: Submit
       privacyNote: ""
     factsNeedVerification:
-      - 新闻标题与日期为参考图占位内容，正式上线前需替换为真实文章
+      - News titles and dates are placeholder content from reference images; replace with real articles before launch
     layout:
       fullBleed: true
       containerWidth: 1500
@@ -1007,7 +1007,7 @@ sections:
   - id: home-environmental-protection
     order: 11
     type: dark-feature-band
-    name: 环保优势区
+    name: Eco-Friendly Features Section
     eyebrow: ""
     title: Environmental Protection
     body: ""
@@ -1073,7 +1073,7 @@ sections:
       submitLabel: Submit
       privacyNote: ""
     factsNeedVerification:
-      - 环保、低碳、防水防潮等性能需根据真实检测报告确认
+      - Environmental, low-carbon and waterproof performance claims must be confirmed against real test reports
     layout:
       fullBleed: true
       containerWidth: 1500

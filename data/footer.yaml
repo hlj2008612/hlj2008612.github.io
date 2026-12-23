@@ -1,62 +1,51 @@
-brandName: Carbon Crystal Door
-brandIntro: Carbon Crystal Door design JSON preview. Brand, product, contact, certification, and project facts require source approval before production use.
+brandName: CHUN HUI Doors
+brandNameEn: CHUN HUI
+brandIntro: CHUN HUI specializes in carbon crystal interior doors, hidden frame doors and whole-house custom door systems, delivering quality, design-driven door solutions for residential, hotel and commercial spaces.
+brandIntroEn: CHUN HUI crafts carbon crystal interior doors, hidden-frame doors and custom door systems for residential, hospitality and commercial spaces.
 columns:
   - title: Products
+    titleEn: Products
     body: ""
     links:
-      - carbon crystal Door
-      - interior Door
-      - composite Door
-      - Wall Panel
-      - Accessories
-      - decorative door systems
-      - Custom Service
-  - title: Navigation
+      - label: Carbon Crystal Doors
+        url: /products/
+      - label: Interior Doors
+        url: /products/
+      - label: Hidden Frame Doors
+        url: /products/
+      - label: Wall Panel Doors
+        url: /products/
+      - label: Door Accessories
+        url: /products/
+      - label: Custom Solutions
+        url: /contact/
+  - title: Quick Links
+    titleEn: Navigate
     body: ""
     links:
-      - Home
-      - Products
-      - About Us
-      - News
-      - Contact Us
-      - Technical Support
+      - label: Home
+        url: /
+      - label: Products
+        url: /products/
+      - label: Case Studies
+        url: /case-studies/
+      - label: About Us
+        url: /about/
+      - label: News
+        url: /articles/
+      - label: Support
+        url: /support/
   - title: Contact Us
-    body: ""
+    titleEn: Contact
+    body: Send us your project requirements and we will get back to you shortly.
     links:
-      - Phone
-      - Email
-      - Address
-  - title: Get in touch
-    body: Send us your requirements and our team will respond soon.
-    links: []
-copyright: Copyright notice pending approval.
-media:
-  - type: map
-    src: /images/common/footer-map.jpg
-    alt: Company location map
-    ratio: 16:9
-    exists: false
-    fallbackSrc: /images/demo/1600-900.png
-    displaySrc: /images/demo/1600-900.png
-    usesDefaultImage: true
-    name: Company location map
-    label: Company location map
-  - type: social-icons
-    items:
-      - Facebook
-      - LinkedIn
-      - YouTube
-      - Instagram
-      - Pinterest
-    src: ""
-    exists: false
-    fallbackSrc: ""
-    displaySrc: ""
-    usesDefaultImage: false
-    alt: social-icons
-    name: social-icons
-    label: social-icons
-    ratio: 4:3
-factsNeedVerification:
-  - Footer 产品链接与联系方式来自参考图结构，正式上线前需替换为真实碳晶门资料
-cssVars: "--footer-bg: #252525; --footer-link: #C8C8C8; --footer-link-hover: #D99A22;"
+      - label: Online Inquiry
+        url: /contact/
+      - label: Get a Quote
+        url: /contact/
+      - label: Technical Support
+        url: /support/
+      - label: chh.mr.deng@gmail.com
+        url: "mailto:chh.mr.deng@gmail.com"
+copyright: © 2026 CHUN HUI Doors. All rights reserved.
+cssVars: "--footer-bg: #1F2421; --footer-link: #C8CCC9; --footer-link-hover: #D4A15A;"

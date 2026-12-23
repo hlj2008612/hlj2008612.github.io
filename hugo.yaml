@@ -1,10 +1,14 @@
-baseURL: "https://door.example.invalid/"
-locale: "en-US"
-title: "Carbon Crystal Door"
+baseURL: "https://chdoor.ccwu.cc/"
+locale: "zh-CN"
+title: "CHUN HUI Doors"
 enableRobotsTXT: true
 disableKinds:
   - taxonomy
   - term
 
+services:
+  googleAnalytics:
+    id: "G-MZGTJTMZKL"
+
 params:
-  description: "Explore Carbon Crystal Door interior doors - product lines, materials, finishes, applications, case studies, and sourcing resources for residential and commercial projects."
+  description: "CHUN HUI offers carbon crystal interior doors, hidden frame doors and whole-house custom door systems for residential, hotel and commercial spaces."

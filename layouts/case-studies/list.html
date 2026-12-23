@@ -3,7 +3,7 @@
 {{- $markdownCaseItems := partial "_markdown-list-items.html" (dict "Page" . "kind" "case" "includeDrafts" $includePreviewDrafts) -}}
 {{- $itemOverrides := dict -}}
 {{- if gt (len $markdownCaseItems) 0 -}}
-  {{- $itemOverrides = dict "case-grid" $markdownCaseItems "featured-cases" (first 2 $markdownCaseItems) -}}
+  {{- $itemOverrides = dict "case-grid" $markdownCaseItems "featured-cases" (first 3 $markdownCaseItems) -}}
 {{- end -}}
 {{ partial "page-modules.html" (dict "pageType" "case-list" "Page" . "itemOverrides" $itemOverrides) }}
 {{ end }}

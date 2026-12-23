@@ -18,7 +18,7 @@
 {{- else if and $rawHeroImage (fileExists (printf "static%s" $rawHeroImage)) -}}
   {{- $heroImage = $rawHeroImage -}}
 {{- end -}}
-{{- if not $heroImage -}}{{- $heroImage = "/images/demo/2800-960.png" -}}{{- end -}}
+{{- if not $heroImage -}}{{- $heroImage = "/images/optimized/demo-wide.jpg" -}}{{- end -}}
 
 {{- $facts := .Params.projectFacts | default (slice) -}}
 {{- if eq (len $facts) 0 -}}
@@ -67,9 +67,9 @@
 {{- end -}}
 {{- if eq (len $galleryImages) 0 -}}
   {{- $galleryImages = slice
-    (dict "src" "/images/demo/1600-900.png" "alt" "Case living room visual")
+    (dict "src" "/images/optimized/demo-16x9a.jpg" "alt" "Case living room visual")
     (dict "src" "/images/products/aurora-walnut-overview.jpg" "alt" "Case bedroom visual")
-    (dict "src" "/images/demo/1200-900.png" "alt" "Case corridor visual")
+    (dict "src" "/images/optimized/demo-4x3.jpg" "alt" "Case corridor visual")
     (dict "src" "/images/products/aurora-walnut-thumb-room.jpg" "alt" "Case study room visual")
     (dict "src" "/images/products/aurora-walnut-thumb-bedroom.jpg" "alt" "Case bedroom detail visual")
   -}}
@@ -185,7 +185,26 @@
     </section>
   {{ end }}
 
-  {{- /* SEO/GEO：可见 FAQ + 相关案例内链 + 结构化数据 */ -}}
+  <style>
+    .door-case-cta{background:#123B2C;color:#F6F3EB;padding:64px 0;}
+    .door-case-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;}
+    .door-case-cta h2{margin:0 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15;}
+    .door-case-cta p{margin:0;max-width:680px;color:rgba(246,243,235,.78);line-height:1.7;}
+    .door-case-cta .button{flex:0 0 auto;background:#F6F3EB;color:#123B2C;border-color:#F6F3EB;}
+    @media(max-width:760px){.door-case-cta-inner{align-items:flex-start;flex-direction:column;}.door-case-cta{padding:48px 0;}}
+  </style>
+  <section class="door-case-cta" aria-labelledby="case-inquiry-heading">
+    <div class="door-case-container door-case-cta-inner">
+      <div>
+        <p class="door-case-kicker">START A SIMILAR PROJECT</p>
+        <h2 id="case-inquiry-heading">Discuss Your Project With Us</h2>
+        <p>Share your project type, preferred door styles, dimensions, and finishes. Our team will help you explore suitable options and prepare a quotation.</p>
+      </div>
+      <a class="button" href="/contact/#contact-form-section">Contact Our Team</a>
+    </div>
+  </section>
+
+  {{- /* SEO/GEO: visible FAQ + related case links + structured data */ -}}
   {{ partial "faq.html" . }}
   {{- $relatedCases := first 3 (where (where site.RegularPages "Section" "case-studies") "Permalink" "!=" .Permalink) -}}
   {{- if gt (len $relatedCases) 0 -}}

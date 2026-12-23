@@ -65,6 +65,7 @@ docs/
 geo/
 
 # Large source/design/temp files
+generated-images/
 *.zip
 *.tar
 *.tar.gz

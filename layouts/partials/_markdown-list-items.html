@@ -44,7 +44,12 @@
       "tags" $tags
       "topics" $tags
       "category" $category
-      "application" $category
+      "application" (.Params.application | default $category)
+      "style" (.Params.style | default .Params.series | default "")
+      "series" (.Params.series | default .Params.style | default "")
+      "color" (.Params.color | default "")
+      "opening" (.Params.opening | default .Params.openingType | default "")
+      "finish" (.Params.finish | default "")
       "projectType" (.Params.projectType | default "")
       "productType" (.Params.productType | default "")
       "specifications" (.Params.specifications | default .Params.specs | default (slice))

@@ -127,13 +127,13 @@ gatePolicy:
 pages:
   home:
     type: home
-    title: 首页
+    title: Home
     route: /
     sections:
       - id: home-hero
         order: 1
         type: hero
-        name: 首页 Hero
+        name: Home Hero
         eyebrow: ""
         title: Carbon Crystal Door
         body: ""
@@ -196,7 +196,7 @@ pages:
       - id: home-product-categories
         order: 2
         type: category-mosaic
-        name: 产品分类入口区
+        name: Product Categories Section
         eyebrow: ""
         title: Product Categories
         body: ""
@@ -297,7 +297,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 分类名称来自参考图，若用于碳晶门站点，可替换为 Carbon Crystal Doors、Interior Doors、Engineering Doors、Custom Doors 等真实分类
+          - Category names come from reference images; for a carbon crystal door site, replace with real categories such as Carbon Crystal Doors, Interior Doors, Engineering Doors, Custom Doors
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -345,7 +345,7 @@ pages:
       - id: home-feature-icons
         order: 3
         type: icon-strip
-        name: 产品卖点图标条
+        name: Product Highlights Icon Strip
         eyebrow: ""
         title: Key Advantages
         body: ""
@@ -440,7 +440,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 卖点文字来自参考页面地板品类，碳晶门正式站点需替换为防潮、防变形、静音、环保、易清洁、支持定制等
+          - Highlight copy comes from the flooring category of the reference page; replace with real carbon crystal door benefits such as moisture resistance, warp resistance, sound insulation, eco-friendliness, easy cleaning and customization
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -476,7 +476,7 @@ pages:
       - id: home-product-features
         order: 4
         type: feature-showcase
-        name: Product Features 产品特性区
+        name: Product Features Section
         eyebrow: ""
         title: Product Features
         body: Showcase product structure, pattern design, material performance and application details through premium catalog-style visual boards.
@@ -566,7 +566,7 @@ pages:
       - id: home-finish-decor
         order: 5
         type: finish-decor
-        name: Finish Decor 饰面展示区
+        name: Finish Decor Section
         eyebrow: ""
         title: Finish Decor
         body: A refined showcase of wood grains, stone textures, dark tones and soft neutral finishes for premium home decoration.
@@ -649,7 +649,7 @@ pages:
       - id: home-custom-requirements
         order: 6
         type: inquiry-form-split
-        name: 定制需求表单区
+        name: Custom Requirements Form Section
         eyebrow: ""
         title: Describe Your Customized Requirements
         body: Tell us your project needs. We provide customized sizes, finishes, technical support and professional quotation for global customers.
@@ -735,7 +735,7 @@ pages:
       - id: home-company-factory
         order: 7
         type: company-factory
-        name: 公司简介与工厂实力区
+        name: Company Profile & Factory Section
         eyebrow: ""
         title: Company Profile
         body: A professional manufacturer focused on premium home material solutions, with modern production facilities, experienced teams and global project service capability.
@@ -779,7 +779,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 70+、800 等数据来自参考图视觉示例，正式上线前需替换为真实企业数据
+          - Figures like 70+ and 800 are visual examples from reference images; replace with real company data before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -817,7 +817,7 @@ pages:
       - id: home-scenario-application
         order: 8
         type: scenario-application
-        name: 应用场景区
+        name: Application Scenarios Section
         eyebrow: ""
         title: Scenario Application
         body: ""
@@ -893,7 +893,7 @@ pages:
       - id: home-new-product-launch
         order: 9
         type: new-product-launch
-        name: 新品发布区
+        name: New Product Launch Section
         eyebrow: ""
         title: New Product Launch
         body: Explore our latest material colors and product textures designed for modern interiors.
@@ -982,7 +982,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 产品型号为参考图示例，正式上线前需替换为真实产品编号
+          - Product model numbers are reference examples; replace with real product codes before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -1023,7 +1023,7 @@ pages:
       - id: home-news-display
         order: 10
         type: news-display
-        name: 新闻展示区
+        name: News Section
         eyebrow: ""
         title: News Display
         body: ""
@@ -1091,7 +1091,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 新闻标题与日期为参考图占位内容，正式上线前需替换为真实文章
+          - News titles and dates are placeholder content from reference images; replace with real articles before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -1131,7 +1131,7 @@ pages:
       - id: home-environmental-protection
         order: 11
         type: dark-feature-band
-        name: 环保优势区
+        name: Eco-Friendly Features Section
         eyebrow: ""
         title: Environmental Protection
         body: ""
@@ -1197,7 +1197,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 环保、低碳、防水防潮等性能需根据真实检测报告确认
+          - Environmental, low-carbon and waterproof performance claims must be confirmed against real test reports
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -1269,13 +1269,13 @@ pages:
       sourceSectionCount: 11
   case-list:
     type: case-list
-    title: 案例列表
+    title: Case Studies
     route: /case-studies/
     sections:
       - id: case-list-hero
         order: 1
         type: hero
-        name: 案例列表 Hero
+        name: Case Studies Hero
         eyebrow: ""
         title: Case Studies
         body: Discover how our carbon crystal doors enhance residential and commercial spaces.
@@ -1338,7 +1338,7 @@ pages:
       - id: case-category-filter
         order: 2
         type: filter-tabs
-        name: 案例分类筛选区
+        name: Case Category Filter Section
         eyebrow: ""
         title: Filter Tabs
         body: ""
@@ -1425,7 +1425,7 @@ pages:
       - id: case-grid
         order: 3
         type: card-grid
-        name: 案例列表网格区
+        name: Case Grid Section
         eyebrow: ""
         title: Card Grid
         body: ""
@@ -1597,7 +1597,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 案例名称、地点和项目类型为 UI 示例内容，正式上线前需要替换为真实项目资料
+          - Case names, locations and project types are UI sample content; replace with real project data before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -1643,7 +1643,7 @@ pages:
       - id: featured-cases
         order: 4
         type: featured-showcase
-        name: 精选案例横向展示区
+        name: Featured Cases Showcase Section
         eyebrow: FEATURED PROJECT
         title: Featured Showcase
         body: ""
@@ -1705,7 +1705,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 精选案例为示例内容，需替换为真实项目案例
+          - Featured cases are sample content; replace with real project cases
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -1743,7 +1743,7 @@ pages:
       - id: case-strengths
         order: 5
         type: feature-cards
-        name: 案例优势说明区
+        name: Project Strengths Section
         eyebrow: WHY PARTNER WITH US
         title: Case Study Strengths
         body: ""
@@ -1847,7 +1847,7 @@ pages:
       - id: case-list-cta
         order: 6
         type: cta
-        name: CTA 询盘区
+        name: CTA Inquiry Section
         eyebrow: LET'S BUILD TOGETHER
         title: Start Your Door Project With Us
         body: From concept to completion, we provide customized door solutions, engineering coordination, and sample communication to support your project every step of the way.
@@ -1934,13 +1934,13 @@ pages:
       sourceSectionCount: 6
   case-detail:
     type: case-detail
-    title: 案例详情
+    title: Case Details
     route: /case-studies/<slug>/
     sections:
       - id: case-detail-hero
         order: 1
         type: hero
-        name: 案例详情 Hero
+        name: Case Detail Hero
         eyebrow: ""
         title: Modern Villa Interior Door Project
         body: Shenzhen, China / Residential Villa / Interior Door Solution
@@ -1967,7 +1967,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 案例标题、地点、项目类型为 UI 示例内容，正式上线前需替换为真实项目资料
+          - Case title, location and project type are UI sample content; replace with real project data before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -2004,7 +2004,7 @@ pages:
       - id: project-overview
         order: 2
         type: overview-info-card
-        name: 项目概览区
+        name: Project Overview Section
         eyebrow: ""
         title: Project Overview
         body: This modern villa project is located in Shenzhen, designed for a family who value natural materials, refined aesthetics, and a quiet, comfortable living environment. The design team required interior doors that combine minimal elegance with high performance—delivering privacy, durability, and a warm, cohesive look across multiple spaces. Carbon Crystal Door provided a full-scope solution including product selection, custom finishes, precise sizing, and fast delivery to ensure perfect execution.
@@ -2021,7 +2021,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 项目简介、数量、地点和应用区域为 UI 示例内容，正式上线前需替换为真实项目信息
+          - Project intro, quantities, locations and application areas are UI sample content; replace with real project info before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -2057,7 +2057,7 @@ pages:
       - id: case-result-collage
         order: 3
         type: image-collage
-        name: 项目效果大图区
+        name: Project Hero Image Section
         eyebrow: ""
         title: Image Collage
         body: ""
@@ -2186,7 +2186,7 @@ pages:
       - id: case-solution
         order: 4
         type: solution-dark-band
-        name: 解决方案说明区
+        name: Solution Section
         eyebrow: ""
         title: Our Solution
         body: Understanding the client’s needs for natural aesthetics, high performance, and long-term durability, we created a tailored door solution that blends advanced materials with refined craftsmanship.
@@ -2268,7 +2268,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 隔音、防潮、防变形等性能需根据真实检测报告确认
+          - Acoustic, moisture and warp resistance claims must be confirmed against real test reports
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -2305,7 +2305,7 @@ pages:
       - id: products-used
         order: 5
         type: used-products
-        name: 使用产品区
+        name: Products Used Section
         eyebrow: ""
         title: Products Used in This Project
         body: ""
@@ -2386,7 +2386,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 产品型号、名称和工艺为 UI 示例内容，正式上线前需替换为真实产品资料
+          - Product model, name and craftsmanship are UI sample content; replace with real product data before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -2426,7 +2426,7 @@ pages:
       - id: project-highlights
         order: 6
         type: highlight-cards
-        name: 项目亮点区
+        name: Project Highlights Section
         eyebrow: ""
         title: Project Highlights
         body: ""
@@ -2543,7 +2543,7 @@ pages:
       - id: project-gallery
         order: 7
         type: gallery-grid
-        name: 项目图库区
+        name: Project Gallery Section
         eyebrow: ""
         title: Project Gallery
         body: ""
@@ -2724,7 +2724,7 @@ pages:
       - id: related-cases
         order: 8
         type: related-cases
-        name: 相关案例推荐
+        name: Related Cases Section
         eyebrow: ""
         title: Related Case Studies
         body: ""
@@ -2798,7 +2798,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 相关案例为示例内容，正式上线前需替换为真实案例
+          - Related cases are sample content; replace with real cases before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -2837,7 +2837,7 @@ pages:
       - id: case-detail-cta
         order: 9
         type: cta-form
-        name: CTA 询盘区
+        name: CTA Inquiry Section
         eyebrow: ""
         title: Looking for a Similar Door Solution?
         body: We help architects, designers, and developers bring vision to life with high-quality, customizable door solutions and professional support.
@@ -2957,13 +2957,13 @@ pages:
       sourceSectionCount: 9
   product-list:
     type: product-list
-    title: 产品列表
+    title: Products List
     route: /products/
     sections:
       - id: product-list-hero
         order: 1
         type: hero
-        name: 产品列表 Hero
+        name: Product List Hero
         eyebrow: ""
         title: Door Collections
         body: Explore premium carbon crystal doors for residential and commercial interiors.
@@ -3026,7 +3026,7 @@ pages:
       - id: product-series-entry
         order: 2
         type: category-cards
-        name: 产品系列入口区
+        name: Product Series Entry Section
         eyebrow: ""
         title: Category Cards
         body: ""
@@ -3174,7 +3174,7 @@ pages:
       - id: product-filter-bar
         order: 3
         type: filter-bar
-        name: 筛选分类区
+        name: Filter Categories Section
         eyebrow: ""
         title: Filter Bar
         body: ""
@@ -3239,7 +3239,7 @@ pages:
       - id: product-grid
         order: 4
         type: product-grid
-        name: 产品网格列表区
+        name: Product Grid Section
         eyebrow: ""
         title: Product Grid
         body: ""
@@ -3464,8 +3464,8 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 产品名称、系列标签和图片路径为 UI 示例内容，正式上线前需要替换为真实产品资料
-          - 产品卡片不展示价格，不出现 Add to Cart
+          - Product names, series labels and image paths are UI sample content; replace with real product data before launch
+          - Product cards show no prices and no Add to Cart button
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -3511,7 +3511,7 @@ pages:
       - id: material-craftsmanship
         order: 5
         type: material-showcase
-        name: 材质与工艺说明区
+        name: Materials & Craftsmanship Section
         eyebrow: MATERIAL & CRAFTSMANSHIP
         title: Premium Materials. Refined Details.
         body: Engineered with advanced carbon crystal technology for long-lasting beauty and outstanding performance.
@@ -3605,7 +3605,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 具体性能参数需根据真实检测报告确认
+          - Specific performance parameters must be confirmed against real test reports
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -3646,7 +3646,7 @@ pages:
       - id: application-spaces
         order: 6
         type: application-grid
-        name: 应用空间推荐区
+        name: Application Spaces Section
         eyebrow: APPLICATION SPACES
         title: Designed For Every Space
         body: ""
@@ -3788,7 +3788,7 @@ pages:
       - id: custom-process
         order: 7
         type: process-steps
-        name: 定制流程说明区
+        name: Customization Process Section
         eyebrow: CUSTOM PROCESS
         title: From Concept To Completion
         body: ""
@@ -3905,7 +3905,7 @@ pages:
       - id: product-inquiry-cta
         order: 8
         type: cta-form
-        name: 定制询盘 CTA 表单区
+        name: Custom Inquiry CTA Form Section
         eyebrow: LET'S WORK TOGETHER
         title: Describe Your Customized Requirements
         body: ""
@@ -4028,13 +4028,13 @@ pages:
       sourceSectionCount: 8
   product-detail:
     type: product-detail
-    title: 产品详情
+    title: Product Details
     route: /products/<slug>/
     sections:
       - id: product-detail-hero
         order: 1
         type: product-hero
-        name: 产品主展示区
+        name: Product Main Showcase Section
         eyebrow: ""
         title: Aurora Walnut Carbon Crystal Door
         body: Aurora Walnut Carbon Crystal Door combines natural wood aesthetics with advanced carbon crystal technology, delivering exceptional stability, moisture resistance and refined modern elegance for premium interior spaces.
@@ -4086,7 +4086,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 产品名称、卖点和图片为示例内容，正式上线前需替换为真实产品资料
+          - Product names, highlights and images are sample content; replace with real product data before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -4128,7 +4128,7 @@ pages:
       - id: product-core-benefits
         order: 2
         type: icon-benefits
-        name: 核心卖点图区
+        name: Key Selling Points Section
         eyebrow: ""
         title: Icon Benefits
         body: ""
@@ -4223,7 +4223,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 环保、隔音、防潮等性能需根据真实检测报告确认
+          - Environmental, acoustic and moisture performance claims must be confirmed against real test reports
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -4259,7 +4259,7 @@ pages:
       - id: product-overview
         order: 3
         type: split-overview
-        name: 产品概览区
+        name: Product Overview Section
         eyebrow: ""
         title: Product Overview
         body: Aurora series embodies the perfect balance between nature and innovation. The carbon crystal surface faithfully reproduces the texture of natural walnut, while the internal engineering structure ensures long-term stability and performance. Designed for high-end residences, hotels, offices and commercial projects, Aurora Walnut Door delivers a refined, minimalist aesthetic with outstanding durability.
@@ -4322,7 +4322,7 @@ pages:
       - id: product-specifications-finishes
         order: 4
         type: specs-finishes
-        name: 参数规格与颜色饰面区
+        name: Specifications & Finishes Section
         eyebrow: ""
         title: Specs Finishes
         body: ""
@@ -4357,7 +4357,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 参数规格为 UI 示例，正式上线前需以真实产品规格为准
+          - Specifications are UI samples; real product specs take precedence before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -4399,7 +4399,7 @@ pages:
       - id: product-features
         order: 5
         type: feature-cards
-        name: 产品特性区
+        name: Product Features Section
         eyebrow: ""
         title: Product Features
         body: ""
@@ -4493,7 +4493,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 防火、防水、隔音等性能需根据真实检测报告确认
+          - Fire, water and acoustic performance claims must be confirmed against real test reports
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -4534,7 +4534,7 @@ pages:
       - id: application-scenes
         order: 6
         type: application-scenes
-        name: 应用场景区
+        name: Application Scenarios Section
         eyebrow: ""
         title: Application Scenes
         body: ""
@@ -4663,7 +4663,7 @@ pages:
       - id: product-detail-gallery
         order: 7
         type: detail-gallery
-        name: 产品细节大图区
+        name: Product Detail Gallery Section
         eyebrow: ""
         title: Product Details
         body: ""
@@ -4779,7 +4779,7 @@ pages:
       - id: related-products
         order: 8
         type: related-products
-        name: 相关产品推荐区
+        name: Related Products Section
         eyebrow: ""
         title: Related Products
         body: ""
@@ -4863,7 +4863,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 相关产品为示例内容，正式上线前需替换为真实产品
+          - Related products are sample content; replace with real products before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -4903,7 +4903,7 @@ pages:
       - id: why-choose-us
         order: 9
         type: why-choose
-        name: 为什么选择我们区
+        name: Why Choose Us Section
         eyebrow: ""
         title: Why Choose Carbon Crystal Door
         body: ""
@@ -4984,7 +4984,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 工厂实力、产能、交付能力和质检体系需根据企业真实资料确认
+          - Factory strength, capacity, delivery capability and QC system must be confirmed against real company data
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -5024,7 +5024,7 @@ pages:
       - id: product-detail-cta
         order: 10
         type: cta-form
-        name: CTA 询盘区
+        name: CTA Inquiry Section
         eyebrow: ""
         title: Looking for the Right Door for Your Project?
         body: Tell us your requirements and our team will provide a tailored solution and professional quotation.
@@ -5149,13 +5149,13 @@ pages:
       sourceSectionCount: 10
   about:
     type: about
-    title: 关于我们
+    title: About Us
     route: /about/
     sections:
       - id: about-hero
         order: 1
         type: hero
-        name: 关于我们 Hero
+        name: About Hero
         eyebrow: ""
         title: About Us
         body: A trusted carbon crystal door manufacturer dedicated to premium quality and customized solutions.
@@ -5218,7 +5218,7 @@ pages:
       - id: brand-introduction
         order: 2
         type: split-introduction
-        name: 品牌简介区
+        name: Brand Intro Section
         eyebrow: BRAND INTRODUCTION
         title: Professional Manufacturer, Trusted Worldwide
         body: Carbon Crystal Door is a leading manufacturer specializing in carbon crystal doors, delivering high-quality products and customized solutions for global partners in residential, commercial and project markets.
@@ -5248,7 +5248,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 年限、出口经验、生产线能力为示例信息，正式上线前需以真实企业资料为准
+          - Years, export experience and production line capacity are sample info; real company data takes precedence before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -5285,7 +5285,7 @@ pages:
       - id: brand-story-values
         order: 3
         type: timeline-values
-        name: 企业故事与价值理念区
+        name: Company Story & Values Section
         eyebrow: OUR STORY & VALUES
         title: From Craftsmanship to Global Trust
         body: ""
@@ -5314,7 +5314,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 发展历程年份与事件为示例内容，正式上线前需替换为真实企业发展资料
+          - Milestone years and events are sample content; replace with real company history before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -5356,7 +5356,7 @@ pages:
       - id: factory-equipment
         order: 4
         type: factory-gallery-stats
-        name: 工厂与设备区
+        name: Factory & Equipment Section
         eyebrow: FACTORY & EQUIPMENT
         title: Advanced Manufacturing Reliable Quality
         body: We own a modern production base equipped with advanced machinery and strict management systems to ensure consistent quality and on-time delivery.
@@ -5393,7 +5393,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 工厂面积、年限、员工数量、服务国家数量为示例数据，正式上线前需替换为真实数据
+          - Factory area, years, headcount and countries served are sample data; replace with real data before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -5434,7 +5434,7 @@ pages:
       - id: core-advantages
         order: 5
         type: advantage-cards
-        name: 核心优势区
+        name: Key Advantages Section
         eyebrow: CORE ADVANTAGES
         title: Why Choose Carbon Crystal Door
         body: ""
@@ -5564,7 +5564,7 @@ pages:
       - id: certifications
         order: 6
         type: certifications
-        name: 资质认证区
+        name: Certifications Section
         eyebrow: CERTIFICATIONS
         title: Certified Quality, Assured Trust
         body: Our products comply with international standards and are widely recognized by customers globally.
@@ -5596,7 +5596,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 证书名称与认证标识为 UI 示例，正式上线前必须替换为真实证书与检测报告
+          - Certificate names and marks are UI samples; must be replaced with real certificates and test reports before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -5636,7 +5636,7 @@ pages:
       - id: team-service
         order: 7
         type: team-service-cards
-        name: 团队与服务区
+        name: Team & Service Section
         eyebrow: OUR TEAM & SERVICE
         title: Professional Team, Dedicated Support
         body: ""
@@ -5752,7 +5752,7 @@ pages:
       - id: global-market
         order: 8
         type: global-market
-        name: 全球市场区
+        name: Global Markets Section
         eyebrow: GLOBAL MARKET
         title: Serving Global Partners
         body: Our products are exported to more than 40 countries and regions across Europe, North America, South America, Middle East, Africa and Asia Pacific.
@@ -5819,7 +5819,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 出口国家数量和区域描述为示例内容，正式上线前需替换为真实市场数据
+          - Export country counts and region descriptions are sample content; replace with real market data before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -5856,7 +5856,7 @@ pages:
       - id: about-cta
         order: 9
         type: cta-form
-        name: CTA 询盘区
+        name: CTA Inquiry Section
         eyebrow: ""
         title: Build Your Door Business With Us
         body: We are ready to support your business growth with premium products, customized solutions and reliable service.
@@ -5983,13 +5983,13 @@ pages:
       sourceSectionCount: 9
   contact:
     type: contact
-    title: 联系我们
+    title: Contact Us
     route: /contact/
     sections:
       - id: contact-hero
         order: 1
         type: hero
-        name: 联系我们 Hero
+        name: Contact Hero
         eyebrow: ""
         title: Contact Us
         body: Get in touch for product consultation, customization, project cooperation, and quotations.
@@ -6052,7 +6052,7 @@ pages:
       - id: contact-info-cards
         order: 2
         type: contact-info-cards
-        name: 联系方式区
+        name: Contact Info Section
         eyebrow: ""
         title: Contact Info Cards
         body: ""
@@ -6139,7 +6139,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 地址、邮箱、电话、WhatsApp、工作时间为占位示例，正式上线前需要替换为真实信息
+          - Address, email, phone, WhatsApp and business hours are placeholders; replace with real info before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -6175,7 +6175,7 @@ pages:
       - id: contact-form-section
         order: 3
         type: contact-form-split
-        name: 联系表单区
+        name: Contact Form Section
         eyebrow: ""
         title: Send Us a Message
         body: We will respond to your inquiry within 24 hours.
@@ -6240,7 +6240,7 @@ pages:
           submitLabel: SUBMIT INQUIRY
           privacyNote: ""
         factsNeedVerification:
-          - 70+ countries 为示例文案，正式上线前需替换为真实数据
+          - 70+ countries is sample copy; replace with real data before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -6277,7 +6277,7 @@ pages:
       - id: location-map
         order: 4
         type: location-map
-        name: 地图位置区
+        name: Map Location Section
         eyebrow: ""
         title: Our Location
         body: No. 1688, Innovation Road, Nanhai District, Foshan, Guangdong, China
@@ -6307,7 +6307,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 地图位置和地址为占位示例，正式上线前需要替换为真实地址和地图信息
+          - Map location and address are placeholders; replace with real address and map info before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -6344,7 +6344,7 @@ pages:
       - id: service-support
         order: 5
         type: support-cards
-        name: 服务支持区
+        name: Support Section
         eyebrow: ""
         title: How We Can Support You
         body: ""
@@ -6461,7 +6461,7 @@ pages:
       - id: faq-quick
         order: 6
         type: faq-preview
-        name: FAQ 快捷区
+        name: FAQ Quick Section
         eyebrow: ""
         title: Frequently Asked Questions
         body: ""
@@ -6589,7 +6589,7 @@ pages:
       - id: contact-secondary-cta
         order: 7
         type: cta-action-band
-        name: CTA 辅助区
+        name: CTA Secondary Section
         eyebrow: ""
         title: Let’s Build Something Exceptional Together
         body: Download our catalog, book a consultation, or send us your project requirements.
@@ -6670,13 +6670,13 @@ pages:
       sourceSectionCount: 7
   article-list:
     type: article-list
-    title: 文章列表
+    title: Articles
     route: /articles/
     sections:
       - id: article-list-hero
         order: 1
         type: hero
-        name: 文章列表 Hero
+        name: Articles Hero
         eyebrow: ""
         title: News & Insights
         body: Explore design inspiration, product updates, buying guides, and industry knowledge.
@@ -6739,7 +6739,7 @@ pages:
       - id: article-category-tabs
         order: 2
         type: category-tabs
-        name: 文章分类区
+        name: Article Categories Section
         eyebrow: ""
         title: Category Tabs
         body: ""
@@ -6794,7 +6794,7 @@ pages:
       - id: featured-articles
         order: 3
         type: featured-articles
-        name: 精选文章区
+        name: Featured Articles Section
         eyebrow: ""
         title: Featured Articles
         body: ""
@@ -6860,7 +6860,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 文章标题、日期和摘要为 UI 示例内容，正式上线前需替换为真实文章
+          - Article title, date and excerpt are UI sample content; replace with real articles before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -6898,7 +6898,7 @@ pages:
       - id: article-main-content
         order: 4
         type: article-grid-with-sidebar
-        name: 文章列表与侧栏区
+        name: Article List & Sidebar Section
         eyebrow: ""
         title: Latest Articles
         body: ""
@@ -6948,7 +6948,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 文章标题、日期、摘要、分类和图片为 UI 示例内容，正式上线前需替换为真实文章内容
+          - Article title, date, excerpt, category and image are UI sample content; replace with real article content before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -7001,7 +7001,7 @@ pages:
       - id: article-subscribe
         order: 5
         type: subscribe-band
-        name: 订阅区
+        name: Newsletter Section
         eyebrow: ""
         title: Stay Updated
         body: Subscribe to receive the latest product news, design ideas, and project insights from Carbon Crystal Door.
@@ -7067,7 +7067,7 @@ pages:
       - id: article-cta
         order: 6
         type: cta-band
-        name: CTA 转化区
+        name: CTA Conversion Section
         eyebrow: ""
         title: Looking for the Right Door Solution?
         body: From product selection to customization, our experts are here to support your project with professional solutions and attentive service.
@@ -7162,13 +7162,13 @@ pages:
       sourceSectionCount: 6
   article-detail:
     type: article-detail
-    title: 文章详情
+    title: Article Details
     route: /articles/<slug>/
     sections:
       - id: article-detail-hero
         order: 1
         type: article-hero
-        name: 文章详情 Hero
+        name: Article Detail Hero
         eyebrow: DESIGN & INSPIRATION
         title: How Carbon Crystal Doors Elevate Modern Interior Design
         body: A perfect blend of minimalist aesthetics, advanced material technology, and sustainable performance for today’s premium spaces.
@@ -7195,7 +7195,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 文章标题、分类、发布时间、作者和阅读时长为 UI 示例内容，正式上线前需替换为真实文章信息
+          - Article title, category, date, author and reading time are UI sample content; replace with real article info before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -7232,7 +7232,7 @@ pages:
       - id: article-sidebar
         order: 2
         type: article-sidebar
-        name: 文章目录与侧边信息区
+        name: Article TOC & Sidebar Section
         eyebrow: ""
         title: On This Page
         body: ""
@@ -7301,7 +7301,7 @@ pages:
       - id: article-body
         order: 3
         type: article-body
-        name: 正文内容区
+        name: Body Content Section
         eyebrow: ""
         title: Article Body
         body: ""
@@ -7342,8 +7342,8 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 文章正文为 UI 示例内容，正式上线前需替换为真实文章内容
-          - 环保、防潮、隔音、防变形等性能需要根据真实检测报告确认
+          - Article body is UI sample content; replace with real article content before launch
+          - Environmental, moisture, acoustic and warp resistance claims must be confirmed against real test reports
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -7385,7 +7385,7 @@ pages:
       - id: related-articles
         order: 4
         type: related-articles
-        name: 相关文章推荐区
+        name: Related Articles Section
         eyebrow: ""
         title: Related Articles
         body: ""
@@ -7465,7 +7465,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 相关文章为 UI 示例内容，正式上线前需替换为真实文章
+          - Related articles are UI sample content; replace with real articles before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -7504,7 +7504,7 @@ pages:
       - id: article-detail-cta
         order: 5
         type: cta-band
-        name: CTA 引导区
+        name: CTA Section
         eyebrow: ""
         title: Looking for the right door solution?
         body: Our team is ready to support your project with tailored solutions, samples, and expert advice.
@@ -7589,13 +7589,13 @@ pages:
       sourceSectionCount: 5
   support:
     type: support
-    title: 在线支持
+    title: Online Support
     route: /support/
     sections:
       - id: support-hero
         order: 1
         type: hero
-        name: 在线支持 Hero
+        name: Support Hero
         eyebrow: ""
         title: Support Center
         body: Find answers, download resources, and get professional assistance for your projects.
@@ -7658,7 +7658,7 @@ pages:
       - id: support-search
         order: 2
         type: support-search
-        name: 搜索支持内容区
+        name: Support Search Section
         eyebrow: ""
         title: Search support topics
         body: ""
@@ -7713,7 +7713,7 @@ pages:
       - id: support-entry-cards
         order: 3
         type: support-entry-cards
-        name: 支持入口卡片区
+        name: Support Topics Cards Section
         eyebrow: ""
         title: Support Entry Cards
         body: ""
@@ -7852,7 +7852,7 @@ pages:
       - id: support-faq
         order: 4
         type: faq-accordion
-        name: FAQ 区
+        name: FAQ Section
         eyebrow: ""
         title: Frequently Asked Questions
         body: ""
@@ -7954,7 +7954,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - FAQ 答案为示例文案，正式上线前需结合真实业务规则确认
+          - FAQ answers are sample copy; confirm against real business rules before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -7991,7 +7991,7 @@ pages:
       - id: support-downloads
         order: 5
         type: download-cards
-        name: 下载资源区
+        name: Downloads Section
         eyebrow: ""
         title: Downloads
         body: ""
@@ -8098,7 +8098,7 @@ pages:
           submitLabel: Submit
           privacyNote: ""
         factsNeedVerification:
-          - 文件名称、格式、大小和下载路径为 UI 示例，正式上线前需替换为真实文件
+          - File names, formats, sizes and download paths are UI samples; replace with real files before launch
         layout:
           fullBleed: false
           containerWidth: 1500
@@ -8139,7 +8139,7 @@ pages:
       - id: service-process
         order: 6
         type: process-timeline
-        name: 服务流程区
+        name: Service Process Section
         eyebrow: ""
         title: Our Service Process
         body: ""
@@ -8256,7 +8256,7 @@ pages:
       - id: contact-support
         order: 7
         type: contact-support
-        name: 联系支持区
+        name: Contact Support Section
         eyebrow: ""
         title: Contact Support
         body: ""
@@ -8310,7 +8310,7 @@ pages:
           submitLabel: Send Message
           privacyNote: ""
         factsNeedVerification:
-          - WhatsApp、邮箱、电话、工作时间为占位示例，正式上线前需替换为真实信息
+          - WhatsApp, email, phone and business hours are placeholders; replace with real info before launch
         layout:
           fullBleed: true
           containerWidth: 1500
@@ -8347,7 +8347,7 @@ pages:
       - id: support-cta
         order: 8
         type: cta-band
-        name: CTA 区
+        name: CTA Section
         eyebrow: ""
         title: Need Further Assistance?
         body: Our team is ready to provide professional support for your projects.

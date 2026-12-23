@@ -4,22 +4,19 @@ main:
     hasChildren: false
   - label: Products
     url: /products/
-    hasChildren: true
+    hasChildren: false
   - label: Case Studies
     url: /case-studies/
     hasChildren: false
-  - label: About
+  - label: About Us
     url: /about/
-    hasChildren: true
-  - label: Contact
-    url: /contact/
     hasChildren: false
-  - label: Articles
+  - label: News
     url: /articles/
     hasChildren: false
-language:
-  label: EN
-  url: "#"
+  - label: Contact Us
+    url: /contact/
+    hasChildren: false
 quote:
   label: Get a Quote
   url: /contact/

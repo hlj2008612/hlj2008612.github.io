@@ -1,11 +1,14 @@
 site:
-  name: Carbon Crystal Door
+  name: CHUN HUI Doors
   baseURL: https://door.example.invalid/
-  language: en
+  language: zh-CN
 brand:
-  name: Carbon Crystal Door
-  tagline: Design JSON preview
-  logo: /images/logo-2026-06-01T14-16-00-614Z-ui-design.png
+  name: CHUN HUI Doors
+  tagline: Carbon Crystal Doors · Interior Door Systems
+  secondary: Carbon Crystal Doors
+  logo: /images/logo-chunhui-2026.png
 seo:
-  title: Carbon Crystal Door
-  description: Explore Carbon Crystal Door interior doors - product lines, materials, finishes, applications, case studies, and sourcing resources for residential and commercial projects.
+  title: CHUN HUI Doors | Carbon Crystal Interior Doors & Custom Door Systems
+  description: CHUN HUI offers carbon crystal interior doors, hidden frame doors, wood grain doors and whole-house custom door systems for residential and commercial spaces. Explore product series, finishes, applications and inquiry support.
+contact:
+  email: chh.mr.deng@gmail.com

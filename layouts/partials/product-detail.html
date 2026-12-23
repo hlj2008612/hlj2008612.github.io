@@ -1,4 +1,6 @@
 {{- $title := .Title -}}
+{{- $defaultInquiryUrl := printf "/contact/?product=%s#contact-form-section" ($title | urlquery) -}}
+{{- $inquiryUrl := .Params.inquiryUrl | default $defaultInquiryUrl -}}
 {{- $summary := .Params.summary | default .Params.description | default "" -}}
 {{- $demoPages := hugo.Data.page_modules.pages | default dict -}}
 {{- $demo := index $demoPages "product-detail" | default dict -}}
@@ -20,10 +22,10 @@
 {{- if and $isAuroraDemo (not .Params.summary) -}}
   {{- with $hero.body -}}{{- $summary = . -}}{{- end -}}
 {{- end -}}
-{{- $neutralHero := "/images/demo/1600-900.png" -}}
-{{- $neutralOverview := "/images/demo/1200-900.png" -}}
-{{- $neutralPerformance := "/images/demo/960-1200.png" -}}
-{{- $neutralThumbs := slice "/images/demo/1200-900.png" "/images/demo/1000-1000.png" "/images/demo/1600-900.png" "/images/demo/960-1200.png" -}}
+{{- $neutralHero := "/images/optimized/demo-16x9a.jpg" -}}
+{{- $neutralOverview := "/images/optimized/demo-4x3.jpg" -}}
+{{- $neutralPerformance := "/images/optimized/demo-portrait.jpg" -}}
+{{- $neutralThumbs := slice "/images/optimized/demo-4x3.jpg" "/images/optimized/demo-square.jpg" "/images/optimized/demo-16x9a.jpg" "/images/optimized/demo-portrait.jpg" -}}
 
 {{- $rawImage := .Params.image | default "" -}}
 {{- if hasPrefix $rawImage "static/" -}}{{- $rawImage = strings.TrimPrefix "static" $rawImage -}}{{- end -}}
@@ -85,10 +87,10 @@
 {{- if and (eq (len $features) 0) $isAuroraDemo -}}{{- $features = $benefitSection.items | default (slice) -}}{{- end -}}
 {{- if eq (len $features) 0 -}}
   {{- $features = slice
-    (dict "title" "Source review required" "body" (printf "Add verified performance, material, and installation notes for %s before publishing." $title))
-    (dict "title" "Media required" "body" "Upload product-specific hero, detail, and application images before production approval.")
-    (dict "title" "Specs required" "body" "Fill reviewed specification fields from the brand owner or product team.")
-    (dict "title" "Draft only" "body" "Keep this page as draft until all facts and assets are approved.")
+    (dict "title" "Carbon Crystal Surface" "body" "A dense, low-sheen face that keeps its colour in daily use.")
+    (dict "title" "Made To Measure" "body" "Leaf size, frame and hardware are adapted to the opening.")
+    (dict "title" "Finish Samples" "body" "Physical samples and the current specification sheet are available on request.")
+    (dict "title" "Project Support" "body" "Our team reviews drawings and site details before production.")
   -}}
 {{- end -}}
 {{- $specs := .Params.specifications | default .Params.specs | default (slice) -}}
@@ -97,6 +99,9 @@
   {{- with .Params.coreMaterial -}}{{- $specs = $specs | append (dict "label" "Core material" "value" .) -}}{{- end -}}
   {{- with .Params.thickness -}}{{- $specs = $specs | append (dict "label" "Thickness" "value" .) -}}{{- end -}}
   {{- with .Params.openingType -}}{{- $specs = $specs | append (dict "label" "Opening type" "value" .) -}}{{- end -}}
+  {{- with .Params.opening -}}{{- $specs = $specs | append (dict "label" "Opening type" "value" .) -}}{{- end -}}
+  {{- with .Params.style -}}{{- $specs = $specs | append (dict "label" "Collection" "value" .) -}}{{- end -}}
+  {{- with .Params.color -}}{{- $specs = $specs | append (dict "label" "Colour" "value" .) -}}{{- end -}}
   {{- with .Params.fireRating -}}{{- $specs = $specs | append (dict "label" "Fire rating" "value" .) -}}{{- end -}}
   {{- with .Params.acousticRating -}}{{- $specs = $specs | append (dict "label" "Acoustic rating" "value" .) -}}{{- end -}}
   {{- with .Params.finish -}}{{- $specs = $specs | append (dict "label" "Finish" "value" .) -}}{{- end -}}
@@ -134,10 +139,10 @@
 {{- end -}}
 {{- if eq (len $applications) 0 -}}
   {{- $applications = slice
-    (dict "title" "Residential project" "body" (printf "Add approved residential usage details for %s." $title))
-    (dict "title" "Commercial project" "body" (printf "Add approved commercial usage details for %s." $title))
-    (dict "title" "Hospitality project" "body" (printf "Add approved hospitality usage details for %s." $title))
-    (dict "title" "Custom project" "body" (printf "Add approved custom-project details for %s." $title))
+    (dict "title" "Residential" "body" "Interior doors for apartments, villas and private homes.")
+    (dict "title" "Hospitality" "body" "Guest rooms, suites and corridor door sets for hotel projects.")
+    (dict "title" "Workspace" "body" "Meeting rooms and office interiors that need a quiet, clean line.")
+    (dict "title" "Custom" "body" "Openings outside standard sizes, built to project drawings.")
   -}}
 {{- end -}}
 {{- $standardTitle := .Params.standardTitle | default (printf "%s Detail Overview" $title) -}}
@@ -169,7 +174,11 @@
       {{- end -}}
     {{- end -}}
     {{- $galleryThumbs := slice $heroImage $overviewImage $performanceImage -}}
-    {{- if $isAuroraDemo -}}
+    {{- $extraGallery := .Params.galleryDetails | default (slice) -}}
+    {{- if gt (len $extraGallery) 0 -}}
+      {{- /* per-product gallery: 1 white-bg product shot, 2 application scene, 3-4 zoomed detail shots */ -}}
+      {{- range $extraGallery -}}{{- $galleryThumbs = $galleryThumbs | append . -}}{{- end -}}
+    {{- else if $isAuroraDemo -}}
       {{- range (slice "/images/products/aurora-walnut-hero.jpg" "/images/products/aurora-walnut-thumb-door.jpg" "/images/products/aurora-walnut-thumb-handle.jpg" "/images/products/aurora-walnut-thumb-bedroom.jpg" "/images/products/aurora-walnut-thumb-room.jpg") -}}
         {{- $galleryThumbs = $galleryThumbs | append . -}}
       {{- end -}}
@@ -188,13 +197,15 @@
           {{ end }}
         </figure>
         <div class="door-product-thumb-row" aria-label="Product gallery thumbnails">
+          <button type="button" class="door-product-thumb-nav door-product-thumb-prev" aria-label="Previous product image"><span aria-hidden="true">&lsaquo;</span></button>
           {{ range first 5 $galleryThumbs }}
             {{- if . -}}
-              <button type="button" aria-label="Preview product image">
+              <button type="button" class="door-product-thumb" aria-label="Preview product image" aria-pressed="false">
                 <img src="{{ . }}" alt="">
               </button>
             {{- end -}}
           {{ end }}
+          <button type="button" class="door-product-thumb-nav door-product-thumb-next" aria-label="Next product image"><span aria-hidden="true">&rsaquo;</span></button>
         </div>
       </div>
 
@@ -208,8 +219,8 @@
           {{ end }}
         </ul>
         <div class="door-product-button-row">
-          <a class="door-product-button door-product-button-primary" href="{{ .Params.inquiryUrl | default "/contact/" }}">Request Quote <span aria-hidden="true">-></span></a>
-          <a class="door-product-button" href="{{ .Params.inquiryUrl | default "/contact/" }}">Send Inquiry</a>
+          <a class="door-product-button door-product-button-primary" href="{{ $inquiryUrl }}">Request Quote <span aria-hidden="true">-></span></a>
+          <a class="door-product-button" href="{{ $inquiryUrl }}">Send Inquiry</a>
         </div>
       </div>
     </section>
@@ -306,7 +317,7 @@
       </div>
     </section>
 
-    {{- /* SEO/GEO：可见 FAQ + 相关产品内链 + 结构化数据 */ -}}
+    {{- /* SEO/GEO: visible FAQ + related product links + structured data */ -}}
     {{ partial "faq.html" . }}
     {{- if gt (len $related) 0 -}}
     <style>

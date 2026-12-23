@@ -1,45 +1,75 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Locale | default "en-US" }}">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{- /* SEO head：标题/描述优先级 = 页面 front matter > data/seo.yaml > hugo.yaml params */ -}}
+    {{- /* SEO head: title/description priority = page front matter > data/seo.yaml > hugo.yaml params */ -}}
     {{- $seo := hugo.Data.seo | default dict -}}
-    {{- $brand := (hugo.Data.site | default dict).brand | default dict -}}
-    {{- $pageTitle := printf "%s | %s" .Title ($seo.title | default .Site.Title) -}}
+    {{- $siteData := hugo.Data.site | default dict -}}
+    {{- $brand := $siteData.brand | default dict -}}
+    {{- $brandShort := $brand.secondary | default "Carbon Crystal Doors" -}}
+    {{- $pageTitle := printf "%s | %s" .Title $brandShort -}}
     {{- if .IsHome -}}{{- $pageTitle = $seo.title | default .Site.Title -}}{{- end -}}
+    {{- with .Params.seoTitle }}{{ $pageTitle = . }}{{ end -}}
     <title>{{ $pageTitle }}</title>
-    {{- $pageDesc := .Params.description | default $seo.description | default .Site.Params.description -}}
+    {{- $pageDesc := .Params.seoDescription | default .Params.description | default $seo.description | default .Site.Params.description -}}
     {{- with $pageDesc }}<meta name="description" content="{{ . }}">{{ end }}
+    {{- /* Keyword SEO: page-level keywords override the site-level long-tail matrix. */ -}}
+    {{- $keywords := .Params.keywords | default $seo.keywords -}}
+    {{- if $keywords }}
+    <meta name="keywords" content="{{ if reflect.IsSlice $keywords }}{{ delimit $keywords ", " }}{{ else }}{{ $keywords }}{{ end }}">
+    {{- end }}
     {{- $robots := .Params.robots | default $seo.robots | default "index,follow" -}}
     <meta name="robots" content="{{ $robots }}">
-    {{- /* 数据接入（后台「数据接入设置」配置）：GSC 验证 + GA4 统计。留空零影响。 */ -}}
+    <meta name="theme-color" content="#1F2421">
+    {{- /* Analytics integration (admin Data Integration settings): GSC verification + GA4 stats. Empty = no impact. */ -}}
     {{- $as := hugo.Data.analytics_settings | default dict -}}
     {{ with $as.googleSiteVerification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
     {{ with $as.gtagId }}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ . }}',{'send_page_view':true});</script>
     {{ end }}
-    <link rel="canonical" href="{{ .Permalink }}">
-    {{- $ogImage := .Params.image | default "/images/demo/1600-900.png" -}}
+    {{- $canonical := .Params.canonical | default .Permalink -}}
+    <link rel="canonical" href="{{ $canonical }}">
+    {{- /* Self-referencing hreflang (English-only site) helps consolidate locale signals. */ -}}
+    <link rel="alternate" hreflang="en" href="{{ $canonical }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
+    {{- $ogImage := .Params.ogImage | default .Params.image | default "/images/optimized/demo-wide.jpg" -}}
     {{- if hasPrefix $ogImage "static/" -}}{{- $ogImage = strings.TrimPrefix "static" $ogImage -}}{{- end -}}
     <meta property="og:site_name" content="{{ $brand.name | default .Site.Title }}">
-    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:title" content="{{ .Params.ogTitle | default $pageTitle }}">
     {{ with $pageDesc }}<meta property="og:description" content="{{ . }}">{{ end }}
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:locale" content="en_US">
     <meta property="og:image" content="{{ $ogImage | absURL }}">
+    <meta property="og:image:alt" content="{{ .Params.imageAlt | default $pageTitle }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $pageTitle }}">
     {{ with $pageDesc }}<meta name="twitter:description" content="{{ . }}">{{ end }}
     <meta name="twitter:image" content="{{ $ogImage | absURL }}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/favicon.svg">
     <link rel="stylesheet" href="/css/main.css">
     {{ if fileExists "static/css/theme.css" }}<link rel="stylesheet" href="/css/theme.css">{{ end }}
-    {{- /* 全站结构化数据：Organization（品牌实体一致性，GEO 引用依据）；首页附加 WebSite */ -}}
-    <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Organization" "name" ($brand.name | default .Site.Title) "url" .Site.BaseURL "logo" (absURL ($brand.logo | default "/favicon.svg")) | jsonify | safeJS }}</script>
-    {{ if .IsHome }}<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" ($brand.name | default .Site.Title) "url" .Site.BaseURL | jsonify | safeJS }}</script>{{ end }}
-    {{- /* 可视化编辑器/后台保存的字体设置（data/visuals_typography.json）。留空则完全不影响输出。 */ -}}
+    {{ if fileExists "static/css/enhance.css" }}<link rel="stylesheet" href="/css/enhance.css?v=20261218Q">{{ end }}
+    {{- /* Sitewide structured data: Organization (brand entity consistency, GEO citations); WebSite added on homepage */ -}}
+    {{- $orgSchema := dict "@context" "https://schema.org" "@type" "Organization" "name" ($brand.name | default .Site.Title) "alternateName" (slice ($brand.secondary | default "Carbon Crystal Doors") "CHUN HUI Doors") "url" .Site.BaseURL "logo" (absURL ($brand.logo | default "/favicon.svg")) -}}
+    {{- with $siteData.contact -}}{{- with .email -}}{{- $orgSchema = merge $orgSchema (dict "email" .) -}}{{- end -}}{{- end -}}
+    <script type="application/ld+json">{{ $orgSchema | jsonify | safeJS }}</script>
+    {{ if .IsHome }}<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" ($brand.name | default .Site.Title) "alternateName" ($brand.secondary | default "Carbon Crystal Doors") "url" .Site.BaseURL "inLanguage" "en" | jsonify | safeJS }}</script>{{ end }}
+    {{- /* Product structured data: factual fields only (no price/stock claims). */ -}}
+    {{- $pBaseName := "" -}}
+    {{- with .File -}}{{- $pBaseName = .ContentBaseName -}}{{- end -}}
+    {{- $pDetailSlug := .Params.slug | default $pBaseName -}}
+    {{- if and (eq .Section "products") .IsPage $pDetailSlug -}}
+      {{- $pImg := .Params.image | default "/images/optimized/demo-wide.jpg" -}}
+      {{- if hasPrefix $pImg "static/" -}}{{- $pImg = strings.TrimPrefix "static" $pImg -}}{{- end -}}
+      {{- $pSchema := dict "@context" "https://schema.org" "@type" "Product" "name" .Title "description" ($pageDesc | default "") "url" .Permalink "sku" ($pDetailSlug | upper) "image" ($pImg | absURL) "brand" (dict "@type" "Brand" "name" ($brand.name | default .Site.Title)) -}}
+      {{- with .Params.series -}}{{- $pSchema = merge $pSchema (dict "category" .) -}}{{- end -}}
+      <script type="application/ld+json">{{ $pSchema | jsonify | safeJS }}</script>
+    {{- end }}
+    {{- /* Typography saved by visual editor/admin (data/visuals_typography.json). Empty = no output impact. */ -}}
     {{- with hugo.Data.visuals_typography -}}
       {{- if or .bodyFont .headingFont .baseFontSize .fonts -}}
         <style>
@@ -51,7 +81,15 @@
         </style>
       {{- end -}}
     {{- end -}}
-  </head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MZGTJTMZKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MZGTJTMZKL');
+</script>
+</head>
   {{- $contentBaseName := "" -}}
   {{- with .File -}}{{- $contentBaseName = .ContentBaseName -}}{{- end -}}
   {{- $productSlug := .Params.slug | default $contentBaseName -}}
@@ -62,6 +100,28 @@
       {{ block "main" . }}{{ end }}
     </main>
     {{ partial "footer.html" . }}
+    <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+    {{- /* Feature add-ons: WhatsApp float + language switch + cookie notice.
+           All read from data/site_features.json; placeholders are clearly flagged. */ -}}
+    {{- $feat := hugo.Data.site_features | default dict -}}
+    {{- $wa := $feat.whatsapp | default dict -}}
+    {{- $ck := $feat.cookie | default dict -}}
+    {{- if and $wa.number (ne $wa.number "0000000000000") -}}
+      <a class="wa-float" href="https://wa.me/{{ $wa.number }}?text={{ urlquery ($wa.message | default "Hello") }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.39 4 15.02c0 2.12.55 4.19 1.6 6.01L4 29l8.12-1.55A12.9 12.9 0 0 0 16.04 28C22.68 28 28 22.61 28 15.98 28 8.39 22.68 3 16.04 3Zm0 22.9c-2.05 0-4.05-.55-5.8-1.6l-.42-.25-4.82.92.93-4.69-.27-.48A10.74 10.74 0 0 1 4.3 15.02C4.3 9.79 8.86 5.66 16.04 5.66c7.17 0 11.73 4.13 11.73 9.36 0 5.24-4.56 9.38-11.73 9.38Zm6.44-7.02c-.35-.18-2.08-1.03-2.4-1.14-.32-.12-.56-.18-.79.18-.24.35-.92 1.15-1.13 1.39-.21.24-.41.27-.76.09-.35-.18-1.48-.55-2.82-1.75-1.04-.93-1.75-2.07-1.95-2.42-.21-.35-.02-.54.16-.72.16-.16.35-.41.53-.62.18-.21.24-.35.35-.59.12-.24.06-.44-.03-.62-.09-.18-.79-1.9-1.08-2.6-.29-.68-.58-.59-.79-.6h-.68c-.24 0-.62.09-.95.44-.32.35-1.23 1.21-1.23 2.95s1.26 3.42 1.44 3.66c.18.24 2.48 3.78 6.01 5.29.84.36 1.5.58 2.01.74.84.27 1.61.23 2.21.14.67-.1 2.08-.85 2.37-1.67.29-.82.29-1.52.21-1.67-.09-.15-.32-.24-.67-.42Z"/></svg>
+      </a>
+    {{- end -}}
+    <div class="cookie-notice" data-cookie-notice hidden role="dialog" aria-label="Cookie notice">
+      <div class="cookie-card">
+        <strong class="cookie-title">{{ $ck.title | default "We value your privacy" }}</strong>
+        <p class="cookie-body">{{ $ck.body | default "We use cookies to enhance your browsing experience and analyze our traffic." }} <a href="{{ $ck.policyUrl | default "/support/" }}">{{ $ck.policyLabel | default "Cookie Policy" }}</a></p>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-btn cookie-accept" data-cookie-accept>{{ $ck.acceptLabel | default "Accept All" }}</button>
+          <button type="button" class="cookie-btn cookie-reject" data-cookie-reject>{{ $ck.rejectLabel | default "Reject All" }}</button>
+        </div>
+      </div>
+    </div>
+    <script src="/js/site.js?v=20261217f" defer></script>
     <script src="/edit/edit.js"></script>
   </body>
 </html>

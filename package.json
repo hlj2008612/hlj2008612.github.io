@@ -7,6 +7,7 @@
     "hugo": "node scripts/hugo-0.163.3.mjs",
     "hugo:version": "node scripts/hugo-0.163.3.mjs version",
     "dev": "node scripts/hugo-0.163.3.mjs server",
+    "start": "node scripts/hugo-0.163.3.mjs server",
     "prebuild": "npm run sveltia:upload-filenames",
     "build": "node scripts/hugo-0.163.3.mjs --gc --minify --cleanDestinationDir",
     "prebuild:cloudflare": "npm run sveltia:upload-filenames",

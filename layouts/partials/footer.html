@@ -1,27 +1,43 @@
 {{- $site := hugo.Data.site -}}
 {{- $footer := hugo.Data.footer | default dict -}}
+{{- $brandName := $footer.brandName | default $site.brand.name | default .Site.Title -}}
 <footer class="site-footer" style="{{ $footer.cssVars | safeCSS }}">
   <div class="container footer-json-grid">
     <div class="footer-json-brand">
-      <strong>{{ $footer.brandName | default $site.brand.name | default .Site.Title }}</strong>
+      <strong>{{ $brandName }}</strong>
       <p>{{ $footer.brandIntro | default $site.seo.description }}</p>
+      {{ with $footer.brandIntroEn }}<p class="footer-brand-en">{{ . }}</p>{{ end }}
+      <a class="footer-cta-link" href="/contact/">Get a Quote &rarr;</a>
     </div>
     {{ range $footer.columns }}
       {{- $column := . -}}
       <div class="footer-json-col">
-        <strong>{{ index $column "title" }}</strong>
-        {{ with (index $column "body") }}<p>{{ . }}</p>{{ end }}
+        {{ $colTitle := index $column "title" }}
+        {{ with (index $column "titleEn") }}{{ $colTitle = printf "%s / %s" (index $column "title") . }}{{ end }}
+        <strong>{{ $colTitle }}</strong>
+        {{ with (index $column "body") }}<p class="footer-col-body">{{ . }}</p>{{ end }}
         {{ range (index $column "links") }}
-          {{ if in . "@" }}
-            <a href="mailto:{{ . }}">{{ . }}</a>
-          {{ else }}
-            <span>{{ . }}</span>
-          {{ end }}
+          {{- $link := . -}}
+          {{- $linkUrl := "" -}}
+          {{- $linkLabel := "" -}}
+          {{- if (index $link "url" | default "") -}}{{- $linkUrl = index $link "url" -}}{{- $linkLabel = index $link "label" | default $linkUrl -}}
+          {{- else if (index $link "label" | default "") -}}{{- $linkLabel = index $link "label" -}}
+          {{- end -}}
+          {{- if $linkUrl -}}
+            <a href="{{ $linkUrl }}">{{ $linkLabel }}</a>
+          {{- else if $linkLabel -}}
+            <span>{{ $linkLabel }}</span>
+          {{- else if in $link "@" -}}
+            <a href="mailto:{{ $link }}">{{ $link }}</a>
+          {{- else -}}
+            <span>{{ $link }}</span>
+          {{- end -}}
         {{ end }}
       </div>
     {{ end }}
   </div>
   <div class="container footer-json-bottom">
-    {{ $footer.copyright | default "Copyright notice pending approval." }}
+    <span>{{ $footer.copyright | default (printf "© 2026 %s. All rights reserved." $brandName) }}</span>
+    <span class="footer-bottom-links"><a href="/sitemap.xml">Sitemap</a><a href="/products/">Products</a><a href="/contact/">Contact</a></span>
   </div>
 </footer>

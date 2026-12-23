@@ -20,6 +20,8 @@
 {{- $baseType := "Article" -}}
 {{- if eq $intent "commercial-investigation" -}}{{- $baseType = "Product" -}}{{- end -}}
 {{- if eq $intent "transactional" -}}{{- $baseType = "Offer" -}}{{- end -}}
+{{- /* faq-only: skip the base node when the page head already emits a Product/Article schema. */ -}}
+{{- $skipBase := eq $intent "faq-only" -}}
 {{- $url := .Permalink -}}
 {{- $headline := $summary -}}
 {{- if not $headline -}}{{- $headline = .Title -}}{{- end -}}
@@ -34,7 +36,7 @@
 {{- if .Date -}}
   {{- $base = merge $base (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
 {{- end -}}
-{{- $nodes = $nodes | append $base -}}
+{{- if not $skipBase -}}{{- $nodes = $nodes | append $base -}}{{- end -}}
 {{- if gt (len $questions) 0 -}}
   {{- $faqItems := slice -}}
   {{- range $questions -}}
@@ -73,6 +75,7 @@
     {{- $nodes = $nodes | append (dict "@context" "https://schema.org" "@type" "HowTo" "step" $steps) -}}
   {{- end -}}
 {{- end -}}
+{{- if gt (len $nodes) 0 -}}
 <script type="application/ld+json">
 {{- if eq (len $nodes) 1 -}}
   {{- $node := index $nodes 0 -}}
@@ -82,4 +85,5 @@
   {{- $graph | jsonify | safeJS -}}
 {{- end -}}
 </script>
+{{- end -}}
 {{- end -}}

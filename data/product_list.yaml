@@ -182,8 +182,8 @@ productGrid:
   body: Product names, images, and specifications remain under source review before production approval.
   columns: 5
   factsNeedVerification:
-    - 产品名称、系列标签和图片路径为 UI 示例内容，正式上线前需要替换为真实产品资料
-    - 产品卡片不展示价格，不出现 Add to Cart
+    - Product names, series labels and image paths are UI sample content; replace with real product data before launch
+    - Product cards show no prices and no Add to Cart button
 scenarios:
   eyebrow: Applications
   title: Application Scenarios
@@ -197,5 +197,5 @@ cta:
   buttons: []
   media: []
 factsNeedVerification:
-  - 产品名称、系列标签和图片路径为 UI 示例内容，正式上线前需要替换为真实产品资料
-  - 产品卡片不展示价格，不出现 Add to Cart
+  - Product names, series labels and image paths are UI sample content; replace with real product data before launch
+  - Product cards show no prices and no Add to Cart button

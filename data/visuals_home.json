@@ -1,10 +1,11 @@
 {
-  "heroImage": "",
-  "heroAlt": "Carbon Crystal Door",
-  "category1": "",
-  "category2": "",
-  "category3": "",
-  "category4": "",
-  "category5": "",
-  "category6": ""
+  "manufacturerBanner": "/images/about/manufacturer-showroom.jpg",
+  "heroImage": "/images/family/ai-hero-family-sea-v9.webp",
+  "heroAlt": "A Southeast Asian mother and toddler playing together by a warm white door at home",
+  "category1": "/images/family/ai-scene-kids.jpg",
+  "category2": "/images/family/ai-scene-couple.jpg",
+  "category3": "/images/family/ai-scene-woman.jpg",
+  "category4": "/images/family/home-cat-accessories.jpg",
+  "category5": "/images/family/home-cat-wall-panel-v5.jpg",
+  "category6": "/images/family/home-cat-wood-grain-v5.jpg"
 }

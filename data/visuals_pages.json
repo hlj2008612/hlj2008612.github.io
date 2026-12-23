@@ -1,8 +1,8 @@
 {
-  "productsHero": "",
-  "caseStudiesHero": "",
-  "aboutHero": "",
-  "contactHero": "",
-  "articlesHero": "",
+  "productsHero": "/images/banners/products-hero.jpg",
+  "caseStudiesHero": "/images/banners/case-studies-hero-scene.jpg",
+  "aboutHero": "/images/banners/about-hero-v3.jpg",
+  "contactHero": "/images/banners/contact-hero-v5.jpg",
+  "articlesHero": "/images/banners/news-hero.jpg",
   "supportHero": ""
 }

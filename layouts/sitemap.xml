@@ -1,0 +1,29 @@
+{{ `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- range .Site.Pages }}
+  {{- if and (not .Params.sitemapExclude) (not .Params.noindex) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- with .Lastmod }}<lastmod>{{ .Format "2006-01-02T15:04:05Z07:00" }}</lastmod>{{ end }}
+    <changefreq>weekly</changefreq>
+    <priority>{{ if .IsHome }}1.0{{ else if eq .Section "products" }}0.8{{ else if .IsPage }}0.7{{ else }}0.6{{ end }}</priority>
+    {{- /* Image sitemap entries: page primary image + gallery/overview/performance when present. */ -}}
+    {{- $imgs := slice -}}
+    {{- with .Params.image }}{{ $imgs = $imgs | append . }}{{ end -}}
+    {{- with .Params.overviewImage }}{{ $imgs = $imgs | append . }}{{ end -}}
+    {{- with .Params.performanceImage }}{{ $imgs = $imgs | append . }}{{ end -}}
+    {{- range .Params.galleryDetails }}{{ $imgs = $imgs | append . }}{{ end -}}
+    {{- range $imgs | uniq }}
+    {{- if and . (not (hasPrefix . "http")) }}
+    <image:image>
+      <image:loc>{{ . | absURL }}</image:loc>
+      {{- with $.Params.imageAlt }}<image:title>{{ . }}</image:title>{{ end }}
+    </image:image>
+    {{- end }}
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+</urlset>

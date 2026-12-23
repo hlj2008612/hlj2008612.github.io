@@ -3,24 +3,29 @@
 {{- $visualsBrand := hugo.Data.visuals_brand | default dict -}}
 {{- $brandName := $site.brand.name | default .Site.Title -}}
 {{- $logo := $visualsBrand.logo | default $site.brand.logo -}}
+{{- $tagline := $site.brand.tagline | default $site.brand.secondary -}}
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand{{ with $logo }} has-logo{{ end }}" href="/" aria-label="{{ $brandName }}">
       {{ with $logo }}
-        <img class="brand-logo" src="{{ . }}" alt="{{ $brandName }} logo" data-edit-key="logo" data-edit-file="data/visuals_brand.json">
+        <img class="brand-logo" src="{{ . }}" alt="CHUN HUI-LOGO" data-edit-key="logo" data-edit-file="data/visuals_brand.json">
       {{ else }}
-        <span class="brand-mark">D</span>
+        <span class="brand-mark">C</span>
         <span>
           <strong>{{ $brandName }}</strong>
-          <small>{{ $site.brand.tagline | default "Industrial door site scaffold" }}</small>
+          <small>{{ $tagline }}</small>
         </span>
       {{ end }}
     </a>
-    <nav class="nav" aria-label="Primary navigation">
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
       {{ range $navigation.main }}
-        <a href="{{ .url }}">{{ .label }}</a>
+        <a href="{{ .url }}"{{ if eq $.RelPermalink .url }} class="is-active"{{ end }}>
+          <span class="nav-zh">{{ .label }}</span>{{ with .labelEn }}<span class="nav-en">{{ . }}</span>{{ end }}
+        </a>
       {{ end }}
     </nav>
-    <a class="button header-button" href="{{ $navigation.quote.url | default "/contact/" }}">{{ $navigation.quote.label | default "Contact" }}</a>
   </div>
 </header>

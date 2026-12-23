@@ -5,7 +5,7 @@
 {{- $sections := $page.sections | default (slice) -}}
 {{- $itemOverrides := .itemOverrides | default dict -}}
 
-{{/* ---- 后台图片覆盖层：编辑在 Sveltia「图片管理」里填的图优先，留空则沿用原图 ---- */}}
+{{/* ---- Admin image overlay: images set in Sveltia Image Manager take priority, fall back to original if empty ---- */}}
 {{- $visHome := hugo.Data.visuals_home | default dict -}}
 {{- $visPages := hugo.Data.visuals_pages | default dict -}}
 {{- $heroOverride := "" -}}
@@ -22,7 +22,7 @@
   {{- if eq $pageType "support" -}}{{- $heroOverride = $visPages.supportHero | default "" -}}{{- end -}}
 {{- end -}}
 {{- $categoryOverrides := slice ($visHome.category1 | default "") ($visHome.category2 | default "") ($visHome.category3 | default "") ($visHome.category4 | default "") ($visHome.category5 | default "") ($visHome.category6 | default "") -}}
-{{/* ---- 页面文字覆盖层：页面 front matter 的 hero 参数优先（后台「页面内容」集合可改） ---- */}}
+{{/* ---- Page text overlay: hero params from page front matter take priority (editable in admin Page Content collection) ---- */}}
 {{- $PageCtx := .Page | default dict -}}
 {{- $heroEyebrowOverride := "" -}}
 {{- $heroTitleOverride := "" -}}
@@ -36,7 +36,7 @@
   {{- $heroBodyOverride = $PageCtx.Params.heroBody | default "" -}}
   {{- with $PageCtx.Params.heroButtons -}}{{- $heroButtonsOverride = . -}}{{- end -}}
 {{- end -}}
-{{/* ---- 页内编辑标识：每个可换图位带 data-edit-key / data-edit-file ---- */}}
+{{/* ---- In-page edit markers: each swappable image slot carries data-edit-key / data-edit-file ---- */}}
 {{- $heroEditKey := "" -}}
 {{- $heroEditFile := "" -}}
 {{- if eq $pageType "home" -}}
@@ -79,7 +79,8 @@
             {{- $effEyebrow := $section.eyebrow }}{{ with $heroEyebrowOverride }}{{ $effEyebrow = . }}{{ end }}
             {{ with $effEyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
             {{- $effTitle := $section.title }}{{ with $heroTitleOverride }}{{ $effTitle = . }}{{ end }}
-            <h1 class="json-title">{{ $effTitle }}</h1>
+            {{- $titleAccent := $PageCtx.Params.heroTitleAccent | default "" }}
+            <h1 class="json-title{{ if $titleAccent }} hero-title-duo{{ end }}">{{ $effTitle | htmlEscape | replaceRE "\n" "<br>" | safeHTML }}{{ with $titleAccent }} <span class="hero-title-accent">{{ . | htmlEscape }}</span>{{ end }}</h1>
             {{- $effSubtitle := $section.subtitle }}{{ with $heroSubtitleOverride }}{{ $effSubtitle = . }}{{ end }}
             {{ with $effSubtitle }}<p class="json-subtitle">{{ . }}</p>{{ end }}
             {{- $effBody := $section.body }}{{ with $heroBodyOverride }}{{ $effBody = . }}{{ end }}
@@ -89,6 +90,7 @@
                 {{ range . }}<li>{{ . }}</li>{{ end }}
               </ul>
             {{ end }}
+            {{ if not (in (slice "article-list-hero" "contact-hero") $sectionId) }}
             <div class="json-button-row">
               {{- $effButtons := $section.buttons }}{{ with $heroButtonsOverride }}{{ $effButtons = . }}{{ end }}
               {{ range $effButtons }}
@@ -97,9 +99,9 @@
                 <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ if in $variant "dark" }} dark{{ end }}{{ end }}" href="{{ index $button "url" }}">{{ index $button "label" }}</a>
               {{ else }}
                 <a class="button primary" href="/contact/">Get a Quote</a>
-                <a class="button secondary dark" href="/products/">View Products</a>
               {{ end }}
             </div>
+            {{ end }}
             {{ with $section.downloadLabel }}
               {{ if and . (gt (len .) 0) }}
                 <div class="json-download-row">
@@ -127,6 +129,12 @@
             {{ end }}
           </div>
         </div>
+        {{ if eq $sectionId "home-hero" }}
+        <div class="hero-legacy-badge" role="img" aria-label="15+ years of craft">
+          <span>YEARS OF CRAFT</span>
+          <strong>15Y+</strong>
+        </div>
+        {{ end }}
       {{ else if eq $type "media-row" }}
         <div class="json-section-head">
           {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
@@ -214,6 +222,53 @@
             {{ end }}
           {{ end }}
         </div>
+      {{ else if eq $type "icon-columns" }}
+        {{- $iconSvgs := dict
+          "shield-check" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'/><path d='M9 12l2 2 4-4'/></svg>"
+          "droplet" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3c-4 5-7 8-7 12a7 7 0 1 0 14 0c0-4-3-7-7-12z'/></svg>"
+          "footprints" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14c0-2 1-4 3-4s3 2 3 4-1 4-3 4-3-2-3-4zM14 8c0-2 1-3 3-3s3 1 3 3-1 3-3 3-3-1-3-3z'/><path d='M5 20c0-1 1-2 2-2s2 1 2 2M15 14c0-1 1-2 2-2s2 1 2 2'/></svg>"
+          "sparkles" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l1.8 4.5L18 9l-4.2 1.5L12 15l-1.8-4.5L6 9l4.2-1.5z'/><path d='M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7z'/></svg>"
+          "wrench" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z'/></svg>"
+          "brush" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20c2-1 3-3 3-5 0-1 1-2 2-2s2 1 2 2c0 3-2 5-5 5H4z'/><path d='M9 13L20 4'/></svg>"
+          "leaf" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 21c0-9 6-15 18-15 0 12-6 18-15 18a3 3 0 0 1-3-3z'/><path d='M3 21l9-9'/></svg>"
+          "clock" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>"
+          "door-open" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 21V5l10-2v18'/><path d='M14 21h6V9l-6-2'/><path d='M9 12v1'/></svg>"
+          "users" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='8' r='3'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6'/><path d='M16 5.5a3 3 0 0 1 0 5.8M18 14c2.3.6 4 2.7 4 5'/></svg>"
+          "volume-off" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 9v6h4l5 4V5L7 9H3z'/><path d='M17 9l4 6M21 9l-4 6'/></svg>"
+        -}}
+        <div class="json-section-head icon-columns-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="icon-columns">
+          {{ range $i, $item := $sectionItems }}
+            {{- $iconName := index $item "icon" | default "" -}}
+            {{- $svg := index $iconSvgs $iconName -}}
+            <article class="icon-col" style="--col-i: {{ $i }};">
+              <div class="icon-col-top">
+                <span class="icon-col-num">{{ printf "%02d" (add $i 1) }}</span>
+                <span class="icon-col-glyph">{{ if $svg }}{{ $svg | safeHTML }}{{ else }}<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.4'><circle cx='12' cy='12' r='8'/></svg>{{ end }}</span>
+              </div>
+              <h3 class="icon-col-title">{{ index $item "title" }}</h3>
+              {{ with (index $item "description") }}<p class="icon-col-desc">{{ . }}</p>{{ end }}
+            </article>
+          {{ end }}
+        </div>
+        {{ if eq $sectionId "application-spaces" }}
+          <div class="guide-foot">
+            {{ with $section.note }}<p class="guide-foot-note">{{ . }}</p>{{ end }}
+            {{ range $section.buttons }}
+              <a class="guide-foot-link" href="{{ index . "url" }}">{{ index . "label" }} <span aria-hidden="true">&rarr;</span></a>
+            {{ end }}
+          </div>
+        {{ else }}
+          {{ with $section.buttons }}
+            <div class="json-button-row">
+              {{ range . }}<a class="button outline" href="{{ index . "url" }}">{{ index . "label" }}</a>{{ end }}
+            </div>
+          {{ end }}
+        {{ end }}
       {{ else if eq $type "benefit-grid" }}
         {{- $iconSvgs := dict
           "Scratch Resistant" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'><path d='M6 3h12l3 6-9 12L3 9z'/><path d='M3 9h18'/></svg>"
@@ -410,12 +465,725 @@
             </article>
           {{ end }}
         </div>
+      {{ else if eq $type "global-market" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <svg class="gm-globe" viewBox="0 0 900 900" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#1E6B4F" stroke-opacity="0.34" stroke-width="1.4">
+            <circle cx="450" cy="450" r="420"/>
+            <circle cx="450" cy="450" r="330" stroke-opacity="0.2"/>
+            <ellipse cx="450" cy="450" rx="420" ry="146"/>
+            <ellipse cx="450" cy="450" rx="420" ry="284"/>
+            <ellipse cx="450" cy="450" rx="146" ry="420"/>
+            <ellipse cx="450" cy="450" rx="284" ry="420"/>
+            <ellipse cx="450" cy="450" rx="330" ry="112" stroke-opacity="0.2"/>
+            <line x1="450" y1="30" x2="450" y2="870"/>
+            <line x1="30" y1="450" x2="870" y2="450"/>
+          </g>
+          <g fill="#1E6B4F" fill-opacity="0.4">
+            <circle cx="260" cy="300" r="5"/>
+            <circle cx="170" cy="500" r="5"/>
+            <circle cx="360" cy="640" r="5"/>
+            <circle cx="600" cy="250" r="5"/>
+            <circle cx="640" cy="580" r="5"/>
+          </g>
+        </svg>
+        <div class="gm-layout">
+          <aside class="gm-side">
+            {{ with $section.stats }}{{ range first 1 . }}
+            <div class="gm-stat">
+              <p class="gm-stat-value">{{ index . "value" }}</p>
+              <p class="gm-stat-label">{{ index . "label" }}</p>
+            </div>
+            {{ end }}{{ end }}
+            {{ with $section.sideNotes }}
+            <ul class="gm-notes">
+              {{ range $i, $note := . }}
+              <li>
+                <span class="gm-note-index">{{ printf "%02d" (add $i 1) }}</span>
+                <span class="gm-note-copy">
+                  <strong>{{ index $note "title" }}</strong>
+                  {{ with index $note "description" }}<span>{{ . }}</span>{{ end }}
+                </span>
+              </li>
+              {{ end }}
+            </ul>
+            {{ end }}
+          </aside>
+          <div class="gm-grid">
+            {{ range $section.items }}
+            <article class="gm-card">
+              <h3 class="gm-card-region">{{ index . "title" }}</h3>
+              {{ with index . "description" }}<p class="gm-card-count">{{ . }}</p>{{ end }}
+              {{ with index . "body" }}<p class="gm-card-markets">{{ . }}</p>{{ end }}
+            </article>
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "contact-form-split" }}
+        <div class="cfs-card">
+          <div class="cfs-panel">
+            {{ with $section.eyebrow }}<p class="cfs-eyebrow">{{ . }}</p>{{ end }}
+            <h2 class="cfs-title">{{ $section.title }}</h2>
+            {{ with $section.body }}<p class="cfs-body">{{ . }}</p>{{ end }}
+            {{ with $section.benefits }}
+              <ul class="cfs-benefits">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            {{ end }}
+            <div class="cfs-contact-foot">
+              {{ with $section.form.privacyNote }}<p>{{ . }}</p>{{ end }}
+            </div>
+          </div>
+          {{ if $isForm }}
+          <div class="cfs-formwrap">
+            <form class="cfs-form" action="/contact/" method="get" data-pagefind-ignore novalidate>
+              <div class="cfs-fields">
+                {{ range $section.form.fields }}
+                  {{- $field := . -}}
+                  {{- $fLabel := index $field "label" | default "" -}}
+                  {{- $fPlaceholder := index $field "placeholder" | default $fLabel -}}
+                  {{- $fName := anchorize $fLabel -}}
+                  {{- $fRequired := index $field "required" | default false -}}
+                  {{- $reqAttr := "" -}}{{- if $fRequired -}}{{- $reqAttr = " required" -}}{{- end -}}
+                  {{- $lowerLabel := lower $fLabel -}}
+                  {{- if eq (index $field "type") "textarea" }}
+                  <textarea class="cfs-span2" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}></textarea>
+                  {{ else if eq (index $field "type") "select" }}
+                  <select name="{{ $fName }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}><option value="">{{ $fPlaceholder }}</option></select>
+                  {{ else if eq (index $field "type") "file" }}
+                  <label class="cfs-file cfs-span2">
+                    <input type="file" name="{{ $fName }}" aria-label="{{ $fLabel }}" accept=".pdf,.doc,.docx,.dwg,.jpg,.jpeg,.png">
+                    <span class="cfs-file-hint">Attach files — PDF, DOC, DWG, JPG (Max 10MB)</span>
+                  </label>
+                  {{ else if or (in $lowerLabel "email") }}
+                  <input type="email" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
+                  {{ else }}
+                  <input type="text" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
+                  {{ end }}
+                {{ end }}
+              </div>
+              <button class="button primary cfs-submit" type="submit">{{ $section.form.submitLabel | default "Submit Inquiry" }}</button>
+              <p class="cfs-note">We respect your privacy. Your information is only used to reply to your inquiry.</p>
+            </form>
+          </div>
+          {{ end }}
+        </div>
+      {{ else if and (eq $type "cta-form") (eq $sectionId "about-cta") }}
+        <div class="json-section-head cta-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        {{ if $isForm }}
+        <form class="cta-form" action="/contact/" method="get" data-pagefind-ignore novalidate>
+          <div class="cta-fields">
+            {{ range $section.form.fields }}
+              {{- $field := . -}}
+              {{- $fLabel := index $field "label" | default "" -}}
+              {{- $fPlaceholder := index $field "placeholder" | default $fLabel -}}
+              {{- $fName := anchorize $fLabel -}}
+              {{- $fRequired := index $field "required" | default false -}}
+              {{- $reqAttr := "" -}}{{- if $fRequired -}}{{- $reqAttr = " required" -}}{{- end -}}
+              {{- $lowerLabel := lower $fLabel -}}
+              {{- if eq (index $field "type") "textarea" }}
+              <textarea name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}></textarea>
+              {{ else if or (in $lowerLabel "email") }}
+              <input type="email" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
+              {{ else }}
+              <input type="text" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
+              {{ end }}
+            {{ end }}
+          </div>
+          <div class="cta-actions">
+            <button class="button primary cta-submit" type="submit">{{ $section.form.submitLabel | default "Submit" }}</button>
+          </div>
+          <p class="cta-note">{{ $section.form.privacyNote | default "Form submission requires a backend connection." }}</p>
+        </form>
+        {{ end }}
+      {{ else if eq $type "featured-articles" }}
+        <div class="json-section-head fa-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          <h2 class="json-title">{{ $section.title }}</h2>
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="fa-grid">
+          {{ range $sectionItems }}
+            {{- $faItem := . -}}
+            {{- $faUrl := index $faItem "url" -}}
+            {{- $faImg := index $faItem "displayImage" -}}
+            {{- $faDate := "" -}}
+            {{- with (index $faItem "date") -}}{{- $faDate = dateFormat "January 2, 2006" . -}}{{- end -}}
+            <article class="fa-card">
+              <div class="fa-copy">
+                <p class="fa-kicker">
+                  <span class="fa-badge">Featured</span>
+                  {{ with (index $faItem "category") }}<span class="fa-cat">{{ . }}</span>{{ end }}
+                  {{ with $faDate }}<span class="fa-date">{{ . }}</span>{{ end }}
+                </p>
+                <h3 class="fa-title"><a href="{{ $faUrl }}">{{ index $faItem "title" }}</a></h3>
+                {{ with (index $faItem "description") }}<p class="fa-excerpt">{{ . }}</p>{{ end }}
+                <a class="button primary fa-btn" href="{{ $faUrl }}">{{ with $section.buttons }}{{ with (index . 0) }}{{ .label }}{{ end }}{{ else }}Read More{{ end }}</a>
+              </div>
+              <div class="fa-media">
+                {{ if $faImg }}<a href="{{ $faUrl }}" tabindex="-1"><img src="{{ $faImg }}" alt="{{ index $faItem "title" }}" loading="lazy" decoding="async"></a>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      {{ else if eq $type "certifications" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        {{ with $section.items }}
+        <div class="json-grid json-cert-grid">
+          {{ range . }}
+            {{- $badge := index . "badge" -}}
+            {{- $badgeSub := index . "badgeSub" -}}
+            <div class="json-cert-card">
+              <svg class="json-cert-badge" width="96" height="112" viewBox="0 0 96 112" role="img" aria-label="{{ index . "title" }}">
+                <path d="M34 62 L27 100 L45 92 L48 64 Z" fill="#1B5C45"/>
+                <path d="M62 62 L69 100 L51 92 L48 64 Z" fill="#37936F"/>
+                <circle cx="48" cy="40" r="29" fill="#FFFFFF" stroke="#1E6B4F" stroke-width="4.5"/>
+                <circle cx="48" cy="40" r="21" fill="#EAF5EF"/>
+                {{ if $badgeSub }}
+                <text x="48" y="37" text-anchor="middle" font-size="11" fill="#14523C">{{ $badge }}</text>
+                <text x="48" y="51" text-anchor="middle" font-size="11" fill="#14523C">{{ $badgeSub }}</text>
+                {{ else }}
+                <text x="48" y="45" text-anchor="middle" font-size="13" fill="#14523C">{{ $badge }}</text>
+                {{ end }}
+              </svg>
+              <h3>{{ index . "title" }}</h3>
+              {{ with (index . "description") }}<p>{{ . }}</p>{{ end }}
+            </div>
+          {{ end }}
+        </div>
+        {{ end }}
+        {{ with $section.buttons }}
+        <div class="json-cert-actions">
+          {{ range . }}
+            <a class="button" href="{{ index . "url" }}">{{ index . "label" }}</a>
+          {{ end }}
+        </div>
+        {{ end }}
+      {{ else if eq $type "location-map" }}
+        {{- $mapQuery := $section.mapQuery | default ($section.body | default "") -}}
+        <div class="lm-card">
+          <div class="lm-copy">
+            {{ with $section.eyebrow }}<p class="lm-eyebrow">{{ . }}</p>{{ end }}
+            <h2 class="lm-title">{{ $section.title }}</h2>
+            {{ with $section.body }}<p class="lm-addr">{{ . }}</p>{{ end }}
+            {{ with $section.buttons }}
+              <div class="lm-actions">
+                {{ range . }}
+                  {{- $button := . -}}
+                  {{- $bUrl := index $button "url" -}}
+                  <a class="button primary lm-btn" href="{{ $bUrl | safeURL }}"{{ if hasPrefix $bUrl "http" }} target="_blank" rel="noopener"{{ end }}>{{ index $button "label" }} <span aria-hidden="true">↗</span></a>
+                {{ end }}
+              </div>
+            {{ end }}
+            {{ with $section.benefits }}
+              <ul class="lm-hints">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            {{ end }}
+          </div>
+          <div class="lm-map" data-pagefind-ignore>
+            {{ if $mapQuery }}
+            <iframe src="https://www.google.com/maps?{{ (querify "q" $mapQuery "output" "embed") | safeURL }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Map — {{ $section.title | default "Location" }}"></iframe>
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "support-cards" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="sup-track">
+          <div class="sup-track-line" aria-hidden="true"><span class="sup-track-glow"></span></div>
+          {{ range $itemIndex, $item := $sectionItems }}
+            {{- $itemUrl := (index $item "url") | default "/contact/#contact-form-section" -}}
+            {{- $icon := index $item "icon" | default "" -}}
+            <div class="sup-node" style="--node-i: {{ $itemIndex }};">
+              <a href="{{ $itemUrl }}" class="sup-node-link" aria-label="{{ index $item "title" }}"></a>
+              <div class="sup-node-dot" aria-hidden="true">
+                {{ if eq $icon "message-circle" }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 1 0-16 0c0 2.1 0.9 4.1 2.4 5.6L6 21l4.2-1.4A8 8 0 0 0 21 12z"/><path d="M9 11h6M9 14h4"/></svg>
+                {{ else if eq $icon "ruler" }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+                {{ else if eq $icon "building-2" }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="8" height="18" rx="1"/><rect x="13" y="8" width="7" height="13" rx="1"/><path d="M7 7h2M7 11h2M7 15h2M16 12h1M16 16h1"/></svg>
+                {{ else if eq $icon "headphones" }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>
+                {{ else if eq $icon "handshake" }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4.5 4.5c0.8 0.8 2 0.8 2.8 0L20 9.8"/><path d="M4 10l4-4 4 3 4-3 4 4"/></svg>
+                {{ else }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>
+                {{ end }}
+              </div>
+              <h3 class="sup-node-title">{{ index $item "title" }}</h3>
+              {{ with (index $item "description") }}<p class="sup-node-desc">{{ . }}</p>{{ end }}
+            </div>
+          {{ end }}
+        </div>
+        <div class="sup-foot">
+          <span class="sup-foot-text">Can't find what you need? Our team replies within 24 hours.</span>
+          <a class="sup-foot-link" href="/contact/#contact-form-section">Send us a message <span aria-hidden="true">→</span></a>
+        </div>
+      {{ else if eq $type "subscribe-band" }}
+        <div class="sb-card">
+          <div class="sb-copy">
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+            {{ if $isForm }}
+            <form class="sb-form" action="/contact/" method="get" data-pagefind-ignore novalidate>
+              {{ range $section.form.fields }}
+                {{- $field := . -}}
+                {{- $fLabel := index $field "label" | default "" -}}
+                {{- $fPlaceholder := index $field "placeholder" | default $fLabel -}}
+                {{- $fName := anchorize $fLabel -}}
+                {{- $fRequired := index $field "required" | default false -}}
+                {{- $reqAttr := "" -}}{{- if $fRequired -}}{{- $reqAttr = " required" -}}{{- end -}}
+                {{- $lowerLabel := lower $fLabel -}}
+                {{- if or (in $lowerLabel "email") }}
+                <input type="email" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
+                {{ else }}
+                <input type="text" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
+                {{ end }}
+              {{ end }}
+              <button class="button primary sb-submit" type="submit">{{ $section.form.submitLabel | default "Subscribe" }}</button>
+            </form>
+            {{ with $section.form.privacyNote }}<p class="sb-note">{{ . }}</p>{{ end }}
+            {{ else }}
+              {{ with $section.buttons }}
+                <div class="json-button-row">
+                  {{ range . }}
+                    {{- $button := . -}}
+                    {{- $variant := index $button "variant" | default "" -}}
+                    <a class="button {{ if in $variant "primary" }}primary{{ else if in $variant "outline" }}outline{{ else }}secondary{{ end }}" href="{{ index $button "url" | default "/contact/" }}">{{ index $button "label" | default "Contact Us" }}</a>
+                  {{ end }}
+                </div>
+              {{ end }}
+            {{ end }}
+          </div>
+          <div class="sb-media" data-pagefind-ignore>
+            {{ with $section.media }}
+              {{ range first 1 . }}
+                {{- $media := . -}}
+                {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                {{ if $displaySrc }}
+                  <img src="{{ $displaySrc }}" alt="{{ index $media "label" | default (index $media "alt") | default "Newsletter visual" }}" loading="lazy" decoding="async">
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "faq-preview" }}
+        <div class="json-section-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+<div class="fq-stage">
+          <div class="fq-orn fq-orn-l js-reveal" data-pagefind-ignore aria-hidden="true">
+            <svg viewBox="0 0 40 320" width="40" height="320" fill="none" aria-hidden="true">
+              <line x1="20" y1="0" x2="20" y2="128" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+              <line x1="20" y1="192" x2="20" y2="320" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+              <path d="M20 132 l7 9 -7 9 -7 -9z" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+              <circle cx="20" cy="160" r="2.6" fill="currentColor" opacity="0.85"/>
+              <path d="M20 172 l7 9 -7 9 -7 -9z" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+              <circle cx="20" cy="8" r="2" fill="currentColor" opacity="0.5"/>
+              <circle cx="20" cy="312" r="2" fill="currentColor" opacity="0.5"/>
+              <line x1="8" y1="160" x2="14" y2="160" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+              <line x1="26" y1="160" x2="32" y2="160" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="fq-list" data-faq-accordion>
+          {{ range $itemIndex, $item := $sectionItems }}
+            {{- $fqQuestion := (index $item "question") | default (index $item "title") -}}
+            {{- $fqImg := (index $item "displayImage") | default (index $item "image") -}}
+            {{- $fqFallbackImg := "" -}}
+            {{- with $section.media -}}{{- with index . 0 -}}{{- $fqFallbackImg = index . "displaySrc" | default (index . "src") -}}{{- end -}}{{- end -}}
+            {{- $fqAnswer := (index $item "body") | default (index $item "description") -}}
+            <div class="fq-item">
+              <button type="button" class="fq-q" aria-expanded="false">
+                <span class="fq-num" aria-hidden="true">{{ printf "%02d" (add $itemIndex 1) }}</span>
+                <span class="fq-q-text">{{ $fqQuestion }}</span>
+                <span class="fq-q-icon" aria-hidden="true"></span>
+              </button>
+              <div class="fq-panel">
+                <div class="fq-panel-inner">
+                  {{ with $fqAnswer }}<p class="fq-answer">{{ . }}</p>{{ end }}
+                  <div class="fq-media" data-pagefind-ignore>
+                    <img src="{{ $fqImg | default $fqFallbackImg }}" alt="{{ $fqQuestion }}" loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          {{ end }}
+          </div>
+          <div class="fq-orn fq-orn-r js-reveal" data-pagefind-ignore aria-hidden="true">
+            <svg viewBox="0 0 40 320" width="40" height="320" fill="none" aria-hidden="true">
+              <line x1="20" y1="0" x2="20" y2="128" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+              <line x1="20" y1="192" x2="20" y2="320" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+              <path d="M20 132 l7 9 -7 9 -7 -9z" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+              <circle cx="20" cy="160" r="2.6" fill="currentColor" opacity="0.85"/>
+              <path d="M20 172 l7 9 -7 9 -7 -9z" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+              <circle cx="20" cy="8" r="2" fill="currentColor" opacity="0.5"/>
+              <circle cx="20" cy="312" r="2" fill="currentColor" opacity="0.5"/>
+              <line x1="8" y1="160" x2="14" y2="160" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+              <line x1="26" y1="160" x2="32" y2="160" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+      {{ else if eq $type "finish-palette" }}
+        <div class="json-section-head fp-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="fp-grid">
+          {{ range $section.finishes }}
+            {{- $f := . -}}
+            {{- $fName := index $f "name" | default (index $f "label") | default "Finish" -}}
+            {{- $fImg := index $f "image" | default "" -}}
+            {{- $fNote := index $f "note" | default "" -}}
+            <figure class="fp-tile">
+              <div class="fp-tile-media">
+                {{ with $fImg }}<img src="{{ . }}" alt="{{ $fName }} carbon crystal finish sample" loading="lazy" decoding="async">{{ end }}
+              </div>
+              <figcaption class="fp-tile-info">
+                <span class="fp-tile-name">{{ $fName }}</span>
+                {{ with $fNote }}<span class="fp-tile-note">{{ . }}</span>{{ end }}
+              </figcaption>
+            </figure>
+          {{ end }}
+        </div>
+        {{ with $section.buttons }}
+          <div class="fp-actions">
+            {{ range . }}
+              {{- $b := . -}}
+              <a class="button {{ if in (index $b "variant") "primary" }}primary{{ else }}secondary{{ end }}" href="{{ index $b "url" }}">{{ index $b "label" }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      {{ else if eq $type "finish-decor" }}
+        <div class="json-finish" data-finish-decor>
+          <div class="json-finish-copy">
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+          </div>
+          <div class="json-finish-body">
+            <div class="json-finish-media" data-pagefind-ignore>
+              {{ range first 1 $section.media }}
+                {{- $m := . -}}
+                {{- $src := (index $m "displaySrc") | default (index $m "src") -}}
+                {{ with $src }}
+                  <img class="json-finish-photo" src="{{ . }}" alt="{{ index $m "label" | default "Finish board" }}" loading="lazy" decoding="async" data-finish-default="{{ . }}" data-finish-default-alt="{{ index $m "label" | default "Finish board" }}">
+                {{ end }}
+              {{ end }}
+              <p class="json-finish-caption" data-finish-caption hidden>
+                <span class="json-finish-caption-name" data-finish-caption-name></span>
+                <span class="json-finish-caption-note" data-finish-caption-note></span>
+              </p>
+            </div>
+            <div class="json-swatch-grid" role="group" aria-label="Finish options">
+              {{ range $section.finishes }}
+                {{- $item := . -}}
+                {{- $name := "Finish" -}}
+                {{- $hex := "" -}}
+                {{- $img := "" -}}
+                {{- $note := "" -}}
+                {{- if reflect.IsMap $item -}}
+                  {{- $name = index $item "name" | default (index $item "label") | default "Finish" -}}
+                  {{- $hex = index $item "color" | default (index $item "hex") | default "" -}}
+                  {{- $img = index $item "image" | default "" -}}
+                  {{- $note = index $item "note" | default "" -}}
+                {{- else -}}
+                  {{- $raw := $item | string -}}
+                  {{- $parts := split $raw " " -}}
+                  {{- $tail := index $parts (sub (len $parts) 1) -}}
+                  {{- $name = $raw -}}
+                  {{- if strings.HasPrefix $tail "#" -}}
+                    {{- $hex = $tail -}}
+                    {{- $name = delimit (first (sub (len $parts) 1) $parts) " " -}}
+                  {{- end -}}
+                {{- end -}}
+                <button type="button" class="json-swatch-item" data-finish-option
+                        data-finish-name="{{ $name }}"
+                        data-finish-note="{{ $note }}"
+                        data-finish-image="{{ $img }}"
+                        data-finish-alt="{{ if $note }}{{ $note }}{{ else }}{{ $name }} door finish{{ end }}"
+                        aria-pressed="false">
+                  {{ if $hex }}
+                  <span class="json-swatch-dot" style="background: {{ $hex }}" aria-hidden="true"></span>
+                  {{ else if $img }}
+                  <span class="json-swatch-dot has-image" style="background-image: url('{{ $img }}')" aria-hidden="true"></span>
+                  {{ else }}
+                  <span class="json-swatch-dot is-empty" aria-hidden="true"></span>
+                  {{ end }}
+                  <span class="json-swatch-text">
+                    <span class="json-swatch-name">{{ $name }}</span>
+                    {{ with $note }}<span class="json-swatch-note">{{ . }}</span>{{ end }}
+                  </span>
+                  <span class="json-swatch-tick" aria-hidden="true">&#10003;</span>
+                </button>
+              {{ end }}
+            </div>
+          </div>
+          <div class="json-finish-foot">
+            <p class="json-finish-hint">Tap a finish to preview the material.</p>
+            {{ with $section.buttons }}
+              <div class="fp-actions fp-actions-dark">
+                {{ range . }}
+                  {{- $b := . -}}
+                  <a class="button {{ if in (index $b "variant") "primary" }}primary{{ else }}secondary{{ end }}" href="{{ index $b "url" }}">{{ index $b "label" }}</a>
+                {{ end }}
+              </div>
+            {{ end }}
+          </div>
+        </div>
+      {{ else if eq $type "parallax-banner" }}
+        {{- $pxbOverride := "" -}}
+        {{- if eq $pageType "home" -}}{{- $pxbOverride = $visHome.manufacturerBanner | default "" -}}{{- end -}}
+        <div class="pxb" data-parallax-banner>
+          <div class="pxb-media" data-pagefind-ignore>
+            {{ with $section.media }}
+              {{ range first 1 . }}
+                {{- $media := . -}}
+                {{- $displaySrc := (index $media "displaySrc") | default (index $media "src") -}}
+                {{- if $pxbOverride -}}{{- $displaySrc = $pxbOverride -}}{{- end -}}
+                {{- $pxbAlt := index $media "label" | default (index $media "alt") | default "Manufacturing facility" -}}
+                {{ if $displaySrc }}
+                  <img class="pxb-img" src="{{ $displaySrc }}" alt="{{ $pxbAlt }}" data-parallax-img data-edit-key="manufacturerBanner" data-edit-file="data/visuals_home.json" loading="lazy" decoding="async">
+                {{ end }}
+              {{ end }}
+            {{ end }}
+            <span class="pxb-scrim" aria-hidden="true"></span>
+          </div>
+          <div class="pxb-inner">
+            {{ with $section.eyebrow }}<p class="pxb-eyebrow">{{ . }}</p>{{ end }}
+            <div class="pxb-row">
+              {{ with $section.title }}<h2 class="pxb-title">{{ . }}</h2>{{ end }}
+              {{ with $section.body }}<p class="pxb-body">{{ . }}</p>{{ end }}
+            </div>
+          </div>
+        </div>
+      {{ else if eq $type "stats-band" }}
+        <div class="stats-band">
+          <div class="stats-band-head">
+            {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+            {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+          </div>
+          <div class="stats-band-grid">
+            {{ range $section.stats }}
+              <div class="stats-band-item">
+                <div class="stats-num">{{ index . "value" }}</div>
+                <div class="stats-label">{{ index . "label" }}</div>
+                {{ with (index . "labelEn") }}<div class="stats-label-en">{{ . }}</div>{{ end }}
+              </div>
+            {{ end }}
+          </div>
+          {{ with $section.footnote }}<p class="stats-footnote">{{ . }}</p>{{ end }}
+        </div>
+      {{ else if eq $type "new-product-launch" }}
+        {{/* 新品发布：深绿底五竖卡，文字在图下，不用序号（序号归 Categories 目录） */}}
+        <div class="npl-head">
+          <div class="npl-head-main">
+            {{ with $section.eyebrow }}<p class="npl-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="npl-title">{{ . }}</h2>{{ end }}
+          </div>
+          <div class="npl-head-side">
+            {{ with $section.body }}<p class="npl-body">{{ . }}</p>{{ end }}
+            <a class="npl-more" href="/products/#product-grid">View all new arrivals<span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        {{ with $sectionItems }}
+        <div class="npl-rack">
+          {{ range $item := . }}
+            {{- $itemUrl := (index $item "url") | default "/products/" -}}
+            {{- $img := (index $item "displayImage") | default (index $item "image") -}}
+            <a class="npl-card" href="{{ $itemUrl | safeURL }}"{{ if hasPrefix $itemUrl "http" }} target="_blank" rel="noopener"{{ end }}>
+              <span class="npl-frame" data-pagefind-ignore>{{ with $img }}<img src="{{ . }}" alt="{{ index $item "title" }}" loading="lazy" decoding="async">{{ end }}</span>
+              <span class="npl-meta">
+                <span class="npl-name">{{ index $item "title" }}</span>
+                {{ with (index $item "material") }}<span class="npl-material">{{ . }}</span>{{ end }}
+              </span>
+            </a>
+          {{ end }}
+        </div>
+        {{ end }}
+      {{ else if eq $type "category-cards" }}
+        {{/* Categories：目录式索引行，编号只出现在这里 */}}
+        <div class="cat-idx-head">
+          <div class="cat-idx-head-main">
+            {{ with $section.eyebrow }}<p class="cat-idx-eyebrow">{{ . }}</p>{{ end }}
+            {{ with $section.title }}<h2 class="cat-idx-title">{{ . }}</h2>{{ end }}
+          </div>
+          <div class="cat-idx-head-side">
+            {{ with $section.body }}<p class="cat-idx-body">{{ . }}</p>{{ end }}
+            <a class="cat-idx-more" href="/products/#product-grid">All {{ len $sectionItems }} categories<span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        {{ with $sectionItems }}
+        <div class="cat-idx">
+          {{ range $i, $item := . }}
+            {{- $itemUrl := (index $item "url") | default "" -}}
+            {{- $itemCategory := partial "product-category-slug.html" $item -}}
+            {{- if or (not $itemUrl) (eq $itemUrl "/contact/") -}}
+              {{- $itemUrl = printf "/products/?category=%s#product-grid" $itemCategory -}}
+            {{- end -}}
+            {{- $img := (index $item "displayImage") | default (index $item "image") -}}
+            {{- $spec := (index $item "spec") | default (index $item "description") -}}
+            <a class="cat-row" href="{{ $itemUrl | safeURL }}">
+              <span class="cat-row-no">{{ printf "%02d" (add $i 1) }}</span>
+              <span class="cat-row-name">{{ index $item "title" }}</span>
+              <span class="cat-row-spec">{{ $spec }}</span>
+              <span class="cat-row-thumb" data-pagefind-ignore>{{ with $img }}<img src="{{ . }}" alt="{{ index $item "title" }}" loading="lazy" decoding="async">{{ end }}</span>
+              <span class="cat-row-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          {{ end }}
+        </div>
+        {{ end }}
+      {{ else if eq $sectionId "brand-story-values" }}
+        {{/* Brand story: narrative editorial block instead of value cards (avoids overlap with Core Advantages) */}}
+        <div class="bsn-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+        </div>
+        <div class="bsn-grid">
+          <div class="bsn-copy js-reveal">
+            {{ with $section.body }}<p class="bsn-intro">{{ . }}</p>{{ end }}
+            {{ with $section.story }}
+              {{ with .lead }}<p class="bsn-lead">{{ . }}</p>{{ end }}
+              {{ range .paragraphs }}<p class="bsn-para">{{ . }}</p>{{ end }}
+            {{ end }}
+          </div>
+          {{ with $section.story }}
+            {{ with .quote }}<blockquote class="bsn-quote js-reveal"><span class="bsn-quote-mark" aria-hidden="true">&ldquo;</span><p>{{ . }}</p></blockquote>{{ end }}
+          {{ end }}
+        </div>
+      {{ else if eq $type "advantage-cards" }}
+        {{- $advIcons := dict
+          "gem" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 4h11l3.5 6-9 10-9-10z'/><path d='M3 10h18M9.5 4L8 10l4 10 4-10-1.5-6'/></svg>"
+          "package" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l8 4.5v9L12 21l-8-4.5v-9z'/><path d='M4 7.5l8 4.5 8-4.5M12 12v9'/></svg>"
+          "ruler" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 9l6-6 12 12-6 6z'/><path d='M8 7l2 2M11 10l2 2M14 13l2 2'/></svg>"
+          "headphones" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 13a8 8 0 0 1 16 0'/><rect x='3' y='13' width='4' height='6' rx='1.5'/><rect x='17' y='13' width='4' height='6' rx='1.5'/></svg>"
+          "shield-check" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'/><path d='M9 12l2 2 4-4'/></svg>"
+          "globe" "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18'/></svg>"
+        -}}
+        <div class="json-section-head adv-head">
+          {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
+          {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
+          {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
+        </div>
+        {{ with $sectionItems }}
+        <div class="adv-grid">
+          {{ range $i, $item := . }}
+            {{- $iconName := index $item "icon" | default "" -}}
+            {{- $svg := index $advIcons $iconName -}}
+            <article class="adv-leaf" style="--adv-i: {{ $i }};">
+              <span class="adv-badge" aria-hidden="true">{{ if $svg }}{{ $svg | safeHTML }}{{ else }}<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='12' cy='12' r='8'/></svg>{{ end }}</span>
+              <h3>{{ index $item "title" }}</h3>
+              {{ with (index $item "description") }}<p>{{ . }}</p>{{ end }}
+            </article>
+          {{ end }}
+        </div>
+        {{ end }}
       {{ else }}
         <div class="json-section-head">
           {{ with $section.eyebrow }}<p class="json-eyebrow">{{ . }}</p>{{ end }}
           {{ with $section.title }}<h2 class="json-title">{{ . }}</h2>{{ end }}
           {{ with $section.body }}<p class="json-body">{{ . }}</p>{{ end }}
         </div>
+
+        {{ if or (eq $sectionId "product-grid") (eq $sectionId "case-grid") (eq $sectionId "news-display") }}
+          {{ if eq $sectionId "case-grid" }}
+            {{ with $section.filters }}
+            <div class="pg-filter pg-filter-case" data-case-filter data-pagefind-ignore>
+              <div class="pg-filter-bar">
+                <span class="pg-filter-caption">Filter by</span>
+                <div class="json-filter-row json-category-filter pg-filter-pills">
+                  <div class="pg-facet" data-case-facet>
+                    <button type="button" class="pg-facet-btn" aria-haspopup="true" aria-expanded="false">
+                      <span class="pg-facet-label">Category</span>
+                      <span class="pg-facet-value">{{ with index . 0 }}{{ index . "label" }}{{ end }}</span>
+                      <svg class="pg-facet-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="pg-facet-menu" role="group" aria-label="Category" hidden>
+                      <div class="pg-facet-menu-head"><span>Category</span></div>
+                      <div class="pg-facet-list">
+                        {{ range $i, $filter := . }}
+                          <button type="button" class="pg-opt{{ if eq $i 0 }} is-checked{{ end }}" data-case-option data-value="{{ if eq $i 0 }}all{{ else }}{{ anchorize (index $filter "label") }}{{ end }}">
+                            <span class="pg-opt-box" aria-hidden="true"></span>
+                            <span class="pg-opt-text">{{ index $filter "label" }}</span>
+                          </button>
+                        {{ end }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pg-filter-status">
+                  <span class="pg-filter-count" data-case-count aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+            {{ end }}
+          {{ else if eq $sectionId "news-display" }}
+            {{ with $section.filters }}
+            <div class="pg-filter pg-filter-news" data-news-filter data-pagefind-ignore>
+              <div class="pg-filter-bar">
+                <span class="pg-filter-caption">Filter by</span>
+                <div class="json-filter-row json-category-filter pg-filter-pills">
+                  <div class="pg-facet" data-news-facet>
+                    <button type="button" class="pg-facet-btn" aria-haspopup="true" aria-expanded="false">
+                      <span class="pg-facet-label">Category</span>
+                      <span class="pg-facet-value">{{ with index . 0 }}{{ index . "label" }}{{ end }}</span>
+                      <svg class="pg-facet-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="pg-facet-menu" role="group" aria-label="Category" hidden>
+                      <div class="pg-facet-menu-head"><span>Category</span></div>
+                      <div class="pg-facet-list">
+                        {{ range $i, $filter := . }}
+                          <button type="button" class="pg-opt{{ if eq $i 0 }} is-checked{{ end }}" data-news-option data-value="{{ if eq $i 0 }}all{{ else }}{{ anchorize (index $filter "label") }}{{ end }}">
+                            <span class="pg-opt-box" aria-hidden="true"></span>
+                            <span class="pg-opt-text">{{ index $filter "label" }}</span>
+                          </button>
+                        {{ end }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pg-filter-status">
+                  <span class="pg-filter-count" data-news-count aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+            {{ end }}
+          {{ else }}
+            {{/* 产品目录筛选栏：JS 填充维度按钮，模板提供外壳（计数 / 已选 / 空状态） */}}
+            <div class="pg-filter" data-pg-filter data-pagefind-ignore>
+              <div class="pg-filter-bar">
+                <span class="pg-filter-caption">Filter by</span>
+                <div class="json-filter-row json-category-filter pg-filter-pills" id="category-filter-row"></div>
+                <div class="pg-filter-status">
+                  <span class="pg-filter-count" data-pg-count aria-live="polite"></span>
+                  <button type="button" class="pg-filter-clear" data-pg-clear hidden>Reset all</button>
+                </div>
+              </div>
+              <div class="pg-filter-chips" data-pg-chips hidden></div>
+            </div>
+          {{ end }}
+        {{ end }}
 
         {{ if $isFilter }}
           <div class="json-filter-row" data-pagefind-ignore>
@@ -439,11 +1207,11 @@
                 {{- $itemUrl = printf "/products/?category=%s#product-grid" $itemCategory -}}
               {{- end -}}
               {{- $hasUrl := and $itemUrl (gt (len $itemUrl) 0) -}}
-              <article class="json-card{{ if $hasUrl }} has-link{{ end }}" data-product-category="{{ $itemCategory }}" data-product-title="{{ index $item "title" | anchorize }}">
+              <article class="json-card{{ if $hasUrl }} has-link{{ end }}" data-product-category="{{ $itemCategory }}" data-product-title="{{ index $item "title" | anchorize }}"{{ if eq $pageType "case-list" }} data-case-category="{{ anchorize ((index $item "category") | default "") }}"{{ end }}{{ if eq $pageType "article-list" }} data-news-category="{{ anchorize ((index $item "category") | default "") }}"{{ end }}{{ if eq $sectionId "product-grid" }}{{ with (index $item "style") }} data-f-style="{{ . }}"{{ end }}{{ with (index $item "application") }} data-f-application="{{ . }}"{{ end }}{{ with (index $item "color") }} data-f-color="{{ . }}"{{ end }}{{ with (index $item "opening") }} data-f-opening="{{ . }}"{{ end }}{{ with (index $item "finish") }} data-f-finish="{{ . }}"{{ end }}{{ end }}>
                 {{/* TEMP-PRODUCT-CARD-URL-2026-07-06D: overlay-link only renders when card has no buttons; otherwise buttons own the clickable area. */}}
                 {{- $itemButtons := (index $item "buttons") | default (slice) -}}
                 {{- $hasNoButtons := eq (len $itemButtons) 0 -}}
-                {{ if and $hasUrl $hasNoButtons }}<a href="{{ $itemUrl }}" class="json-card-link"></a>{{ end }}
+                {{ if and $hasUrl $hasNoButtons }}<a href="{{ $itemUrl | safeURL }}" class="json-card-link"{{ if hasPrefix $itemUrl "http" }} target="_blank" rel="noopener"{{ end }}></a>{{ end }}
                 {{- $displayImage := (index $item "displayImage") | default (index $item "image") -}}
                 {{- if and (eq $sectionId "home-product-categories") (lt $itemIndex (len $categoryOverrides)) -}}
                   {{- $catOverride := index $categoryOverrides $itemIndex -}}
@@ -453,15 +1221,52 @@
                 {{- if and (eq $sectionId "home-product-categories") (lt $itemIndex 6) -}}
                   {{- $catEditAttr = printf " data-edit-key=\"category%d\" data-edit-file=\"data/visuals_home.json\"" (add $itemIndex 1) -}}
                 {{- end -}}
+                {{ if eq $sectionId "home-product-categories" }}
+                  <div class="pc-card-head">
+                    <h3 class="pc-card-title">{{ index $item "title" }}</h3>
+                    {{ if $hasUrl }}<a class="pc-card-arrow" href="{{ $itemUrl | safeURL }}" aria-label="Explore {{ index $item "title" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{{ end }}
+                  </div>
+                  {{ if $displayImage }}
+                    <div class="pc-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"{{ $catEditAttr | safeHTMLAttr }} loading="lazy" decoding="async"></div>
+                  {{ end }}
+                  <div class="pc-card-body">
+                    {{ with (index $item "description") }}<p class="pc-card-desc">{{ . }}</p>{{ end }}
+                    {{ with (index $item "tagline") }}<p class="pc-card-tagline">{{ . }}</p>{{ end }}
+                  </div>
+                {{ else if eq $sectionId "article-main-content" }}
+                  <div class="amc-media" data-pagefind-ignore>
+                    {{ if $displayImage }}
+                      <img src="{{ $displayImage }}" alt="{{ index $item "title" }}" loading="lazy" decoding="async">
+                    {{ end }}
+                    <div class="amc-band">
+                      {{ with (index $item "category") }}<p class="amc-cat">{{ . }}</p>{{ end }}
+                      <h3 class="amc-title"><a href="{{ $itemUrl }}">{{ index $item "title" }}</a></h3>
+                    </div>
+                  </div>
+                  <div class="amc-foot">
+                    {{ with (index $item "date") }}<span class="amc-date">{{ dateFormat "January 2, 2006" . }}</span>{{ end }}
+                    {{ if $hasUrl }}<a class="amc-read" href="{{ $itemUrl }}">Read →</a>{{ end }}
+                  </div>
+                {{ else }}
                 {{ if $displayImage }}
-                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"{{ $catEditAttr | safeHTMLAttr }} loading="lazy" decoding="async"></div>
+                  <div class="json-card-media" data-pagefind-ignore><img src="{{ $displayImage }}" alt="{{ index $item "title" }}"{{ $catEditAttr | safeHTMLAttr }} loading="lazy" decoding="async">{{ if and (eq $sectionId "news-display") (index $item "category") }}<span class="news-cat-pill">{{ index $item "category" }}</span>{{ end }}{{ if eq $sectionId "product-grid" }}{{ with (index $item "style") }}<span class="pg-card-tag">{{ . }}</span>{{ end }}{{ end }}</div>
                 {{ else if (index $item "image") }}
                   <div class="json-faux-media" data-pagefind-ignore><span>{{ index $item "title" }}</span></div>
                 {{ end }}
                 <div class="json-card-body">
                   {{ if $isProcess }}<div class="json-step-number">{{ index $item "step" }}</div>{{ end }}
+                  {{ if and (eq $sectionId "news-display") (index $item "date") }}<div class="news-card-date">{{ index $item "date" }}</div>{{ end }}
+                  {{ if eq $sectionId "featured-cases" }}{{ with (index $item "category") }}<p class="fc-cat">{{ . }}</p>{{ end }}{{ end }}
                   <h3>{{ index $item "title" }}</h3>
-                  {{ with (index $item "description") }}<p>{{ . }}</p>{{ else }}{{ with (index $item "body") }}<p>{{ . }}</p>{{ end }}{{ end }}
+                  {{ with (index $item "description") }}<p>{{ . }}</p>{{ else }}{{ with (index $item "body") }}<p>{{ . }}</p>{{ else }}{{ with (index $item "content") }}<p class="json-card-content">{{- $cParts := split . " / " -}}{{- range $ci, $cp := $cParts -}}{{- if $ci }}<br>{{ end }}{{ $cp }}{{- end -}}</p>{{ end }}{{ end }}{{ end }}
+                  {{ if eq $sectionId "product-grid" }}
+                    <div class="pg-card-meta">
+                      {{ with (index $item "color") }}<span>{{ . }}</span>{{ end }}
+                      {{ with (index $item "opening") }}<span>{{ . }}</span>{{ end }}
+                      {{ with (index $item "finish") }}<span>{{ . }}</span>{{ end }}
+                    </div>
+                  {{ end }}
+                  {{ if eq $sectionId "news-display" }}<span class="news-read-more">Read article →</span>{{ end }}
                   {{ with (index $item "buttons") }}
                     <div class="json-card-actions">
                       {{ range . }}
@@ -481,38 +1286,33 @@
                     </div>
                   {{ end }}
                 </div>
+                {{ end }}
               </article>
             {{ end }}
           </div>
           {{ if eq $sectionId "product-grid" }}
-            <script>
-              (() => {
-                const params = new URLSearchParams(window.location.search);
-                const selected = params.get("category");
-                if (!selected) return;
-                const normalize = (value) => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-                const wanted = normalize(selected);
-                const grid = document.querySelector('[data-section="product-grid"] .json-grid');
-                if (!grid) return;
-                const cards = [...grid.querySelectorAll("[data-product-category]")];
-                let visibleCount = 0;
-                cards.forEach((card) => {
-                  const category = normalize(card.dataset.productCategory);
-                  const title = normalize(card.dataset.productTitle);
-                  const visible = wanted === "all" || category === wanted || title.includes(wanted);
-                  card.hidden = !visible;
-                  if (visible) visibleCount += 1;
-                });
-                document.querySelectorAll('[data-section="product-series-entry"] [data-product-category]').forEach((card) => {
-                  card.classList.toggle("is-active", normalize(card.dataset.productCategory) === wanted);
-                });
-                grid.dataset.activeCategory = wanted;
-                grid.dataset.visibleCount = String(visibleCount);
-              })();
-            </script>
+            <div class="pg-empty" data-pg-empty hidden>
+              <span class="pg-empty-icon" aria-hidden="true"></span>
+              <h3>No doors match these filters</h3>
+              <p>Try removing one or two filters, or browse the full collection.</p>
+              <button type="button" class="pg-empty-reset" data-pg-clear-all>Clear all filters</button>
+            </div>
           {{ end }}
         {{ end }}
 
+        {{ with $section.gallery }}
+          <div class="json-req-accordion" data-pagefind-ignore>
+            {{ range . }}
+              {{- $gSrc := index . "src" -}}
+              {{- $gLabel := index . "label" | default "" -}}
+              {{ if $gSrc }}
+                <div class="json-req-panel" style="background-image: url('{{ $gSrc }}');" role="img" aria-label="{{ $gLabel }}">
+                  <span class="json-req-panel-label">{{ $gLabel }}</span>
+                </div>
+              {{ end }}
+            {{ end }}
+          </div>
+        {{ else }}
         {{ with $section.media }}
           <div class="json-grid" data-pagefind-ignore>
             {{ range first 6 . }}
@@ -526,17 +1326,27 @@
             {{ end }}
           </div>
         {{ end }}
+        {{ end }}
 
         {{ with $section.finishes }}
-          <div class="json-chip-row">
-            {{ range . }}<span class="json-chip">{{ . }}</span>{{ end }}
+          <div class="json-chip-row{{ with $section.finishImages }} json-finish-switcher{{ end }}">
+            {{ range . }}
+              {{- $img := index ($section.finishImages | default dict) . -}}
+              {{ if $img }}
+                <button type="button" class="json-chip json-finish-chip" data-bg="{{ . }}" data-bg-image="{{ $img }}">{{ . }}</button>
+              {{ else }}
+                <span class="json-chip">{{ . }}</span>
+              {{ end }}
+            {{ end }}
           </div>
         {{ end }}
 
-        {{ with $section.benefits }}
-          <div class="json-benefit-list">
-            {{ range . }}<span class="json-benefit">{{ . }}</span>{{ end }}
-          </div>
+        {{ if not $isForm }}
+          {{ with $section.benefits }}
+            <div class="json-benefit-list">
+              {{ range . }}<span class="json-benefit">{{ . }}</span>{{ end }}
+            </div>
+          {{ end }}
         {{ end }}
 
         {{ with $section.stats }}
@@ -557,19 +1367,37 @@
                 </div>
               {{ end }}
             </div>
-            <form class="json-form" action="/contact/" method="get" data-pagefind-ignore>
+            <form class="json-form" action="/contact/" method="get" data-pagefind-ignore novalidate>
+              {{ with $section.form.formTitle }}
+                <div class="json-form-head">
+                  <h3 class="json-form-title">{{ . }}</h3>
+                  {{ with $section.form.formNote }}<p class="json-form-sub">{{ . }}</p>{{ end }}
+                </div>
+              {{ end }}
               {{ range $section.form.fields }}
                 {{- $field := . -}}
-                {{ if eq (index $field "type") "textarea" }}
-                  <textarea name="{{ anchorize (index $field "label") }}" placeholder="{{ index $field "placeholder" }}"></textarea>
+                {{- $fLabel := index $field "label" | default "" -}}
+                {{- $fPlaceholder := index $field "placeholder" | default $fLabel -}}
+                {{- $fName := anchorize $fLabel -}}
+                {{- $fRequired := index $field "required" | default false -}}
+                {{- $reqAttr := "" -}}{{- if $fRequired -}}{{- $reqAttr = " required" -}}{{- end -}}
+                {{- $lowerLabel := lower $fLabel -}}
+                {{- if eq (index $field "type") "textarea" }}
+                  <textarea name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}></textarea>
                 {{ else if eq (index $field "type") "select" }}
-                  <select name="{{ anchorize (index $field "label") }}"><option>{{ index $field "placeholder" }}</option></select>
+                  <select name="{{ $fName }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}><option value="">{{ $fPlaceholder }}</option></select>
+                {{ else if or (in $lowerLabel "email") }}
+                  <input type="email" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
                 {{ else }}
-                  <input name="{{ anchorize (index $field "label") }}" placeholder="{{ index $field "placeholder" }}">
+                  <input type="text" name="{{ $fName }}" placeholder="{{ $fPlaceholder }}" aria-label="{{ $fLabel }}"{{ $reqAttr | safeHTMLAttr }}>
                 {{ end }}
               {{ end }}
-              <button class="button primary" type="submit">{{ $section.form.submitLabel | default "Submit" }}</button>
-              {{ with $section.form.privacyNote }}<small>{{ . }}</small>{{ end }}
+              <button class="button primary json-form-submit" type="submit">{{ $section.form.submitLabel | default "Submit" }}</button>
+              {{ with $section.form.privacyNote }}
+                <small>{{ . }}</small>
+              {{ else }}
+                <small class="json-form-note">Form submission requires a backend connection.</small>
+              {{ end }}
             </form>
           </div>
         {{ end }}

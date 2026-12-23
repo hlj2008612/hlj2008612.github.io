@@ -1,6 +1,6 @@
 {{- /*
-  可见 FAQ 区块（GEO 核心：AI 引擎引用可见的问答内容，而不只是 JSON-LD）。
-  数据来源：页面 front matter 的 geo.questions（{question, answer} 数组）或 faq 数组。
+  Visible FAQ block (GEO core: AI engines cite visible Q&A content, not just JSON-LD).
+  Data source: page front matter geo.questions ({question, answer} array) or faq array.
 */ -}}
 {{- $qs := slice -}}
 {{- with .Params.geo -}}

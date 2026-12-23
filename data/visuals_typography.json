@@ -1,6 +1,6 @@
 {
-  "bodyFont": "",
-  "headingFont": "",
+  "bodyFont": "'Playfair Display', Georgia, serif",
+  "headingFont": "'Playfair Display', Georgia, serif",
   "baseFontSize": "",
   "fonts": []
 }
